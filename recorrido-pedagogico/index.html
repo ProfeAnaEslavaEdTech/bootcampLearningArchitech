@@ -1,10 +1,10 @@
 <!-- ============================================================
-     FILE: recorrido-pedagogico/index.html
-     WHAT IT IS: The pedagogical journey (learning pathway) of the
-                 Zero-Error Suturing experience, as a bilingual vertical
-                 timeline. For use inside the LXD training course.
-                 Ocean Ink · light/dark · WCAG 2.2 AA · EN/ES.
-     ============================================================ -->
+ FILE: recorrido-pedagogico/index.html
+ WHAT IT IS: The pedagogical journey (learning pathway) of the
+ Zero-Error Suturing experience, as a bilingual vertical
+ timeline. For use inside the LXD training course.
+ Ocean Ink · light/dark · WCAG 2.2 AA · EN/ES.
+ ============================================================ -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,136 +15,137 @@
 <link rel="stylesheet" href="../shared/oi.css">
 <script src="../shared/i18n.js" defer></script>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{font-size:16px;}
-  body{font-family:'Inter',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--oi-canvas);color:var(--oi-ink);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;}
-  .display{font-family:'Fraunces','Palatino Linotype',Georgia,serif;}
-  code{font-family:'IBM Plex Mono',Consolas,Menlo,monospace;font-size:.85em;background:var(--oi-surface2);padding:1px 5px;border-radius:4px;}
-  main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:30px 20px 100px;}
-  .kick{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oi-primary);font-weight:700;margin-bottom:8px;}
-  h1{font-family:'Fraunces',Georgia,serif;font-size:1.95rem;line-height:1.15;margin-bottom:12px;color:var(--oi-ink);}
-  .sub{color:var(--oi-muted);font-size:1.02rem;margin-bottom:26px;}
-  .sub b{color:var(--oi-ink);}
+ *{box-sizing:border-box;margin:0;padding:0;}
+ html{font-size:16px;}
+ body{font-family:'Inter',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--oi-canvas);color:var(--oi-ink);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;}
+ .display{font-family:'Fraunces','Palatino Linotype',Georgia,serif;}
+ code{font-family:'IBM Plex Mono',Consolas,Menlo,monospace;font-size:.85em;background:var(--oi-surface2);padding:1px 5px;border-radius:4px;}
+ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:30px 20px 100px;}
+ .kick{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oi-primary);font-weight:700;margin-bottom:8px;}
+ h1{font-family:'Fraunces',Georgia,serif;font-size:1.95rem;line-height:1.15;margin-bottom:12px;color:var(--oi-ink);}
+ .sub{color:var(--oi-muted);font-size:1.02rem;margin-bottom:26px;}
+ .sub b{color:var(--oi-ink);}
 
-  /* timeline */
-  ol.tl{list-style:none;padding:0;margin:0;position:relative;}
-  ol.tl::before{content:"";position:absolute;left:20px;top:8px;bottom:8px;width:2px;background:var(--oi-line);}
-  ol.tl>li{position:relative;padding:0 0 18px 56px;}
-  .dot{position:absolute;left:10px;top:2px;width:22px;height:22px;border-radius:50%;background:var(--oi-primary-btn);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:700;border:3px solid var(--oi-canvas);}
-  li.l3 .dot,li.l4 .dot{background:var(--oi-accent);color:#1C1E2E;}
-  .stage{background:var(--oi-surface);border:1px solid var(--oi-line);border-radius:var(--oi-radius);padding:14px 16px;}
-  .stage h3{font-size:1.05rem;color:var(--oi-ink);margin-bottom:3px;}
-  .stage .does{font-size:.9rem;color:var(--oi-muted);margin-bottom:9px;}
-  .meta{display:flex;flex-wrap:wrap;gap:6px;}
-  .chip{font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.04em;padding:3px 8px;border-radius:20px;border:1px solid var(--oi-line);background:var(--oi-surface2);color:var(--oi-muted);}
-  .chip.tool{color:var(--oi-primary);border-color:var(--oi-primary);}
-  .chip.k{color:var(--oi-accent);border-color:var(--oi-accent);font-weight:700;}
+ /* timeline */
+ ol.tl{list-style:none;padding:0;margin:0;position:relative;}
+ ol.tl::before{content:"";position:absolute;left:20px;top:8px;bottom:8px;width:2px;background:var(--oi-line);}
+ ol.tl>li{position:relative;padding:0 0 18px 56px;}
+ .dot{position:absolute;left:10px;top:2px;width:22px;height:22px;border-radius:50%;background:var(--oi-primary-btn);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:700;border:3px solid var(--oi-canvas);}
+ li.l3 .dot,li.l4 .dot{background:var(--oi-accent);color:#1C1E2E;}
+ .stage{background:var(--oi-surface);border:1px solid var(--oi-line);border-radius:var(--oi-radius);padding:14px 16px;}
+ .stage h3{font-size:1.05rem;color:var(--oi-ink);margin-bottom:3px;}
+ .stage .does{font-size:.9rem;color:var(--oi-muted);margin-bottom:9px;}
+ .meta{display:flex;flex-wrap:wrap;gap:6px;}
+ .chip{font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.04em;padding:3px 8px;border-radius:20px;border:1px solid var(--oi-line);background:var(--oi-surface2);color:var(--oi-muted);}
+ .chip.tool{color:var(--oi-primary);border-color:var(--oi-primary);}
+ .chip.k{color:var(--oi-accent);border-color:var(--oi-accent);font-weight:700;}
 
-  h2{font-size:1.3rem;color:var(--oi-ink);margin:34px 0 10px;}
-  .why li{margin:0 0 8px 18px;color:var(--oi-muted);font-size:.93rem;}
-  .why b{color:var(--oi-ink);}
-  .tools{border:1px dashed var(--oi-line);border-radius:var(--oi-radius);padding:14px 16px;margin-top:12px;font-size:.9rem;color:var(--oi-muted);}
-  .tools b{color:var(--oi-ink);}
-  .nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;}
-  a.pill{display:inline-block;padding:9px 14px;border:1px solid var(--oi-line);border-radius:8px;background:var(--oi-surface);color:var(--oi-ink)!important;text-decoration:none;font-weight:600;font-size:.86rem;}
-  a.pill:hover{border-color:var(--oi-primary);}
-  footer.disc{max-width:760px;margin:0 auto;padding:0 20px 40px;font-size:.76rem;color:var(--oi-muted);font-style:italic;}
+ h2{font-size:1.3rem;color:var(--oi-ink);margin:34px 0 10px;}
+ .why li{margin:0 0 8px 18px;color:var(--oi-muted);font-size:.93rem;}
+ .why b{color:var(--oi-ink);}
+ .tools{border:1px dashed var(--oi-line);border-radius:var(--oi-radius);padding:14px 16px;margin-top:12px;font-size:.9rem;color:var(--oi-muted);}
+ .tools b{color:var(--oi-ink);}
+ .nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;}
+ .pi{width:17px;height:17px;flex:none;color:var(--oi-primary);}
+ a.pill{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--oi-line);border-radius:8px;background:var(--oi-surface);color:var(--oi-ink)!important;text-decoration:none;font-weight:600;font-size:.86rem;}
+ a.pill:hover{border-color:var(--oi-primary);}
+ footer.disc{max-width:760px;margin:0 auto;padding:0 20px 40px;font-size:.76rem;color:var(--oi-muted);font-style:italic;}
 </style>
 </head>
 <body>
 <a href="#main" class="skip-link" style="position:absolute;left:-9999px">Skip to content</a>
 <header class="oi-site-header">
-  <div class="oi-brand">
-    <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-brand-name">Ana Eslava-Graterol</a>
-    <span class="oi-brand-role" data-i18n="brand-role">LXD · Compliance · MedTech</span>
-  </div>
-  <div class="oi-ctrl-row">
-    <a href="../acceso/" class="oi-ctrl-btn oi-back-btn" data-i18n="nav-demos">Demos</a>
-    <button id="oi-theme-btn" class="oi-ctrl-btn" aria-label="Theme">Light</button>
-  </div>
+ <div class="oi-brand">
+ <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-brand-name">Ana Eslava-Graterol</a>
+ <span class="oi-brand-role" data-i18n="brand-role">LXD · Compliance · MedTech</span>
+ </div>
+ <div class="oi-ctrl-row">
+ <a href="../acceso/" class="oi-ctrl-btn oi-back-btn" data-i18n="nav-demos">Demos</a>
+ <button id="oi-theme-btn" class="oi-ctrl-btn" aria-label="Theme">Light</button>
+ </div>
 </header>
 
 <main id="main">
-  <div class="kick" data-i18n="kick">Open portfolio example · Learning pathway</div>
-  <h1 class="display" data-i18n="h1">Pedagogical journey</h1>
-  <p class="sub" data-i18n="sub">One gated line from motivation to proof: <b>motivate → learn → practise → prove mastery → supervised real practice → qualify → results.</b> The learner never touches real material until the error has been rehearsed out.</p>
+ <div class="kick" data-i18n="kick">Open portfolio example · Learning pathway</div>
+ <h1 class="display" data-i18n="h1">Pedagogical journey</h1>
+ <p class="sub" data-i18n="sub">One gated line from motivation to proof: <b>motivate → learn → practise → prove mastery → supervised real practice → qualify → results.</b> The learner never touches real material until the error has been rehearsed out.</p>
 
-  <ol class="tl">
-    <li class="l1"><span class="dot">0</span><div class="stage"><h3 data-i18n="s0h">Hook / awareness</h3><p class="does" data-i18n="s0d">Sees why the stitch matters — "a life depends on this stitch" — and accepts the stakes.</p><div class="meta"><span class="chip tool" data-i18n="s0t">Rise 360 lesson</span><span class="chip" data-i18n="s0a">Reaction check</span><span class="chip k">L1</span></div></div></li>
-    <li class="l2"><span class="dot">1</span><div class="stage"><h3 data-i18n="s1h">Knowledge & procedure</h3><p class="does" data-i18n="s1d">Names the components; reads the TWI Job Breakdown — Important Steps · Key Points · Reasons.</p><div class="meta"><span class="chip tool" data-i18n="s1t">Rise 360 lesson</span><span class="chip" data-i18n="s1a">Formative checks (gated)</span><span class="chip k">L2</span></div></div></li>
-    <li class="l2"><span class="dot">2</span><div class="stage"><h3 data-i18n="s2h">Guided simulator practice</h3><p class="does" data-i18n="s2d">Orients commissures, chooses magnification, steadies with forceps, places each stitch in sequence.</p><div class="meta"><span class="chip tool" data-i18n="s2t">Storyline 360 object (in Rise)</span><span class="chip" data-i18n="s2a">Coached · amber "needs review"</span><span class="chip k">L2</span></div></div></li>
-    <li class="l2"><span class="dot">3</span><div class="stage"><h3 data-i18n="s3h">Zero-Gate mastery</h3><p class="does" data-i18n="s3d">Completes a full pass with 0 sequence errors, forceps each stitch, within tolerance.</p><div class="meta"><span class="chip tool" data-i18n="s3t">Storyline simulator</span><span class="chip" data-i18n="s3a">Mastery gate (100% critical) · unlimited attempts · xAPI/SCORM</span><span class="chip k">L2</span></div></div></li>
-    <li class="l2"><span class="dot">4</span><div class="stage"><h3 data-i18n="s4h">Handoff</h3><p class="does" data-i18n="s4d">Unlocks supervised practice; the auditable record travels with them.</p><div class="meta"><span class="chip tool" data-i18n="s4t">LMS (SCORM) / LRS (xAPI)</span><span class="chip" data-i18n="s4a">Completion + export</span></div></div></li>
-    <li class="l3"><span class="dot">5</span><div class="stage"><h3 data-i18n="s5h">Supervised hands-on practice</h3><p class="does" data-i18n="s5d">Performs the real suturing on the station under a trained observer.</p><div class="meta"><span class="chip tool" data-i18n="s5t">Real material · station</span><span class="chip" data-i18n="s5a">L3 observation checklist</span><span class="chip k">L3</span></div></div></li>
-    <li class="l3"><span class="dot">6</span><div class="stage"><h3 data-i18n="s6h">Qualification</h3><p class="does" data-i18n="s6d">Is signed off against the site's rules.</p><div class="meta"><span class="chip tool" data-i18n="s6t">Quality / SME (DHR)</span><span class="chip" data-i18n="s6a">Sign-off [VERIFY]</span><span class="chip k">L3</span></div></div></li>
-    <li class="l4"><span class="dot">7</span><div class="stage"><h3 data-i18n="s7h">On-the-line results</h3><p class="does" data-i18n="s7d">Works on production; the cohort is tracked for transfer.</p><div class="meta"><span class="chip tool" data-i18n="s7t">Line / MES · Quality</span><span class="chip" data-i18n="s7a">First-pass yield · scrap · defect rate</span><span class="chip k">L4</span></div></div></li>
-  </ol>
+ <ol class="tl">
+ <li class="l1"><span class="dot">0</span><div class="stage"><h3 data-i18n="s0h">Hook / awareness</h3><p class="does" data-i18n="s0d">Sees why the stitch matters — "a life depends on this stitch" — and accepts the stakes.</p><div class="meta"><span class="chip tool" data-i18n="s0t">Rise 360 lesson</span><span class="chip" data-i18n="s0a">Reaction check</span><span class="chip k">L1</span></div></div></li>
+ <li class="l2"><span class="dot">1</span><div class="stage"><h3 data-i18n="s1h">Knowledge & procedure</h3><p class="does" data-i18n="s1d">Names the components; reads the TWI Job Breakdown — Important Steps · Key Points · Reasons.</p><div class="meta"><span class="chip tool" data-i18n="s1t">Rise 360 lesson</span><span class="chip" data-i18n="s1a">Formative checks (gated)</span><span class="chip k">L2</span></div></div></li>
+ <li class="l2"><span class="dot">2</span><div class="stage"><h3 data-i18n="s2h">Guided simulator practice</h3><p class="does" data-i18n="s2d">Orients commissures, chooses magnification, steadies with forceps, places each stitch in sequence.</p><div class="meta"><span class="chip tool" data-i18n="s2t">Storyline 360 object (in Rise)</span><span class="chip" data-i18n="s2a">Coached · amber "needs review"</span><span class="chip k">L2</span></div></div></li>
+ <li class="l2"><span class="dot">3</span><div class="stage"><h3 data-i18n="s3h">Zero-Gate mastery</h3><p class="does" data-i18n="s3d">Completes a full pass with 0 sequence errors, forceps each stitch, within tolerance.</p><div class="meta"><span class="chip tool" data-i18n="s3t">Storyline simulator</span><span class="chip" data-i18n="s3a">Mastery gate (100% critical) · unlimited attempts · xAPI/SCORM</span><span class="chip k">L2</span></div></div></li>
+ <li class="l2"><span class="dot">4</span><div class="stage"><h3 data-i18n="s4h">Handoff</h3><p class="does" data-i18n="s4d">Unlocks supervised practice; the auditable record travels with them.</p><div class="meta"><span class="chip tool" data-i18n="s4t">LMS (SCORM) / LRS (xAPI)</span><span class="chip" data-i18n="s4a">Completion + export</span></div></div></li>
+ <li class="l3"><span class="dot">5</span><div class="stage"><h3 data-i18n="s5h">Supervised hands-on practice</h3><p class="does" data-i18n="s5d">Performs the real suturing on the station under a trained observer.</p><div class="meta"><span class="chip tool" data-i18n="s5t">Real material · station</span><span class="chip" data-i18n="s5a">L3 observation checklist</span><span class="chip k">L3</span></div></div></li>
+ <li class="l3"><span class="dot">6</span><div class="stage"><h3 data-i18n="s6h">Qualification</h3><p class="does" data-i18n="s6d">Is signed off against the site's rules.</p><div class="meta"><span class="chip tool" data-i18n="s6t">Quality / SME (DHR)</span><span class="chip" data-i18n="s6a">Sign-off</span><span class="chip k">L3</span></div></div></li>
+ <li class="l4"><span class="dot">7</span><div class="stage"><h3 data-i18n="s7h">On-the-line results</h3><p class="does" data-i18n="s7d">Works on production; the cohort is tracked for transfer.</p><div class="meta"><span class="chip tool" data-i18n="s7t">Line / MES · Quality</span><span class="chip" data-i18n="s7a">First-pass yield · scrap · defect rate</span><span class="chip k">L4</span></div></div></li>
+ </ol>
 
-  <h2 data-i18n="whyh">Why this order</h2>
-  <ul class="why">
-    <li data-i18n="why1"><b>Motivation before procedure</b> (0): adults engage when the stakes are real (andragogy).</li>
-    <li data-i18n="why2"><b>Knowledge before hands</b> (1): the TWI Job Breakdown makes practice meaningful, not rote.</li>
-    <li data-i18n="why3"><b>Rehearse the decision before the motor act</b> (2–3): the simulator isolates decision + sequence with zero waste; the error is rehearsed out, never scrapped in.</li>
-    <li data-i18n="why4"><b>Mastery, not completion</b> (3): the Zero-Gate requires 100% on critical items, unlimited attempts; errors are coached, never punished.</li>
-    <li data-i18n="why5"><b>Transfer is proven on real material</b> (5–7): the browser can't measure motor skill, so an observer confirms it (L3) and the line confirms the result (L4).</li>
-  </ul>
+ <h2 data-i18n="whyh">Why this order</h2>
+ <ul class="why">
+ <li data-i18n="why1"><b>Motivation before procedure</b> (0): adults engage when the stakes are real (andragogy).</li>
+ <li data-i18n="why2"><b>Knowledge before hands</b> (1): the TWI Job Breakdown makes practice meaningful, not rote.</li>
+ <li data-i18n="why3"><b>Rehearse the decision before the motor act</b> (2–3): the simulator isolates decision + sequence with zero waste; the error is rehearsed out, never scrapped in.</li>
+ <li data-i18n="why4"><b>Mastery, not completion</b> (3): the Zero-Gate requires 100% on critical items, unlimited attempts; errors are coached, never punished.</li>
+ <li data-i18n="why5"><b>Transfer is proven on real material</b> (5–7): the browser can't measure motor skill, so an observer confirms it (L3) and the line confirms the result (L4).</li>
+ </ul>
 
-  <div class="tools" data-i18n="tools"><b>Tools (honest).</b> <b>Rise 360</b> hosts the surrounding lesson (0–1). <b>Storyline 360</b> hosts the simulator (2–3) — the free-form drag/rotate, slider tolerances, variables and zero-error branching need slide-level logic Rise's block model can't express; <b>WebGL/3D</b> is the production target. The HTML/JS demo in this repo is the <b>pilot that proves the interaction</b>, not a Storyline build.</div>
+ <div class="tools" data-i18n="tools"><b>Tools (honest).</b> <b>Rise 360</b> hosts the surrounding lesson (0–1). <b>Storyline 360</b> hosts the simulator (2–3) — the free-form drag/rotate, slider tolerances, variables and zero-error branching need slide-level logic Rise's block model can't express; <b>WebGL/3D</b> is the production target. The HTML/JS demo in this repo is the <b>pilot that proves the interaction</b>, not a Storyline build.</div>
 
-  <div class="nav">
-    <a class="pill" href="../disenos-instruccionales/" data-i18n="n1">📐 Design documents</a>
-    <a class="pill" href="../acceso/" data-i18n="n2">▶ Live simulators</a>
-  </div>
+ <div class="nav">
+ <a class="pill" href="../disenos-instruccionales/"><svg class="pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h6M9.5 15h6M9.5 9h2.5"/></svg><span data-i18n="n1">Design documents</span></a>
+ <a class="pill" href="../acceso/"><svg class="pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg><span data-i18n="n2">Live simulators</span></a>
+ </div>
 </main>
 
-<footer class="disc" data-i18n="footer">AI-assisted instructional design under human authorship and governance (EU AI Act 2024/1689, Art. 50). Author: Ana Eslava-Graterol. Regulated values marked [VERIFY]; brand-neutral.</footer>
+<footer class="disc" data-i18n="footer">AI-assisted instructional design under human authorship and governance (EU AI Act 2024/1689, Art. 50). Author: Ana Eslava-Graterol. Regulated values marked; brand-neutral.</footer>
 
 <script>
 window.PAGE_I18N = {
-  en: {
-    "brand-role":"LXD · Compliance · MedTech","nav-demos":"Demos",
-    "kick":"Open portfolio example · Learning pathway","h1":"Pedagogical journey",
-    "sub":"One gated line from motivation to proof: <b>motivate → learn → practise → prove mastery → supervised real practice → qualify → results.</b> The learner never touches real material until the error has been rehearsed out.",
-    "s0h":"Hook / awareness","s0d":"Sees why the stitch matters — \"a life depends on this stitch\" — and accepts the stakes.","s0t":"Rise 360 lesson","s0a":"Reaction check",
-    "s1h":"Knowledge & procedure","s1d":"Names the components; reads the TWI Job Breakdown — Important Steps · Key Points · Reasons.","s1t":"Rise 360 lesson","s1a":"Formative checks (gated)",
-    "s2h":"Guided simulator practice","s2d":"Orients commissures, chooses magnification, steadies with forceps, places each stitch in sequence.","s2t":"Storyline 360 object (in Rise)","s2a":"Coached · amber \"needs review\"",
-    "s3h":"Zero-Gate mastery","s3d":"Completes a full pass with 0 sequence errors, forceps each stitch, within tolerance.","s3t":"Storyline simulator","s3a":"Mastery gate (100% critical) · unlimited attempts · xAPI/SCORM",
-    "s4h":"Handoff","s4d":"Unlocks supervised practice; the auditable record travels with them.","s4t":"LMS (SCORM) / LRS (xAPI)","s4a":"Completion + export",
-    "s5h":"Supervised hands-on practice","s5d":"Performs the real suturing on the station under a trained observer.","s5t":"Real material · station","s5a":"L3 observation checklist",
-    "s6h":"Qualification","s6d":"Is signed off against the site's rules.","s6t":"Quality / SME (DHR)","s6a":"Sign-off [VERIFY]",
-    "s7h":"On-the-line results","s7d":"Works on production; the cohort is tracked for transfer.","s7t":"Line / MES · Quality","s7a":"First-pass yield · scrap · defect rate",
-    "whyh":"Why this order",
-    "why1":"<b>Motivation before procedure</b> (0): adults engage when the stakes are real (andragogy).",
-    "why2":"<b>Knowledge before hands</b> (1): the TWI Job Breakdown makes practice meaningful, not rote.",
-    "why3":"<b>Rehearse the decision before the motor act</b> (2–3): the simulator isolates decision + sequence with zero waste; the error is rehearsed out, never scrapped in.",
-    "why4":"<b>Mastery, not completion</b> (3): the Zero-Gate requires 100% on critical items, unlimited attempts; errors are coached, never punished.",
-    "why5":"<b>Transfer is proven on real material</b> (5–7): the browser can't measure motor skill, so an observer confirms it (L3) and the line confirms the result (L4).",
-    "tools":"<b>Tools (honest).</b> <b>Rise 360</b> hosts the surrounding lesson (0–1). <b>Storyline 360</b> hosts the simulator (2–3) — the free-form drag/rotate, slider tolerances, variables and zero-error branching need slide-level logic Rise's block model can't express; <b>WebGL/3D</b> is the production target. The HTML/JS demo in this repo is the <b>pilot that proves the interaction</b>, not a Storyline build.",
-    "n1":"📐 Design documents","n2":"▶ Live simulators",
-    "footer":"AI-assisted instructional design under human authorship and governance (EU AI Act 2024/1689, Art. 50). Author: Ana Eslava-Graterol. Regulated values marked [VERIFY]; brand-neutral."
-  },
-  es: {
-    "brand-role":"LXD · Compliance · MedTech","nav-demos":"Demos",
-    "kick":"Ejemplo abierto de portafolio · Recorrido de aprendizaje","h1":"Recorrido pedagógico",
-    "sub":"Una línea con compuertas de la motivación a la prueba: <b>motivar → aprender → practicar → demostrar dominio → práctica real supervisada → cualificar → resultados.</b> El aprendiz no toca material real hasta haber ensayado fuera el error.",
-    "s0h":"Gancho / concienciación","s0d":"Ve por qué importa la puntada — \"una vida depende de esta puntada\" — y acepta lo que está en juego.","s0t":"Lección Rise 360","s0a":"Comprobación de reacción",
-    "s1h":"Conocimiento y procedimiento","s1d":"Nombra los componentes; lee el desglose TWI — Pasos importantes · Puntos clave · Razones.","s1t":"Lección Rise 360","s1a":"Comprobaciones formativas (con gate)",
-    "s2h":"Práctica guiada en el simulador","s2d":"Orienta comisuras, elige aumento, estabiliza con pinza, coloca cada puntada en secuencia.","s2t":"Objeto Storyline 360 (en Rise)","s2a":"Con coaching · ámbar \"revisar\"",
-    "s3h":"Dominio Cero-Gate","s3d":"Completa una pasada con 0 errores de secuencia, pinza en cada puntada, dentro de tolerancia.","s3t":"Simulador Storyline","s3a":"Compuerta de dominio (100% crítico) · intentos ilimitados · xAPI/SCORM",
-    "s4h":"Traspaso","s4d":"Desbloquea la práctica supervisada; el registro auditable viaja con él.","s4t":"LMS (SCORM) / LRS (xAPI)","s4a":"Finalización + exportación",
-    "s5h":"Práctica supervisada","s5d":"Ejecuta el surcido real en la estación bajo un observador formado.","s5t":"Material real · estación","s5a":"Lista de observación N3",
-    "s6h":"Cualificación","s6d":"Recibe la firma contra las reglas del sitio.","s6t":"Calidad / SME (DHR)","s6a":"Firma [VERIFY]",
-    "s7h":"Resultados en línea","s7d":"Trabaja en producción; se sigue a la cohorte para la transferencia.","s7t":"Línea / MES · Calidad","s7a":"Primera pasada · scrap · tasa de defectos",
-    "whyh":"Por qué este orden",
-    "why1":"<b>Motivación antes que procedimiento</b> (0): el adulto se implica cuando lo que está en juego es real (andragogía).",
-    "why2":"<b>Conocimiento antes que manos</b> (1): el desglose TWI hace la práctica significativa, no mecánica.",
-    "why3":"<b>Ensayar la decisión antes del acto motor</b> (2–3): el simulador aísla decisión + secuencia con cero desperdicio; el error se ensaya fuera, no se desecha dentro.",
-    "why4":"<b>Dominio, no finalización</b> (3): el Cero-Gate exige 100% en ítems críticos, intentos ilimitados; los errores se acompañan, no se castigan.",
-    "why5":"<b>La transferencia se prueba en material real</b> (5–7): el navegador no puede medir la destreza motora, así que un observador la confirma (N3) y la línea confirma el resultado (N4).",
-    "tools":"<b>Herramientas (honesto).</b> <b>Rise 360</b> aloja la lección envolvente (0–1). <b>Storyline 360</b> aloja el simulador (2–3) — el arrastre/rotación libre, las tolerancias de deslizador, las variables y la ramificación cero-error necesitan lógica a nivel de diapositiva que el modelo de bloques de Rise no expresa; <b>WebGL/3D</b> es el objetivo de producción. La demo HTML/JS de este repo es el <b>piloto que prueba la interacción</b>, no una build de Storyline.",
-    "n1":"📐 Documentos de diseño","n2":"▶ Simuladores en vivo",
-    "footer":"Diseño instruccional asistido por IA bajo autoría y gobernanza humana (Ley de IA de la UE 2024/1689, art. 50). Autora: Ana Eslava-Graterol. Valores regulados marcados [VERIFY]; marca neutra."
-  }
+ en: {
+ "brand-role":"LXD · Compliance · MedTech","nav-demos":"Demos",
+ "kick":"Open portfolio example · Learning pathway","h1":"Pedagogical journey",
+ "sub":"One gated line from motivation to proof: <b>motivate → learn → practise → prove mastery → supervised real practice → qualify → results.</b> The learner never touches real material until the error has been rehearsed out.",
+ "s0h":"Hook / awareness","s0d":"Sees why the stitch matters — \"a life depends on this stitch\" — and accepts the stakes.","s0t":"Rise 360 lesson","s0a":"Reaction check",
+ "s1h":"Knowledge & procedure","s1d":"Names the components; reads the TWI Job Breakdown — Important Steps · Key Points · Reasons.","s1t":"Rise 360 lesson","s1a":"Formative checks (gated)",
+ "s2h":"Guided simulator practice","s2d":"Orients commissures, chooses magnification, steadies with forceps, places each stitch in sequence.","s2t":"Storyline 360 object (in Rise)","s2a":"Coached · amber \"needs review\"",
+ "s3h":"Zero-Gate mastery","s3d":"Completes a full pass with 0 sequence errors, forceps each stitch, within tolerance.","s3t":"Storyline simulator","s3a":"Mastery gate (100% critical) · unlimited attempts · xAPI/SCORM",
+ "s4h":"Handoff","s4d":"Unlocks supervised practice; the auditable record travels with them.","s4t":"LMS (SCORM) / LRS (xAPI)","s4a":"Completion + export",
+ "s5h":"Supervised hands-on practice","s5d":"Performs the real suturing on the station under a trained observer.","s5t":"Real material · station","s5a":"L3 observation checklist",
+ "s6h":"Qualification","s6d":"Is signed off against the site's rules.","s6t":"Quality / SME (DHR)","s6a":"Sign-off",
+ "s7h":"On-the-line results","s7d":"Works on production; the cohort is tracked for transfer.","s7t":"Line / MES · Quality","s7a":"First-pass yield · scrap · defect rate",
+ "whyh":"Why this order",
+ "why1":"<b>Motivation before procedure</b> (0): adults engage when the stakes are real (andragogy).",
+ "why2":"<b>Knowledge before hands</b> (1): the TWI Job Breakdown makes practice meaningful, not rote.",
+ "why3":"<b>Rehearse the decision before the motor act</b> (2–3): the simulator isolates decision + sequence with zero waste; the error is rehearsed out, never scrapped in.",
+ "why4":"<b>Mastery, not completion</b> (3): the Zero-Gate requires 100% on critical items, unlimited attempts; errors are coached, never punished.",
+ "why5":"<b>Transfer is proven on real material</b> (5–7): the browser can't measure motor skill, so an observer confirms it (L3) and the line confirms the result (L4).",
+ "tools":"<b>Tools (honest).</b> <b>Rise 360</b> hosts the surrounding lesson (0–1). <b>Storyline 360</b> hosts the simulator (2–3) — the free-form drag/rotate, slider tolerances, variables and zero-error branching need slide-level logic Rise's block model can't express; <b>WebGL/3D</b> is the production target. The HTML/JS demo in this repo is the <b>pilot that proves the interaction</b>, not a Storyline build.",
+ "n1":"Design documents","n2":"Live simulators",
+ "footer":"AI-assisted instructional design under human authorship and governance (EU AI Act 2024/1689, Art. 50). Author: Ana Eslava-Graterol. Regulated values marked; brand-neutral."
+ },
+ es: {
+ "brand-role":"LXD · Compliance · MedTech","nav-demos":"Demos",
+ "kick":"Ejemplo abierto de portafolio · Recorrido de aprendizaje","h1":"Recorrido pedagógico",
+ "sub":"Una línea con compuertas de la motivación a la prueba: <b>motivar → aprender → practicar → demostrar dominio → práctica real supervisada → cualificar → resultados.</b> El aprendiz no toca material real hasta haber ensayado fuera el error.",
+ "s0h":"Gancho / concienciación","s0d":"Ve por qué importa la puntada — \"una vida depende de esta puntada\" — y acepta lo que está en juego.","s0t":"Lección Rise 360","s0a":"Comprobación de reacción",
+ "s1h":"Conocimiento y procedimiento","s1d":"Nombra los componentes; lee el desglose TWI — Pasos importantes · Puntos clave · Razones.","s1t":"Lección Rise 360","s1a":"Comprobaciones formativas (con gate)",
+ "s2h":"Práctica guiada en el simulador","s2d":"Orienta comisuras, elige aumento, estabiliza con pinza, coloca cada puntada en secuencia.","s2t":"Objeto Storyline 360 (en Rise)","s2a":"Con coaching · ámbar \"revisar\"",
+ "s3h":"Dominio Cero-Gate","s3d":"Completa una pasada con 0 errores de secuencia, pinza en cada puntada, dentro de tolerancia.","s3t":"Simulador Storyline","s3a":"Compuerta de dominio (100% crítico) · intentos ilimitados · xAPI/SCORM",
+ "s4h":"Traspaso","s4d":"Desbloquea la práctica supervisada; el registro auditable viaja con él.","s4t":"LMS (SCORM) / LRS (xAPI)","s4a":"Finalización + exportación",
+ "s5h":"Práctica supervisada","s5d":"Ejecuta el surcido real en la estación bajo un observador formado.","s5t":"Material real · estación","s5a":"Lista de observación N3",
+ "s6h":"Cualificación","s6d":"Recibe la firma contra las reglas del sitio.","s6t":"Calidad / SME (DHR)","s6a":"Firma",
+ "s7h":"Resultados en línea","s7d":"Trabaja en producción; se sigue a la cohorte para la transferencia.","s7t":"Línea / MES · Calidad","s7a":"Primera pasada · scrap · tasa de defectos",
+ "whyh":"Por qué este orden",
+ "why1":"<b>Motivación antes que procedimiento</b> (0): el adulto se implica cuando lo que está en juego es real (andragogía).",
+ "why2":"<b>Conocimiento antes que manos</b> (1): el desglose TWI hace la práctica significativa, no mecánica.",
+ "why3":"<b>Ensayar la decisión antes del acto motor</b> (2–3): el simulador aísla decisión + secuencia con cero desperdicio; el error se ensaya fuera, no se desecha dentro.",
+ "why4":"<b>Dominio, no finalización</b> (3): el Cero-Gate exige 100% en ítems críticos, intentos ilimitados; los errores se acompañan, no se castigan.",
+ "why5":"<b>La transferencia se prueba en material real</b> (5–7): el navegador no puede medir la destreza motora, así que un observador la confirma (N3) y la línea confirma el resultado (N4).",
+ "tools":"<b>Herramientas (honesto).</b> <b>Rise 360</b> aloja la lección envolvente (0–1). <b>Storyline 360</b> aloja el simulador (2–3) — el arrastre/rotación libre, las tolerancias de deslizador, las variables y la ramificación cero-error necesitan lógica a nivel de diapositiva que el modelo de bloques de Rise no expresa; <b>WebGL/3D</b> es el objetivo de producción. La demo HTML/JS de este repo es el <b>piloto que prueba la interacción</b>, no una build de Storyline.",
+ "n1":"Documentos de diseño","n2":"Simuladores en vivo",
+ "footer":"Diseño instruccional asistido por IA bajo autoría y gobernanza humana (Ley de IA de la UE 2024/1689, art. 50). Autora: Ana Eslava-Graterol. Valores regulados marcados; marca neutra."
+ }
 };
 </script>
 <script>
