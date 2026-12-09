@@ -1,44 +1,131 @@
+<!-- ============================================================
+     FILE: acceso/index.html
+     WHAT IT IS: Open landing/hub for the Zero-Error Suturing project.
+                 Lists the live demos + the instructional-design document
+                 index. Bilingual EN/ES · Ocean Ink · light/dark · WCAG 2.2 AA.
+                 Consistent with /disenos-instruccionales/ and the simulators.
+     ============================================================ -->
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Demos · Surcido cero-error</title>
-<meta name="description" content="Demos interactivos del proyecto de surcido cero-error (válvula transcatéter Clase III, marca neutra): simuladores por válvula, TWI Job Instruction, telemetría xAPI/cmi5. Ejemplo abierto de portafolio.">
+<title>Demos · Zero-Error Suturing</title>
+<meta name="description" content="Open portfolio hub for the Zero-Error Suturing project (Class III transcatheter valve, brand-neutral): per-valve simulators, the instructional-design documents, TWI Job Instruction, xAPI/cmi5 telemetry. Bilingual EN/ES.">
 <link rel="stylesheet" href="../shared/oi.css">
+<script src="../shared/i18n.js" defer></script>
 <style>
-  body{font-family:'Inter',system-ui,sans-serif;background:#0E1428;color:#EAF0FF;margin:0;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:40px 24px;}
-  .wrap{max-width:640px;width:100%;}
-  .kick{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#9DB2FF;}
-  h1{font-family:'Fraunces',Georgia,serif;font-size:1.7rem;margin:4px 0 8px;}
-  .sub{color:#A9B8F5;font-size:.95rem;margin:0 0 20px;line-height:1.55;}
-  ul{list-style:none;padding:0;margin:0 0 20px;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{font-size:16px;}
+  body{font-family:'Inter',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--oi-canvas);color:var(--oi-ink);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;}
+  .display{font-family:'Fraunces','Palatino Linotype',Georgia,serif;}
+  code{font-family:'IBM Plex Mono',Consolas,Menlo,monospace;font-size:.85em;background:var(--oi-surface2);padding:1px 5px;border-radius:4px;}
+
+  main{flex:1;width:100%;max-width:680px;margin:0 auto;padding:30px 20px 100px;}
+  .kick{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oi-primary);font-weight:700;margin-bottom:8px;}
+  h1{font-family:'Fraunces',Georgia,serif;font-size:1.9rem;line-height:1.15;margin-bottom:12px;color:var(--oi-ink);}
+  .sub{color:var(--oi-muted);font-size:1rem;margin-bottom:24px;}
+
+  .lab{font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--oi-muted);font-weight:700;margin:22px 0 10px;}
+  ul{list-style:none;padding:0;margin:0;}
   li{margin-bottom:10px;}
-  a.demo{display:block;padding:14px 16px;border:1px solid #2A3566;border-radius:10px;background:#121a35;color:#EAF0FF;text-decoration:none;font-weight:600;}
-  a.demo:hover{border-color:#6E7BFF;}
-  a.demo span{display:block;color:#A9B8F5;font-size:.8rem;font-weight:400;margin-top:2px;}
-  .ctx{border:1px solid #2A3566;border-radius:10px;background:#0f1730;padding:14px 16px;font-size:.86rem;color:#C7D2F7;line-height:1.55;}
-  .ctx b{color:#EAF0FF;}
-  .back{display:inline-block;margin-top:18px;color:#9DB2FF;font-size:.85rem;text-decoration:none;}
+  a.demo{display:block;padding:15px 17px;border:1px solid var(--oi-line);border-radius:var(--oi-radius);background:var(--oi-surface);color:var(--oi-ink)!important;text-decoration:none;font-weight:600;}
+  a.demo:hover{border-color:var(--oi-primary);}
+  a.demo:focus-visible{outline:3px solid var(--oi-focus);outline-offset:2px;}
+  a.demo span{display:block;color:var(--oi-muted)!important;font-size:.82rem;font-weight:400;margin-top:3px;}
+  a.demo.feature{border-color:var(--oi-primary);background:var(--oi-surface2);}
+
+  .ctx{border:1px solid var(--oi-line);border-radius:var(--oi-radius);background:var(--oi-surface2);padding:16px 18px;font-size:.88rem;color:var(--oi-muted);margin-top:26px;}
+  .ctx b{color:var(--oi-ink);}
+  footer.disc{max-width:680px;margin:0 auto;padding:0 20px 40px;font-size:.76rem;color:var(--oi-muted);font-style:italic;}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="kick">Portafolio abierto · Open portfolio example</div>
-  <h1>Surcido cero-error — demos</h1>
-  <p class="sub">Simuladores de diseño instruccional para el surcido manual de una <b>válvula transcatéter Clase III</b> (marca neutra). Práctica cero-desperdicio antes de tocar material real. Bilingüe EN/ES · telemetría xAPI/cmi5 · descargable como paquete SCORM.</p>
-  <ul>
-    <li><a class="demo" href="../disenos-instruccionales/" style="border-color:#6E7BFF;background:#15203f;">📐 Diseño instruccional — documentos descargables <span>El diseño detrás de los simuladores · Word EN/ES + ZIP por válvula · telemetría xAPI</span></a></li>
-    <li><a class="demo" href="../surcido-thv-sav/">Surcido — THV-in-SAV <span>Faldón acampanado</span></a></li>
-    <li><a class="demo" href="../surcido-thv-thv/">Surcido — Aortic THV-in-THV <span>Hilo-guía · un punto por celda</span></a></li>
-    <li><a class="demo" href="../surcido-mitral/">Surcido — THV-in-Surgical Mitral <span>Contorno en D</span></a></li>
-    <li><a class="demo" href="../simulador-4d/">Simulador 4D <span>Caso de diseño (D1–D7)</span></a></li>
-    <li><a class="demo" href="../simulador-twi/">Simulador TWI <span>Job Instruction</span></a></li>
-  </ul>
-  <div class="ctx">
-    <b>Diseño instruccional:</b> la simulación de válvulas es el entregable de la fase de <b>Desarrollo</b> de <b>ADDIE</b> (el objeto de aprendizaje construido), que habilita la <b>Implementación</b> (práctica sin desperdicio) y alimenta la <b>Evaluación</b> (telemetría como indicador adelantado · Kirkpatrick). El método es <b>TWI — Job Instruction</b> (Pasos importantes · Puntos clave · Razones) con <b>compuerta cero-error</b>.
+<a href="#main" class="skip-link" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="oi-site-header">
+  <div class="oi-brand">
+    <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-brand-name">Ana Eslava-Graterol</a>
+    <span class="oi-brand-role" data-i18n="brand-role">LXD · Compliance · MedTech</span>
   </div>
-  <a class="back" href="../">← Volver al bootcamp</a>
-</div>
+  <div class="oi-ctrl-row">
+    <a href="../" class="oi-ctrl-btn oi-back-btn" data-i18n="nav-back">Bootcamp</a>
+    <button id="oi-theme-btn" class="oi-ctrl-btn" aria-label="Theme">Light</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="kick" data-i18n="kick">Open portfolio example</div>
+  <h1 class="display" data-i18n="h1">Zero-Error Suturing — demos</h1>
+  <p class="sub" data-i18n="sub">Instructional-design simulators for the manual suturing of a <b>Class III transcatheter valve</b> (brand-neutral). Zero-waste practice before touching real material. Bilingual EN/ES · xAPI/cmi5 telemetry · downloadable as a SCORM package.</p>
+
+  <div class="lab" data-i18n="lab-design">Instructional design</div>
+  <ul>
+    <li><a class="demo feature" href="../disenos-instruccionales/" data-i18n="design-card">📐 Instructional-design documents <span>The design behind the simulators · editable Word EN/ES + a ZIP per valve · xAPI telemetry criteria</span></a></li>
+  </ul>
+
+  <div class="lab" data-i18n="lab-demos">Live simulators</div>
+  <ul>
+    <li><a class="demo" href="../surcido-thv-sav/" data-i18n="sim1">Suturing — THV-in-SAV <span>Flared sewing cuff</span></a></li>
+    <li><a class="demo" href="../surcido-thv-thv/" data-i18n="sim2">Suturing — Aortic THV-in-THV <span>Guide thread · one stitch per cell</span></a></li>
+    <li><a class="demo" href="../surcido-mitral/" data-i18n="sim3">Suturing — THV-in-Surgical Mitral <span>D-shaped contour</span></a></li>
+    <li><a class="demo" href="../simulador-4d/" data-i18n="sim4">4D Simulator <span>Design case (D1–D7)</span></a></li>
+    <li><a class="demo" href="../simulador-twi/" data-i18n="sim5">TWI Simulator <span>Job Instruction</span></a></li>
+  </ul>
+
+  <div class="ctx" data-i18n="ctx"><b>Instructional design:</b> the valve simulation is the <b>Development</b> deliverable of <b>ADDIE</b> (the built learning object), which enables <b>Implementation</b> (zero-waste practice) and feeds <b>Evaluation</b> (telemetry as a leading indicator · Kirkpatrick). The method is <b>TWI — Job Instruction</b> (Important Steps · Key Points · Reasons) with a <b>zero-error gate</b>.</div>
+</main>
+
+<footer class="disc" data-i18n="footer">AI-assisted instructional design under human authorship and governance (EU AI Act 2024/1689, Art. 50). Author: Ana Eslava-Graterol. Brand-neutral; no confidential manufacturer data is used.</footer>
+
+<script>
+window.PAGE_I18N = {
+  en: {
+    "brand-role":"LXD · Compliance · MedTech",
+    "nav-back":"Bootcamp",
+    "kick":"Open portfolio example",
+    "h1":"Zero-Error Suturing — demos",
+    "sub":"Instructional-design simulators for the manual suturing of a <b>Class III transcatheter valve</b> (brand-neutral). Zero-waste practice before touching real material. Bilingual EN/ES · xAPI/cmi5 telemetry · downloadable as a SCORM package.",
+    "lab-design":"Instructional design",
+    "design-card":"📐 Instructional-design documents <span>The design behind the simulators · editable Word EN/ES + a ZIP per valve · xAPI telemetry criteria</span>",
+    "lab-demos":"Live simulators",
+    "sim1":"Suturing — THV-in-SAV <span>Flared sewing cuff</span>",
+    "sim2":"Suturing — Aortic THV-in-THV <span>Guide thread · one stitch per cell</span>",
+    "sim3":"Suturing — THV-in-Surgical Mitral <span>D-shaped contour</span>",
+    "sim4":"4D Simulator <span>Design case (D1–D7)</span>",
+    "sim5":"TWI Simulator <span>Job Instruction</span>",
+    "ctx":"<b>Instructional design:</b> the valve simulation is the <b>Development</b> deliverable of <b>ADDIE</b> (the built learning object), which enables <b>Implementation</b> (zero-waste practice) and feeds <b>Evaluation</b> (telemetry as a leading indicator · Kirkpatrick). The method is <b>TWI — Job Instruction</b> (Important Steps · Key Points · Reasons) with a <b>zero-error gate</b>.",
+    "footer":"AI-assisted instructional design under human authorship and governance (EU AI Act 2024/1689, Art. 50). Author: Ana Eslava-Graterol. Brand-neutral; no confidential manufacturer data is used."
+  },
+  es: {
+    "brand-role":"LXD · Compliance · MedTech",
+    "nav-back":"Bootcamp",
+    "kick":"Ejemplo abierto de portafolio",
+    "h1":"Surcido cero-error — demos",
+    "sub":"Simuladores de diseño instruccional para el surcido manual de una <b>válvula transcatéter Clase III</b> (marca neutra). Práctica cero-desperdicio antes de tocar material real. Bilingüe EN/ES · telemetría xAPI/cmi5 · descargable como paquete SCORM.",
+    "lab-design":"Diseño instruccional",
+    "design-card":"📐 Documentos de diseño instruccional <span>El diseño detrás de los simuladores · Word editable EN/ES + un ZIP por válvula · criterios de telemetría xAPI</span>",
+    "lab-demos":"Simuladores en vivo",
+    "sim1":"Surcido — THV-in-SAV <span>Faldón acampanado</span>",
+    "sim2":"Surcido — Aortic THV-in-THV <span>Hilo-guía · un punto por celda</span>",
+    "sim3":"Surcido — THV-in-Surgical Mitral <span>Contorno en D</span>",
+    "sim4":"Simulador 4D <span>Caso de diseño (D1–D7)</span>",
+    "sim5":"Simulador TWI <span>Job Instruction</span>",
+    "ctx":"<b>Diseño instruccional:</b> la simulación de válvulas es el entregable de la fase de <b>Desarrollo</b> de <b>ADDIE</b> (el objeto de aprendizaje construido), que habilita la <b>Implementación</b> (práctica sin desperdicio) y alimenta la <b>Evaluación</b> (telemetría como indicador adelantado · Kirkpatrick). El método es <b>TWI — Job Instruction</b> (Pasos importantes · Puntos clave · Razones) con <b>compuerta cero-error</b>.",
+    "footer":"Diseño instruccional asistido por IA bajo autoría y gobernanza humana (Ley de IA de la UE 2024/1689, art. 50). Autora: Ana Eslava-Graterol. Marca neutra; no se usa información confidencial del fabricante."
+  }
+};
+</script>
+<script>
+/* Theme toggle (shared pattern) */
+(function(){
+  var btn=document.getElementById('oi-theme-btn');if(!btn)return;
+  var root=document.documentElement;var cycle=['dark','light','system'];
+  var nextLabel={dark:'Light',light:'Auto',system:'Dark'};
+  var saved=localStorage.getItem('oi-theme')||'dark';
+  function apply(t){if(t==='system')root.removeAttribute('data-theme');else root.setAttribute('data-theme',t);
+    var ni=(cycle.indexOf(t)+1)%cycle.length;btn.textContent=nextLabel[cycle[ni]];localStorage.setItem('oi-theme',t);saved=t;}
+  apply(saved);btn.addEventListener('click',function(){apply(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
+})();
+</script>
 </body>
 </html>
