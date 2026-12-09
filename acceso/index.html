@@ -1,73 +1,141 @@
+<!-- ============================================================
+     FILE: acceso/index.html
+     WHAT IT IS: Open landing/hub for the Zero-Error Suturing project.
+                 Lists the live demos + the instructional-design document
+                 index. Bilingual EN/ES · Ocean Ink · light/dark · WCAG 2.2 AA.
+                 Consistent with /disenos-instruccionales/ and the simulators.
+     ============================================================ -->
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Acceso a los demos · Access</title>
-<meta name="description" content="Clave maestra de acceso a los simuladores de surcido (demos privados).">
+<title>Demos · Zero-Error Suturing</title>
+<meta name="description" content="Open portfolio hub for the Zero-Error Suturing project (Class III transcatheter valve, brand-neutral): per-valve simulators, the instructional-design documents, TWI Job Instruction, xAPI/cmi5 telemetry. Bilingual EN/ES.">
 <link rel="stylesheet" href="../shared/oi.css">
+<script src="../shared/i18n.js" defer></script>
 <style>
-  body{font-family:'Inter',system-ui,sans-serif;background:#0E1428;color:#EAF0FF;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
-  .wrap{max-width:560px;width:100%;}
-  h1{font-family:'Fraunces',Georgia,serif;font-size:1.5rem;margin:0 0 6px;}
-  .sub{color:#A9B8F5;font-size:.95rem;margin:0 0 20px;line-height:1.5;}
-  #gate input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #33407A;background:#121a35;color:#EAF0FF;font:inherit;margin-bottom:10px;}
-  #gate button{width:100%;padding:12px;border-radius:10px;border:none;background:#3B5BD6;color:#fff;font:inherit;font-weight:700;cursor:pointer;min-height:48px;}
-  #gate .err{display:none;color:#F3B861;font-size:.85rem;margin-top:8px;}
-  #hub{display:none;}
-  .ok{color:#8FE0B0;font-size:.9rem;margin:0 0 14px;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{font-size:16px;}
+  body{font-family:'Inter',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--oi-canvas);color:var(--oi-ink);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;}
+  .display{font-family:'Fraunces','Palatino Linotype',Georgia,serif;}
+  code{font-family:'IBM Plex Mono',Consolas,Menlo,monospace;font-size:.85em;background:var(--oi-surface2);padding:1px 5px;border-radius:4px;}
+
+  main{flex:1;width:100%;max-width:680px;margin:0 auto;padding:30px 20px 100px;}
+  .kick{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oi-primary);font-weight:700;margin-bottom:8px;}
+  h1{font-family:'Fraunces',Georgia,serif;font-size:1.9rem;line-height:1.15;margin-bottom:12px;color:var(--oi-ink);}
+  .sub{color:var(--oi-muted);font-size:1rem;margin-bottom:24px;}
+
+  .lab{font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--oi-muted);font-weight:700;margin:22px 0 10px;}
   ul{list-style:none;padding:0;margin:0;}
   li{margin-bottom:10px;}
-  a.demo{display:block;padding:14px 16px;border:1px solid #2A3566;border-radius:10px;background:#121a35;color:#EAF0FF;text-decoration:none;font-weight:600;}
-  a.demo:hover{border-color:#6E7BFF;}
-  a.demo span{display:block;color:#A9B8F5;font-size:.8rem;font-weight:400;margin-top:2px;}
-  .note{color:#8FA0D8;font-size:.78rem;margin-top:16px;line-height:1.5;}
+  a.demo{display:block;padding:15px 17px;border:1px solid var(--oi-line);border-radius:var(--oi-radius);background:var(--oi-surface);color:var(--oi-ink)!important;text-decoration:none;font-weight:600;}
+  a.demo:hover{border-color:var(--oi-primary);}
+  a.demo:focus-visible{outline:3px solid var(--oi-focus);outline-offset:2px;}
+  a.demo span{display:block;color:var(--oi-muted)!important;font-size:.82rem;font-weight:400;margin-top:3px;}
+  a.demo.feature{border-color:var(--oi-primary);background:var(--oi-surface2);}
+  a.demo.has-ico{display:flex;gap:11px;align-items:flex-start;}
+  .ci{width:20px;height:20px;flex:none;margin-top:2px;color:var(--oi-primary);}
+  a.demo .demo-txt{display:block;color:var(--oi-ink)!important;font-weight:600;}
+  a.demo .demo-txt span{color:var(--oi-muted)!important;}
+
+  .ctx{border:1px solid var(--oi-line);border-radius:var(--oi-radius);background:var(--oi-surface2);padding:16px 18px;font-size:.88rem;color:var(--oi-muted);margin-top:26px;}
+  .ctx b{color:var(--oi-ink);}
+  footer.disc{max-width:680px;margin:0 auto;padding:0 20px 40px;font-size:.76rem;color:var(--oi-muted);font-style:italic;}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div id="gate">
-    <h1>Acceso restringido · Restricted</h1>
-    <p class="sub">Abre el <b>enlace de acceso</b> que te compartieron y entras directamente. Si llegaste sin él, pega la llave. · Open the access link you were given, or paste the key.</p>
-    <input id="kgInput" type="password" autocomplete="off" aria-label="Llave de acceso" placeholder="Llave · key">
-    <button id="kgBtn" type="button">Entrar · Enter</button>
-    <div class="err" id="kgErr">Llave incorrecta · Wrong key</div>
+<a href="#main" class="skip-link" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="oi-site-header">
+  <div class="oi-brand">
+    <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-brand-name">Ana Eslava-Graterol</a>
+    <span class="oi-brand-role" data-i18n="brand-role">LXD · Compliance · MedTech</span>
   </div>
-  <div id="hub">
-    <h1>Demos desbloqueados · Unlocked</h1>
-    <p class="ok">Acceso concedido en este navegador. Abre cualquiera: · Access granted on this browser. Open any:</p>
-    <ul>
-      <li><a class="demo" href="../surcido-thv-sav/">Surcido — THV-in-SAV <span>Faldón acampanado</span></a></li>
-      <li><a class="demo" href="../surcido-thv-thv/">Surcido — Aortic THV-in-THV <span>Hilo-guía · un punto por celda</span></a></li>
-      <li><a class="demo" href="../surcido-mitral/">Surcido — THV-in-Surgical Mitral <span>Contorno en D</span></a></li>
-      <li><a class="demo" href="../simulador-4d/">Simulador 4D <span>Caso de diseño (cliente)</span></a></li>
-      <li><a class="demo" href="../simulador-twi/">Simulador TWI <span>Job Instruction</span></a></li>
-    </ul>
-    <p class="note">El acceso queda recordado en este equipo. Para revocarlo, borra los datos del sitio en tu navegador.</p>
+  <div class="oi-ctrl-row">
+    <a href="../" class="oi-ctrl-btn oi-back-btn" data-i18n="nav-back">Bootcamp</a>
+    <button id="oi-theme-btn" class="oi-ctrl-btn" aria-label="Theme">Light</button>
   </div>
-</div>
+</header>
+
+<main id="main">
+  <div class="kick" data-i18n="kick">Open portfolio example</div>
+  <h1 class="display" data-i18n="h1">Zero-Error Suturing — demos</h1>
+  <p class="sub" data-i18n="sub">Instructional-design simulators for the manual suturing of a <b>Class III transcatheter valve</b> (brand-neutral). Zero-waste practice before touching real material. Bilingual EN/ES · xAPI/cmi5 telemetry · downloadable as a SCORM package.</p>
+
+  <div class="lab" data-i18n="lab-design">Instructional design</div>
+  <ul>
+    <li><a class="demo feature has-ico" href="../recorrido-pedagogico/">
+      <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15.5,8.5 11,11 8.5,15.5 13,13" fill="currentColor" stroke="none"/></svg>
+      <span class="demo-txt" data-i18n="journey-card">Pedagogical journey <span>The learning pathway: hook → knowledge → simulator → mastery → supervised practice → qualification → results</span></span></a></li>
+    <li><a class="demo feature has-ico" href="../disenos-instruccionales/">
+      <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h6M9.5 15h6M9.5 9h2.5"/></svg>
+      <span class="demo-txt" data-i18n="design-card">Instructional-design documents <span>The design behind the simulators · editable Word EN/ES + a ZIP per valve · xAPI telemetry criteria</span></span></a></li>
+  </ul>
+
+  <div class="lab" data-i18n="lab-demos">Live simulators</div>
+  <ul>
+    <li><a class="demo" href="../surcido-thv-sav/" data-i18n="sim1">Suturing — THV-in-SAV <span>Flared sewing cuff</span></a></li>
+    <li><a class="demo" href="../surcido-thv-thv/" data-i18n="sim2">Suturing — Aortic THV-in-THV <span>Guide thread · one stitch per cell</span></a></li>
+    <li><a class="demo" href="../surcido-mitral/" data-i18n="sim3">Suturing — THV-in-Surgical Mitral <span>D-shaped contour</span></a></li>
+    <li><a class="demo" href="../simulador-4d/" data-i18n="sim4">4D Simulator <span>Design case (D1–D7)</span></a></li>
+    <li><a class="demo" href="../simulador-twi/" data-i18n="sim5">TWI Simulator <span>Job Instruction</span></a></li>
+  </ul>
+
+  <div class="ctx" data-i18n="ctx"><b>Instructional design:</b> the valve simulation is the <b>Development</b> deliverable of <b>ADDIE</b> (the built learning object), which enables <b>Implementation</b> (zero-waste practice) and feeds <b>Evaluation</b> (telemetry as a leading indicator · Kirkpatrick). The method is <b>TWI — Job Instruction</b> (Important Steps · Key Points · Reasons) with a <b>zero-error gate</b>.</div>
+</main>
+
+<footer class="disc" data-i18n="footer">AI-assisted instructional design under human authorship and governance (EU AI Act 2024/1689, Art. 50). Author: Ana Eslava-Graterol. Brand-neutral; no confidential manufacturer data is used.</footer>
+
 <script>
-(function(){
-  var HASH='f1e1609bb70a0c870fb0597337213fb846f1ec0825b2c71c58834b05765ad1e2';
-  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf),function(x){return ('0'+x.toString(16)).slice(-2);}).join(''); }
-  async function sha(s){ var b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return hex(b); }
-  async function tryKey(k){ if(!k) return false; try{ return (await sha(k))===HASH; }catch(e){ return false; } }
-  function grant(){ try{localStorage.setItem('oi-key-ok','1');}catch(e){} document.getElementById('gate').style.display='none'; document.getElementById('hub').style.display='block'; }
-  function start(){
-    try{ if(localStorage.getItem('oi-key-ok')==='1'){ grant(); return; } }catch(e){}
-    if(!(window.crypto&&window.crypto.subtle)){ /* contexto no seguro: deja pegar la llave igualmente */ }
-    var p; try{ p=new URLSearchParams(location.search); }catch(e){ p=null; }
-    var k=(p&&p.get('k'))||'';
-    if(!k && location.hash.indexOf('k=')>=0){ k=decodeURIComponent(location.hash.split('k=')[1].split('&')[0]); }
-    (async function(){
-      if(await tryKey(k)){ try{history.replaceState(null,'',location.pathname);}catch(e){} grant(); return; }
-      var inp=document.getElementById('kgInput'), btn=document.getElementById('kgBtn'), err=document.getElementById('kgErr');
-      async function submit(){ if(await tryKey((inp.value||'').trim())){ grant(); } else { err.style.display='block'; } }
-      btn.addEventListener('click', submit);
-      inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); submit(); } });
-    })();
+window.PAGE_I18N = {
+  en: {
+    "brand-role":"LXD · Compliance · MedTech",
+    "nav-back":"Bootcamp",
+    "kick":"Open portfolio example",
+    "h1":"Zero-Error Suturing — demos",
+    "sub":"Instructional-design simulators for the manual suturing of a <b>Class III transcatheter valve</b> (brand-neutral). Zero-waste practice before touching real material. Bilingual EN/ES · xAPI/cmi5 telemetry · downloadable as a SCORM package.",
+    "lab-design":"Instructional design",
+    "journey-card":"Pedagogical journey <span>The learning pathway: hook → knowledge → simulator → mastery → supervised practice → qualification → results</span>",
+    "design-card":"Instructional-design documents <span>The design behind the simulators · editable Word EN/ES + a ZIP per valve · xAPI telemetry criteria</span>",
+    "lab-demos":"Live simulators",
+    "sim1":"Suturing — THV-in-SAV <span>Flared sewing cuff</span>",
+    "sim2":"Suturing — Aortic THV-in-THV <span>Guide thread · one stitch per cell</span>",
+    "sim3":"Suturing — THV-in-Surgical Mitral <span>D-shaped contour</span>",
+    "sim4":"4D Simulator <span>Design case (D1–D7)</span>",
+    "sim5":"TWI Simulator <span>Job Instruction</span>",
+    "ctx":"<b>Instructional design:</b> the valve simulation is the <b>Development</b> deliverable of <b>ADDIE</b> (the built learning object), which enables <b>Implementation</b> (zero-waste practice) and feeds <b>Evaluation</b> (telemetry as a leading indicator · Kirkpatrick). The method is <b>TWI — Job Instruction</b> (Important Steps · Key Points · Reasons) with a <b>zero-error gate</b>.",
+    "footer":"AI-assisted instructional design under human authorship and governance (EU AI Act 2024/1689, Art. 50). Author: Ana Eslava-Graterol. Brand-neutral; no confidential manufacturer data is used."
+  },
+  es: {
+    "brand-role":"LXD · Compliance · MedTech",
+    "nav-back":"Bootcamp",
+    "kick":"Ejemplo abierto de portafolio",
+    "h1":"Surcido cero-error — demos",
+    "sub":"Simuladores de diseño instruccional para el surcido manual de una <b>válvula transcatéter Clase III</b> (marca neutra). Práctica cero-desperdicio antes de tocar material real. Bilingüe EN/ES · telemetría xAPI/cmi5 · descargable como paquete SCORM.",
+    "lab-design":"Diseño instruccional",
+    "journey-card":"Recorrido pedagógico <span>El recorrido de aprendizaje: gancho → conocimiento → simulador → dominio → práctica supervisada → cualificación → resultados</span>",
+    "design-card":"Documentos de diseño instruccional <span>El diseño detrás de los simuladores · Word editable EN/ES + un ZIP por válvula · criterios de telemetría xAPI</span>",
+    "lab-demos":"Simuladores en vivo",
+    "sim1":"Surcido — THV-in-SAV <span>Faldón acampanado</span>",
+    "sim2":"Surcido — Aortic THV-in-THV <span>Hilo-guía · un punto por celda</span>",
+    "sim3":"Surcido — THV-in-Surgical Mitral <span>Contorno en D</span>",
+    "sim4":"Simulador 4D <span>Caso de diseño (D1–D7)</span>",
+    "sim5":"Simulador TWI <span>Job Instruction</span>",
+    "ctx":"<b>Diseño instruccional:</b> la simulación de válvulas es el entregable de la fase de <b>Desarrollo</b> de <b>ADDIE</b> (el objeto de aprendizaje construido), que habilita la <b>Implementación</b> (práctica sin desperdicio) y alimenta la <b>Evaluación</b> (telemetría como indicador adelantado · Kirkpatrick). El método es <b>TWI — Job Instruction</b> (Pasos importantes · Puntos clave · Razones) con <b>compuerta cero-error</b>.",
+    "footer":"Diseño instruccional asistido por IA bajo autoría y gobernanza humana (Ley de IA de la UE 2024/1689, art. 50). Autora: Ana Eslava-Graterol. Marca neutra; no se usa información confidencial del fabricante."
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
+};
+</script>
+<script>
+/* Theme toggle (shared pattern) */
+(function(){
+  var btn=document.getElementById('oi-theme-btn');if(!btn)return;
+  var root=document.documentElement;var cycle=['dark','light','system'];
+  var nextLabel={dark:'Light',light:'Auto',system:'Dark'};
+  var saved=localStorage.getItem('oi-theme')||'dark';
+  function apply(t){if(t==='system')root.removeAttribute('data-theme');else root.setAttribute('data-theme',t);
+    var ni=(cycle.indexOf(t)+1)%cycle.length;btn.textContent=nextLabel[cycle[ni]];localStorage.setItem('oi-theme',t);saved=t;}
+  apply(saved);btn.addEventListener('click',function(){apply(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
 })();
 </script>
 </body>
