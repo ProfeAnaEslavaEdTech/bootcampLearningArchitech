@@ -130,6 +130,44 @@ Single self-contained HTML files per track — no build step, no dependencies, n
 
 ---
 
+## Featured · Zero-Error Suturing Simulator (MedTech · Class III)
+
+**An open portfolio example of instructional design for regulated MedTech manufacturing.**
+
+A set of brand-neutral, bilingual (EN/ES) 4D simulators that let an operator **rehearse the manual suturing (surcido) of a generic Class III transcatheter heart valve** — steadying the piece with forceps and placing each stitch under configurable magnification — **before touching real material**, so the error is rehearsed out instead of scrapped in.
+
+**Live demos (open):** https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/acceso/
+- `/surcido-thv-sav/` — THV-in-SAV (flared sewing cuff)
+- `/surcido-thv-thv/` — Aortic THV-in-THV (guide-marker thread · one stitch per cell)
+- `/surcido-mitral/` — THV-in-Surgical Mitral (D-shaped contour)
+- `/simulador-4d/` · `/simulador-twi/` — the D1–D7 design case
+
+### Which ADDIE phase does the valve simulation fulfil?
+
+The simulation itself is the **Development** deliverable of ADDIE — the built, interactive learning object — and it also enables **Implementation** and feeds **Evaluation**:
+
+| ADDIE phase | What this project shows |
+|---|---|
+| **Analysis** | Front-end analysis of the line (stations) and the operator (KSAs, failure modes); DIF check that the gap is a skill gap, not tooling. |
+| **Design** | Mager/Bloom objectives, the TWI Job Breakdown, a telemetry↔failure-mode map, and a zero-error mastery gate. |
+| **Development** → *the valve simulation lives here* | The 4D simulators (bimanual needle + forceps, microscope/loupe), bilingual, Ocean Ink, WCAG 2.2 AA, with xAPI/cmi5 telemetry. |
+| **Implementation** | Zero-waste practice before real material; SCORM 1.2 / cmi5 packaging for an LMS (Cornerstone, Moodle, Chamilo). |
+| **Evaluation** | Interaction telemetry as a **leading indicator** of defects, plus Kirkpatrick L1–L4 (mastery gate at L2). |
+
+### What instructional design — and what is TWI?
+
+The method is **TWI (Training Within Industry) — Job Instruction**, a 1940s hands-on model and a foundation of Lean / the Toyota Production System. It transfers a manual skill reliably through two tools:
+
+- a **Job Breakdown** — *Important Steps · Key Points · Reasons* (the "knack" that makes or breaks the job), and
+- a repeatable **4-step method** — *Prepare · Present · Try-out · Follow-up*.
+
+The key points become the **zero-error gate**: nothing advances until the critical steps are demonstrated. It fits a Class III device because the suturing is a precise manual task where the key points are exactly what must be taught and proven. The design also layers ADDIE/SAM, Mager/Bloom objectives, Kirkpatrick evaluation and xAPI/cmi5 telemetry.
+
+### Honesty & scope
+Brand-neutral (generic "Class III transcatheter valve"); regulated steps, tolerances and figures are marked `[VERIFY]`; improvement figures are a **measurement plan, not results**; telemetry fields that need 3D/VR/haptic capture stay `null`. No confidential manufacturer data is used. AI-assisted instructional design under human governance (EU AI Act Art. 50 transparency).
+
+---
+
 ## Repo structure
 
 ```
