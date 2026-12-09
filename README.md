@@ -142,6 +142,9 @@ A set of brand-neutral, bilingual (EN/ES) 4D simulators that let an operator **r
 - `/surcido-mitral/` — THV-in-Surgical Mitral (D-shaped contour)
 - `/simulador-4d/` · `/simulador-twi/` — the D1–D7 design case
 
+**Instructional-design documents (downloadable):** https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/disenos-instruccionales/
+The design behind the simulators — Design Document, Design Script, 3D Fact Sheet (xAPI telemetry criteria) and Facilitator Guide — one editable Word package per valve, bilingual EN/ES, plus a self-contained ZIP each.
+
 ### Which ADDIE phase does the valve simulation fulfil?
 
 The simulation itself is the **Development** deliverable of ADDIE — the built, interactive learning object — and it also enables **Implementation** and feeds **Evaluation**:
