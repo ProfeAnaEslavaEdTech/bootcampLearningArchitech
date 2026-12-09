@@ -1,8 +1,25 @@
 # Profe Ana Eslava EdTech · Learning Architect Bootcamp
 
-**Fourteen tracks. One portfolio.**
+**A seven-level role ladder. One portfolio.** · **Una escalera de siete roles. Un portafolio.**
 
 🔗 **Live site:** https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/
+
+---
+
+## Ladder structure · Estructura en escalera
+
+The repo is organised as a career ladder. Each level is a role; each role gathers its tracks. · El repositorio es una escalera de carrera. Cada nivel es un rol; cada rol reúne sus tracks.
+
+- **0 · Inicio** — `0-inicio/` · needs-analysis
+- **1 · Instructional Designer** — `1-instructional-designer/` · handson, articulate360, tooling-sprint, ai-literacy, ai-skills-architect
+- **2 · Learning Designer** — `2-learning-designer/` · learning-designer-duties, design-document, language-learning-designer, requirements-to-evidence
+- **3 · Learning Experience Designer** — `3-learning-experience-designer/` · learner-experience, ux-ui, facilitation, language-lxd
+- **4 · Learning Architect** — `4-learning-architect/` · learning-data, competency-frameworks, technical-training-twi, suturing-simulators, cefr-metrics, deploy-guides
+- **5 · Senior Instructional Designer** — `5-senior-id/` · programme-delivery, model-selection, measurement, change-management
+- **6 · Project Manager** — `6-project-manager/` · pm-capstone
+- **Toolkit** — `toolkit/` · interview-rehearsal
+
+Old paths keep a redirect, so existing links still work. · Las rutas viejas conservan una redirección, así que los enlaces existentes siguen funcionando.
 
 ---
 
@@ -19,98 +36,98 @@ The rule: every time I see a genuine target posting, I build a lesson unit speci
 ### 🧭 SaaS Training Bootcamp
 **Knowledge & rehearsal**
 Ten gamified levels covering SCORM vs. xAPI, Rise vs. Storyline, LMS telemetry thinking, adult-learner gamification, and a full mock-panel rehearsal — timed, structured, no second takes.
-`10 levels · ~3h` → [`/bootcamp`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/bootcamp/)
+`10 levels · ~3h` → [`/bootcamp`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/toolkit/interview-rehearsal/)
 
 ---
 
 ### 🛠️ SaaS Hands-On Track
 **Real artifacts**
 Fourteen scoped mini-projects covering the full Learning Architect role. Each one produces something real you can open and show: a storyboard, a published Rise lesson, a certification blueprint.
-`14 projects · 20–60 min each` → [`/handson`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/handson/)
+`14 projects · 20–60 min each` → [`/handson`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/1-instructional-designer/handson/)
 
 ---
 
 ### 🎨 Articulate 360
 **Tool mastery**
 Fourteen projects across Rise 360 and Storyline 360 — from building your first block-based course to publishing SCORM packages, adding branching logic, and designing interactive assessments.
-`14 projects · Rise + Storyline` → [`/articulate360`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/articulate360/)
+`14 projects · Rise + Storyline` → [`/articulate360`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/1-instructional-designer/articulate360/)
 
 ---
 
 ### 🏛️ EU Frameworks
 **Framework fluency**
 Micro-course on the five EU digital competency frameworks — DigComp 2.2, DigCompEdu, e-CF, SFIA, and ENISA ECSF. Test-Teach-Test structure with XP, quizzes, and consulting scenarios.
-`~45 min · Newcomer → Pioneer` → [`/frameworks`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/frameworks/)
+`~45 min · Newcomer → Pioneer` → [`/frameworks`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/4-learning-architect/competency-frameworks/)
 
 ---
 
 ### 🏥 Learning Designer Practice Lab
 **Duty-by-duty drill**
 Ten real cases mapped one-to-one to an actual J&J qualifications list (req R-085222) — storyboard a decision-point frame, audit an accessibility slide, diagnose misleading performance data, and build in Articulate Rise.
-`10 modules · ~3h` → [`/jnj-bootcamp`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/jnj-bootcamp/)
+`10 modules · ~3h` → [`/jnj-bootcamp`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/2-learning-designer/learning-designer-duties/)
 
 ---
 
 ### 🧠 Dual-Track: Designer vs. LXA
 **Bloom's progression**
 Switch between the execution track (Learning Designer) and the strategy track (Learning Experience Architect). Every module is tagged Remember through Create — two full HLD-from-scratch exercises walk all six Bloom's steps inside one brief.
-`10 + 8 modules · ~4h` → [`/jnj-dual-track`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/jnj-dual-track/)
+`10 + 8 modules · ~4h` → [`/jnj-dual-track`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/2-learning-designer/design-document/)
 
 ---
 
 ### 🗄️ LRS Architecture
 **Architecture**
 Hybrid B2C + B2B platform design — multi-tenancy, xAPI statement forwarding, permission scopes, cmi5 dynamic launch, and a full annotated code walkthrough of the two-scenario architecture.
-`13 steps · ~45 min` → [`/lrs`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/lrs/)
+`13 steps · ~45 min` → [`/lrs`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/4-learning-architect/learning-data/lrs/)
 
 ---
 
 ### ⚙️ xAPI Scripting in Articulate 360
 **Developer track**
 Write JavaScript that connects Storyline 360 and Rise 360 courses to an LRS. Custom statements, Execute JavaScript triggers, cmi5 launch params, GetVar() patterns, and a full debugging workflow.
-`13 steps · ~50 min` → [`/scripting`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/scripting/)
+`13 steps · ~50 min` → [`/scripting`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/4-learning-architect/learning-data/scripting/)
 
 ---
 
 ### 🤖 AI Literacy for IDs
 **AI fluency**
 How RLHF works, why models hallucinate, and how instruction following succeeds or breaks — then translating it into safer prompt patterns and smarter AI-assisted design in Articulate 360.
-`12 steps · ~45 min · Curious → Strategist` → [`/ai-literacy`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/ai-literacy/)
+`12 steps · ~45 min · Curious → Strategist` → [`/ai-literacy`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/1-instructional-designer/ai-literacy/)
 
 ---
 
 ### 🌐 UNICEF Digital Learning Consultant
 **UN consultancy**
 Ten modules mapped duty-by-duty to ToR TMC0004741 (Supply Division, 12-month consultancy) — Agora/Moodle Workplace platform, multilingual Rise 360 workflows, supply chain domain crash course, WCAG 2.1 AA accessibility for global audiences, and managing 8 concurrent deliverables with real deadlines.
-`10 modules · ~3h · Supply Division` → [`/unicef`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/unicef/)
+`10 modules · ~3h · Supply Division` → [`/unicef`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/5-senior-id/programme-delivery/)
 
 ---
 
 ### 🌱 WIDA & US K-12 ELL
 **Gap module**
 Five modules closing the ELL knowledge gaps honestly — WIDA 2020 ELD Standards vs. Can-Do Descriptors, the US K-12 system (Title III, BICS/CALP, service models), grades 4–8 academic language and the fourth-grade slump, state assessments (ACCESS, TELPAS, ELPAC), and a boss-level honest-bridge rehearsal.
-`5 modules · ~1.5h · EFL → ELL bridge` → [`/wida-k12`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/wida-k12/)
+`5 modules · ~1.5h · EFL → ELL bridge` → [`/wida-k12`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/2-learning-designer/language-learning-designer/)
 
 ---
 
 ### 📄 UNICEF Application Strategy
 **Application craft**
 Five modules to turn knowledge into a submission — requirements-to-evidence map, cover letter three-paragraph structure, CV reframing in ToR language, STAR story rehearsal for three real scenarios, and a gap-closing sprint checklist (Rise trial, Storyline sample, MoodleCloud, CV tailor).
-`5 modules · ~1h · CV + cover letter + STAR` → [`/unicef-apply`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/unicef-apply/)
+`5 modules · ~1h · CV + cover letter + STAR` → [`/unicef-apply`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/2-learning-designer/requirements-to-evidence/)
 
 ---
 
 ### 🔧 Tooling Sprint
 **Skill build**
 Hands-on track for the four tools that appeared in 4 of 6 recent postings — Rise 360, Storyline 360 branching scenario, SCORM Cloud + LRS evidence capture, and Camtasia video microlearning. Each module ends with a concrete portfolio artifact; the boss level rehearses the design rationale you'll be asked for.
-`5 modules · hands-on · Four tools → four artifacts` → [`/tooling-sprint`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/tooling-sprint/)
+`5 modules · hands-on · Four tools → four artifacts` → [`/tooling-sprint`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/1-instructional-designer/tooling-sprint/)
 
 ---
 
 ### 🎯 Job Search Intelligence
 **Search intelligence**
 Reading postings like a recruiter — the three-gate triage rule, honest gap architecture (closeable / structural / role-specific), why requirements lists mislead by employer type, the Equipping ELLs recommended application case, and the CV/cover-letter wording agreed on 31 July 2026.
-`5 modules · ~45 min · 31 July 2026 session` → [`/job-search`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/job-search/)
+`5 modules · ~45 min · 31 July 2026 session` → [`/job-search`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/0-inicio/needs-analysis/)
 
 ---
 
