@@ -72,15 +72,15 @@
   </div>
 </header>
 <div id="wrap">
-  <div class="crit"><span class="es">⚠ Trabaja en la capa 1, no insertes en la capa 2.</span><span class="en">⚠ Work on layer 1, do not insert into layer 2.</span></div>
+  <div class="crit"><span class="es">Trabaja en la capa 1, no insertes en la capa 2.</span><span class="en">Work on layer 1, do not insert into layer 2.</span></div>
   <div id="stage">
   <div id="simcol">
   <div id="simbox">
     <canvas id="cv" role="img" aria-label="Simulación 3D de la cubierta de dos capas"></canvas>
     <div class="sideL">
-      <button class="sidebtn" onclick="toggleOpen()" aria-label="Ver las dos capas · View the two layers"><span>📖</span><span class="es">Ver capas</span><span class="en">Layers</span></button>
+      <button class="sidebtn" onclick="toggleOpen()" aria-label="Ver las dos capas · View the two layers"><span class="es">Ver capas</span><span class="en">Layers</span></button>
       <button class="sidebtn" onclick="reset()" aria-label="Reiniciar · Reset"><span>⟲</span><span class="es">Reiniciar</span><span class="en">Reset</span></button>
-      <button class="sidebtn" onclick="showGuide()" aria-label="Repasa los pasos · Review the steps"><span>❓</span><span class="es">Pasos</span><span class="en">Steps</span></button>
+      <button class="sidebtn" onclick="showGuide()" aria-label="Repasa los pasos · Review the steps"><span class="es">Pasos</span><span class="en">Steps</span></button>
     </div>
     <div id="diag" style="display:none;position:absolute;inset:12px;background:#fff;border:2px solid #C24A2E;border-radius:10px;padding:16px;font:13px/1.5 Arial;color:#C24A2E;overflow:auto;z-index:5"></div>
     <div id="hintbox" role="dialog" aria-label="Ayuda · Help">
@@ -95,8 +95,8 @@
       <div class="es">
         <h3>Cómo usar el demo</h3>
         <ol>
-          <li>Pulsa <b>✋ Sujeta la tela</b>: queda plana y fija sobre la superficie.</li>
-          <li>Pulsa <b>🔢 Cuenta 5 bucles</b>: localiza el bucle de bloqueo (5 por encima del nudo de anclaje).</li>
+          <li>Pulsa <b>Sujeta la tela</b>: queda plana y fija sobre la superficie.</li>
+          <li>Pulsa <b>Cuenta 5 bucles</b>: localiza el bucle de bloqueo (5 por encima del nudo de anclaje).</li>
           <li>Ajusta la <b>PROFUNDIDAD</b>: gira la <b>rueda del ratón</b> sobre la escena (o <b>pellizca/zoom</b> en táctil), o usa el <b>deslizador a)</b>. Mantén la aguja en la <b>capa 1 (verde)</b>, sin tocar la capa 2.</li>
           <li>Cuando la tengas a la profundidad deseada, <b>déjala fija</b> y <b>toma la aguja</b> con el ratón/dedo: muévela y <b>oriéntala 360°</b> para hacer <b>UN punto</b> en el bucle (derecha→izquierda) — motricidad fina.</li>
           <li>Pulsa <b>✓ Comprobar la puntada</b>.</li>
@@ -107,8 +107,8 @@
       <div class="en">
         <h3>How to use the demo</h3>
         <ol>
-          <li>Press <b>✋ Hold the fabric</b>: it lies flat and fixed on the surface.</li>
-          <li>Press <b>🔢 Count 5 loops</b>: find the locking loop (5 above the anchor knot).</li>
+          <li>Press <b>Hold the fabric</b>: it lies flat and fixed on the surface.</li>
+          <li>Press <b>Count 5 loops</b>: find the locking loop (5 above the anchor knot).</li>
           <li>Set the <b>DEPTH</b>: turn the <b>mouse wheel</b> over the scene (or <b>pinch/zoom</b> on touch), or use <b>slider a)</b>. Keep the needle in <b>layer 1 (green)</b>, without touching layer 2.</li>
           <li>Once at the desired depth, <b>keep it steady</b> and <b>take the needle</b> with mouse/finger: move it and <b>orient it 360°</b> to make <b>ONE stitch</b> at the loop (right→left) — fine motor skill.</li>
           <li>Press <b>✓ Check the stitch</b>.</li>
@@ -120,19 +120,19 @@
   </div>
   </div>
   <div class="panel">
-    <div class="row"><button class="act ghost" style="width:100%;justify-content:center;font-weight:700" onclick="showGuide()"><span class="es">❓ Repasa los pasos a seguir</span><span class="en">❓ Review the steps</span></button></div>
+    <div class="row"><button class="act ghost" style="width:100%;justify-content:center;font-weight:700" onclick="showGuide()"><span class="es">Repasa los pasos a seguir</span><span class="en">Review the steps</span></button></div>
     <div class="row">
-      <button class="act hold cta" id="holdBtn" onclick="hold()"><span class="es">✋ Sujeta la tela sobre la superficie</span><span class="en">✋ Hold the fabric on the surface</span></button>
+      <button class="act hold cta" id="holdBtn" onclick="hold()"><span class="es">Sujeta la tela sobre la superficie</span><span class="en">Hold the fabric on the surface</span></button>
     </div>
     <div class="step"><span class="es">2 · Localiza el bucle de bloqueo</span><span class="en">2 · Locate the locking loop</span></div>
     <div class="row">
-      <button class="act" id="locBtn" onclick="countLoops()"><span class="es">🔢 Cuenta 5 bucles ↑ desde el nudo de anclaje (columna n.º 8)</span><span class="en">🔢 Count 5 loops ↑ from the anchor knot (column no. 8)</span></button>
+      <button class="act" id="locBtn" onclick="countLoops()"><span class="es">Cuenta 5 bucles ↑ desde el nudo de anclaje (columna n.º 8)</span><span class="en">Count 5 loops ↑ from the anchor knot (column no. 8)</span></button>
       <span id="locOut" style="font-weight:700"></span>
     </div>
     <div class="step"><span class="es">3 · Haz UN punto en el bucle de bloqueo (5 arriba), controlando la profundidad en la capa 1</span><span class="en">3 · Make ONE stitch at the locking loop (5 up), controlling the depth in layer 1</span></div>
     <div class="row"><button class="act demo" id="autoBtn" onclick="auto()" style="width:100%;justify-content:center;font-weight:700"><span class="es">▶ Ver demostración completa (sujeta, cuenta, profundidad y punto)</span><span class="en">▶ Watch full demo (hold, count, depth and stitch)</span></button></div>
     <details id="practice">
-      <summary style="cursor:pointer;font-weight:700;font-size:14px;margin:8px 0;color:#16222E"><span class="es">✍️ Practicar la puntada (controles de la aguja)</span><span class="en">✍️ Practise the stitch (needle controls)</span></summary>
+      <summary style="cursor:pointer;font-weight:700;font-size:14px;margin:8px 0;color:#16222E"><span class="es">Practicar la puntada (controles de la aguja)</span><span class="en">Practise the stitch (needle controls)</span></summary>
       <details><summary style="cursor:pointer;font-size:13px;color:#2F54B7;font-weight:700;margin:2px 0"><span class="es">ⓘ Cómo hacer el punto</span><span class="en">ⓘ How to make the stitch</span></summary>
       <p class="hint"><span class="es">No es coser a lo largo: es un solo punto en el bucle. <b>Toma la aguja con la mano</b> (arrástrala): la mueves y la orientas 360° sobre la tela. La <b>PROFUNDIDAD</b> (capa 1, verde, sin tocar la capa 2) se ajusta con el <b>deslizador de profundidad</b> o la rueda del ratón. ¿No quieres arrastrar? Usa los deslizadores.</span><span class="en">It is not a running stitch: it is a single stitch at the loop. <b>Take the needle by hand</b> (drag it): move and orient it 360° over the fabric. The <b>DEPTH</b> (layer 1, green, without touching layer 2) is set with the <b>depth slider</b> or the mouse wheel. Prefer not to drag? Use the sliders.</span></p></details>
       <p class="hint" style="font-size:12px;color:#8A5A00;background:#FFF6E0;border-left:4px solid var(--amber);padding:6px 9px;border-radius:4px;margin-top:6px"><span class="es">Este demo entrena y mide la <b>decisión</b> (una sola capa) y la <b>secuencia</b> del gesto. La <b>motricidad fina real</b> se evalúa en la práctica supervisada (Nivel 3), no aquí.</span><span class="en">This demo trains and measures the <b>decision</b> (single layer) and the <b>sequence</b>. Real <b>fine motor skill</b> is assessed in supervised practice (Level 3), not here.</span></p>
@@ -147,16 +147,16 @@
     <div id="fb" role="status" aria-live="polite"></div>
 
     <details id="ccq">
-      <summary style="cursor:pointer;font-weight:700;margin-top:12px"><span class="es">❓ Concept check: ordena el gesto (tras el ejercicio)</span><span class="en">❓ Concept check: order the gesture (after the exercise)</span></summary>
+      <summary style="cursor:pointer;font-weight:700;margin-top:12px"><span class="es">Concept check: ordena el gesto (tras el ejercicio)</span><span class="en">Concept check: order the gesture (after the exercise)</span></summary>
       <div id="seq" style="font-size:13px;margin-top:8px"></div>
       <div class="row"><button class="act ghost" onclick="checkSeq()"><span class="es">Comprobar orden</span><span class="en">Check order</span></button><span id="seqOut" style="font-weight:700"></span></div>
     </details>
 
     <div id="gate" style="font-weight:700;margin-top:8px"></div>
     <details>
-      <summary style="cursor:pointer;font-weight:700;font-size:14px;margin-top:8px"><span class="es">📊 Dominio y datos (xAPI / SCORM)</span><span class="en">📊 Mastery &amp; data (xAPI / SCORM)</span></summary>
+      <summary style="cursor:pointer;font-weight:700;font-size:14px;margin-top:8px"><span class="es">Dominio y datos (xAPI / SCORM)</span><span class="en">Mastery &amp; data (xAPI / SCORM)</span></summary>
       <div class="row" style="margin-top:8px">
-        <button class="act ghost" onclick="showReport()"><span class="es">📊 Ver informe</span><span class="en">📊 View report</span></button>
+        <button class="act ghost" onclick="showReport()"><span class="es">Ver informe</span><span class="en">View report</span></button>
         <button class="act" onclick="downloadProof()"><span class="es">⬇ Prueba para el entrenador</span><span class="en">⬇ Proof for the trainer</span></button>
         <button class="act ghost" onclick="downloadJSON()">⬇ xAPI (Veracity/Cornerstone)</button>
         <button class="act ghost" onclick="downloadCSV()">⬇ CSV</button>
@@ -171,7 +171,7 @@
 </div>
 
 <div id="alert" role="alertdialog" aria-modal="true">
-  <h2>⚠ <span class="es">¡Capa 2!</span><span class="en">Layer 2!</span></h2>
+  <h2><span class="es">¡Capa 2!</span><span class="en">Layer 2!</span></h2>
   <p><span class="es">Has tocado la capa 2: retira el hilo hasta ese punto y rehaz el nudo solo en la capa 1.</span>
      <span class="en">You touched layer 2: remove the thread to that point and redo the knot only on layer 1.</span></p>
   <button onclick="dismissAlert()"><span class="es">Entendido — rehacer en la capa 1</span><span class="en">Got it — redo on layer 1</span></button>
@@ -183,7 +183,7 @@
 <script>
 /* ---------- load guard / diagnostics ---------- */
 function simFail(msg){var d=document.getElementById('diag');if(d){d.style.display='block';d.textContent=msg;}}
-window.addEventListener('error',function(e){simFail('⚠ '+(e.message||'Error')+(e.filename?('  ['+String(e.filename).split('/').pop()+']'):''));},true);
+window.addEventListener('error',function(e){simFail(''+(e.message||'Error')+(e.filename?('  ['+String(e.filename).split('/').pop()+']'):''));},true);
 if(typeof THREE==='undefined'){simFail('No se pudo cargar la librería 3D (three.min.js) desde el CDN. Necesitas conexión a internet y que el visor no bloquee los scripts (usa el enlace githack, no htmlpreview). / Could not load three.min.js from the CDN.');}
 </script>
 <script>
