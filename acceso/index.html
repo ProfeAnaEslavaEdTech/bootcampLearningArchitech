@@ -34,6 +34,10 @@
   a.demo:focus-visible{outline:3px solid var(--oi-focus);outline-offset:2px;}
   a.demo span{display:block;color:var(--oi-muted)!important;font-size:.82rem;font-weight:400;margin-top:3px;}
   a.demo.feature{border-color:var(--oi-primary);background:var(--oi-surface2);}
+  a.demo.has-ico{display:flex;gap:11px;align-items:flex-start;}
+  .ci{width:20px;height:20px;flex:none;margin-top:2px;color:var(--oi-primary);}
+  a.demo .demo-txt{display:block;color:var(--oi-ink)!important;font-weight:600;}
+  a.demo .demo-txt span{color:var(--oi-muted)!important;}
 
   .ctx{border:1px solid var(--oi-line);border-radius:var(--oi-radius);background:var(--oi-surface2);padding:16px 18px;font-size:.88rem;color:var(--oi-muted);margin-top:26px;}
   .ctx b{color:var(--oi-ink);}
@@ -60,8 +64,12 @@
 
   <div class="lab" data-i18n="lab-design">Instructional design</div>
   <ul>
-    <li><a class="demo feature" href="../recorrido-pedagogico/" data-i18n="journey-card">🧭 Pedagogical journey <span>The learning pathway: hook → knowledge → simulator → mastery → supervised practice → qualification → results</span></a></li>
-    <li><a class="demo feature" href="../disenos-instruccionales/" data-i18n="design-card">📐 Instructional-design documents <span>The design behind the simulators · editable Word EN/ES + a ZIP per valve · xAPI telemetry criteria</span></a></li>
+    <li><a class="demo feature has-ico" href="../recorrido-pedagogico/">
+      <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15.5,8.5 11,11 8.5,15.5 13,13" fill="currentColor" stroke="none"/></svg>
+      <span class="demo-txt" data-i18n="journey-card">Pedagogical journey <span>The learning pathway: hook → knowledge → simulator → mastery → supervised practice → qualification → results</span></span></a></li>
+    <li><a class="demo feature has-ico" href="../disenos-instruccionales/">
+      <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h6M9.5 15h6M9.5 9h2.5"/></svg>
+      <span class="demo-txt" data-i18n="design-card">Instructional-design documents <span>The design behind the simulators · editable Word EN/ES + a ZIP per valve · xAPI telemetry criteria</span></span></a></li>
   </ul>
 
   <div class="lab" data-i18n="lab-demos">Live simulators</div>
@@ -87,8 +95,8 @@ window.PAGE_I18N = {
     "h1":"Zero-Error Suturing — demos",
     "sub":"Instructional-design simulators for the manual suturing of a <b>Class III transcatheter valve</b> (brand-neutral). Zero-waste practice before touching real material. Bilingual EN/ES · xAPI/cmi5 telemetry · downloadable as a SCORM package.",
     "lab-design":"Instructional design",
-    "journey-card":"🧭 Pedagogical journey <span>The learning pathway: hook → knowledge → simulator → mastery → supervised practice → qualification → results</span>",
-    "design-card":"📐 Instructional-design documents <span>The design behind the simulators · editable Word EN/ES + a ZIP per valve · xAPI telemetry criteria</span>",
+    "journey-card":"Pedagogical journey <span>The learning pathway: hook → knowledge → simulator → mastery → supervised practice → qualification → results</span>",
+    "design-card":"Instructional-design documents <span>The design behind the simulators · editable Word EN/ES + a ZIP per valve · xAPI telemetry criteria</span>",
     "lab-demos":"Live simulators",
     "sim1":"Suturing — THV-in-SAV <span>Flared sewing cuff</span>",
     "sim2":"Suturing — Aortic THV-in-THV <span>Guide thread · one stitch per cell</span>",
@@ -105,8 +113,8 @@ window.PAGE_I18N = {
     "h1":"Surcido cero-error — demos",
     "sub":"Simuladores de diseño instruccional para el surcido manual de una <b>válvula transcatéter Clase III</b> (marca neutra). Práctica cero-desperdicio antes de tocar material real. Bilingüe EN/ES · telemetría xAPI/cmi5 · descargable como paquete SCORM.",
     "lab-design":"Diseño instruccional",
-    "journey-card":"🧭 Recorrido pedagógico <span>El recorrido de aprendizaje: gancho → conocimiento → simulador → dominio → práctica supervisada → cualificación → resultados</span>",
-    "design-card":"📐 Documentos de diseño instruccional <span>El diseño detrás de los simuladores · Word editable EN/ES + un ZIP por válvula · criterios de telemetría xAPI</span>",
+    "journey-card":"Recorrido pedagógico <span>El recorrido de aprendizaje: gancho → conocimiento → simulador → dominio → práctica supervisada → cualificación → resultados</span>",
+    "design-card":"Documentos de diseño instruccional <span>El diseño detrás de los simuladores · Word editable EN/ES + un ZIP por válvula · criterios de telemetría xAPI</span>",
     "lab-demos":"Simuladores en vivo",
     "sim1":"Surcido — THV-in-SAV <span>Faldón acampanado</span>",
     "sim2":"Surcido — Aortic THV-in-THV <span>Hilo-guía · un punto por celda</span>",

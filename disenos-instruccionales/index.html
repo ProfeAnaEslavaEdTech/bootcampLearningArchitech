@@ -1,11 +1,11 @@
 <!-- ============================================================
-     FILE: disenos-instruccionales/index.html
-     WHAT IT IS: Portfolio index for the instructional-design package
-                 behind the Zero-Error Suturing simulators (3 valves).
-                 Explains what each deliverable is and links the editable
-                 Word files + per-valve ZIPs + live demos.
-                 Bilingual EN/ES · Ocean Ink · light/dark · WCAG 2.2 AA.
-     ============================================================ -->
+ FILE: disenos-instruccionales/index.html
+ WHAT IT IS: Portfolio index for the instructional-design package
+ behind the Zero-Error Suturing simulators (3 valves).
+ Explains what each deliverable is and links the editable
+ Word files + per-valve ZIPs + live demos.
+ Bilingual EN/ES · Ocean Ink · light/dark · WCAG 2.2 AA.
+ ============================================================ -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,157 +16,159 @@
 <link rel="stylesheet" href="../shared/oi.css">
 <script src="../shared/i18n.js" defer></script>
 <style>
-  :root{ --navy:#1F3864; }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{font-size:16px;}
-  body{font-family:'Inter',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--oi-canvas);color:var(--oi-ink);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;}
-  .display{font-family:'Fraunces','Palatino Linotype',Georgia,serif;}
-  code{font-family:'IBM Plex Mono',Consolas,Menlo,monospace;font-size:.85em;background:var(--oi-surface2);padding:1px 5px;border-radius:4px;}
+ :root{ --navy:#1F3864; }
+ *{box-sizing:border-box;margin:0;padding:0;}
+ html{font-size:16px;}
+ body{font-family:'Inter',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--oi-canvas);color:var(--oi-ink);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;}
+ .display{font-family:'Fraunces','Palatino Linotype',Georgia,serif;}
+ code{font-family:'IBM Plex Mono',Consolas,Menlo,monospace;font-size:.85em;background:var(--oi-surface2);padding:1px 5px;border-radius:4px;}
 
-  main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:28px 20px 100px;}
-  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oi-primary);font-weight:700;margin-bottom:8px;}
-  h1.hero{font-size:2rem;color:var(--oi-ink);line-height:1.15;margin-bottom:12px;}
-  .lead{font-size:1.05rem;color:var(--oi-muted);margin-bottom:10px;}
-  .note{font-size:.9rem;color:var(--oi-muted);background:var(--oi-surface2);border-left:3px solid var(--oi-accent);border-radius:0 8px 8px 0;padding:12px 16px;margin:18px 0 10px;}
+ main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:28px 20px 100px;}
+ .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oi-primary);font-weight:700;margin-bottom:8px;}
+ h1.hero{font-size:2rem;color:var(--oi-ink);line-height:1.15;margin-bottom:12px;}
+ .lead{font-size:1.05rem;color:var(--oi-muted);margin-bottom:10px;}
+ .note{font-size:.9rem;color:var(--oi-muted);background:var(--oi-surface2);border-left:3px solid var(--oi-accent);border-radius:0 8px 8px 0;padding:12px 16px;margin:18px 0 10px;}
 
-  h2{font-size:1.4rem;color:var(--oi-ink);margin:38px 0 6px;display:flex;align-items:baseline;gap:10px;}
-  h2 .n{font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--oi-primary);font-weight:700;}
-  .section-sub{color:var(--oi-muted);font-size:.92rem;margin-bottom:16px;}
+ h2{font-size:1.4rem;color:var(--oi-ink);margin:38px 0 6px;display:flex;align-items:baseline;gap:10px;}
+ h2 .n{font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--oi-primary);font-weight:700;}
+ .section-sub{color:var(--oi-muted);font-size:.92rem;margin-bottom:16px;}
 
-  /* "What is this" deliverable cards */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:8px;}
-  .card{background:var(--oi-surface);border:1px solid var(--oi-line);border-radius:var(--oi-radius);padding:18px 18px 16px;}
-  .card .tag{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--oi-accent);font-weight:700;}
-  .card h3{font-size:1.05rem;color:var(--oi-ink);margin:4px 0 6px;}
-  .card p{font-size:.88rem;color:var(--oi-muted);}
+ /* "What is this" deliverable cards */
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:8px;}
+ .card{background:var(--oi-surface);border:1px solid var(--oi-line);border-radius:var(--oi-radius);padding:18px 18px 16px;}
+ .card .tag{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--oi-accent);font-weight:700;}
+ .card h3{font-size:1.05rem;color:var(--oi-ink);margin:4px 0 6px;}
+ .card p{font-size:.88rem;color:var(--oi-muted);}
 
-  /* valve blocks */
-  .valve{background:var(--oi-surface);border:1px solid var(--oi-line);border-radius:var(--oi-radius);padding:20px 20px 16px;margin-bottom:16px;}
-  .valve .vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px;}
-  .valve h3{font-size:1.18rem;color:var(--oi-ink);}
-  .valve .kp{font-size:.8rem;color:var(--oi-accent);font-weight:600;font-family:'IBM Plex Mono',monospace;}
-  .valve .vdesc{font-size:.9rem;color:var(--oi-muted);margin-bottom:14px;}
-  .dl{display:flex;flex-wrap:wrap;gap:8px;}
-  a.file{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--oi-line);border-radius:8px;background:var(--oi-surface2);color:var(--oi-ink)!important;text-decoration:none;font-size:.84rem;font-weight:600;}
-  a.file:hover{border-color:var(--oi-primary);color:var(--oi-primary)!important;}
-  a.file:focus-visible{outline:3px solid var(--oi-focus);outline-offset:2px;}
-  a.file.zip,a.file.zip:hover{background:var(--oi-primary-btn);color:#fff!important;border-color:var(--oi-primary-btn);}
-  a.file.zip:hover{opacity:.9;}
-  a.file .ic{font-family:'IBM Plex Mono',monospace;font-size:.7rem;opacity:.85;}
-  .dl .lab{width:100%;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--oi-muted);margin-top:6px;}
+ /* valve blocks */
+ .valve{background:var(--oi-surface);border:1px solid var(--oi-line);border-radius:var(--oi-radius);padding:20px 20px 16px;margin-bottom:16px;}
+ .valve .vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px;}
+ .valve h3{font-size:1.18rem;color:var(--oi-ink);}
+ .valve .kp{font-size:.8rem;color:var(--oi-accent);font-weight:600;font-family:'IBM Plex Mono',monospace;}
+ .valve .vdesc{font-size:.9rem;color:var(--oi-muted);margin-bottom:14px;}
+ .dl{display:flex;flex-wrap:wrap;gap:8px;}
+ a.file{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--oi-line);border-radius:8px;background:var(--oi-surface2);color:var(--oi-ink)!important;text-decoration:none;font-size:.84rem;font-weight:600;}
+ a.file:hover{border-color:var(--oi-primary);color:var(--oi-primary)!important;}
+ a.file:focus-visible{outline:3px solid var(--oi-focus);outline-offset:2px;}
+ a.file.zip,a.file.zip:hover{background:var(--oi-primary-btn);color:#fff!important;border-color:var(--oi-primary-btn);}
+ a.file.zip:hover{opacity:.9;}
+ a.file .ic{font-family:'IBM Plex Mono',monospace;font-size:.7rem;opacity:.85;}
+ .dl .lab{width:100%;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--oi-muted);margin-top:6px;}
 
-  .demo-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
-  a.demo{display:inline-flex;flex-direction:column;padding:10px 14px;border:1px solid var(--oi-line);border-radius:8px;background:var(--oi-surface);color:var(--oi-ink);text-decoration:none;font-weight:600;font-size:.86rem;}
-  a.demo:hover{border-color:var(--oi-primary);}
-  a.demo span{font-size:.72rem;color:var(--oi-muted);font-weight:400;margin-top:2px;}
+ .demo-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+ a.demo{display:inline-flex;flex-direction:column;padding:10px 14px;border:1px solid var(--oi-line);border-radius:8px;background:var(--oi-surface);color:var(--oi-ink);text-decoration:none;font-weight:600;font-size:.86rem;}
+ a.demo:hover{border-color:var(--oi-primary);}
+ a.demo span{font-size:.72rem;color:var(--oi-muted);font-weight:400;margin-top:2px;}
 
-  .kirk{font-size:.86rem;color:var(--oi-muted);border:1px dashed var(--oi-line);border-radius:8px;padding:14px 16px;margin-top:10px;}
-  .kirk b{color:var(--oi-ink);}
-  footer.disc{max-width:860px;margin:0 auto;padding:0 20px 40px;font-size:.78rem;color:var(--oi-muted);font-style:italic;}
+ .kirk{font-size:.86rem;color:var(--oi-muted);border:1px dashed var(--oi-line);border-radius:8px;padding:14px 16px;margin-top:10px;}
+ .kirk b{color:var(--oi-ink);}
+ footer.disc{max-width:860px;margin:0 auto;padding:0 20px 40px;font-size:.78rem;color:var(--oi-muted);font-style:italic;}
 </style>
 </head>
 <body>
 <a href="#main" class="skip-link" style="position:absolute;left:-9999px">Skip to content</a>
 <header class="oi-site-header">
-  <div class="oi-brand">
-    <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-brand-name">Ana Eslava-Graterol</a>
-    <span class="oi-brand-role" data-i18n="brand-role">LXD · Compliance · MedTech</span>
-  </div>
-  <div class="oi-ctrl-row">
-    <a href="../acceso/" class="oi-ctrl-btn oi-back-btn" data-i18n="nav-demos">Demos</a>
-    <button id="oi-theme-btn" class="oi-ctrl-btn" aria-label="Theme">Light</button>
-  </div>
+ <div class="oi-brand">
+ <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-brand-name">Ana Eslava-Graterol</a>
+ <span class="oi-brand-role" data-i18n="brand-role">LXD · Compliance · MedTech</span>
+ </div>
+ <div class="oi-ctrl-row">
+ <a href="../acceso/" class="oi-ctrl-btn oi-back-btn" data-i18n="nav-demos">Demos</a>
+ <button id="oi-theme-btn" class="oi-ctrl-btn" aria-label="Theme">Light</button>
+ </div>
 </header>
 
 <main id="main">
-  <div class="eyebrow" data-i18n="eyebrow">Open portfolio example · Instructional design</div>
-  <h1 class="hero display" data-i18n="hero">The instructional design behind the simulators</h1>
-  <p class="lead" data-i18n="lead">These are the design documents the three suturing simulators are built from. Each simulator is the <b>Development</b> deliverable of a full ADDIE cycle; this package makes the design visible — the analysis, the objectives, the assessment, and what every xAPI signal measures.</p>
-  <div class="note" data-i18n="note"><b>How to read this page.</b> First, the four deliverable types (what each document is). Then one block per valve with its editable Word files (EN/ES) and a self-contained ZIP. All regulated steps, tolerances and figures are marked <code>[VERIFY]</code> — confirm with the site's validated SOP before use.</div>
+ <div class="eyebrow" data-i18n="eyebrow">Open portfolio example · Instructional design</div>
+ <h1 class="hero display" data-i18n="hero">The instructional design behind the simulators</h1>
+ <p class="lead" data-i18n="lead">These are the design documents the three suturing simulators are built from. Each simulator is the <b>Development</b> deliverable of a full ADDIE cycle; this package makes the design visible — the analysis, the objectives, the assessment, and what every xAPI signal measures.</p>
+ <div class="note" data-i18n="note"><b>How to read this page.</b> First, the four deliverable types (what each document is). Then one block per valve with its editable Word files (EN/ES) and a self-contained ZIP. All regulated steps, tolerances and figures are marked <code></code> — confirm with the site's validated SOP before use.</div>
 
-  <h2><span class="n">01</span><span data-i18n="h-what">What is in each package</span></h2>
-  <p class="section-sub" data-i18n="sub-what">Four deliverable types. The first three live inside every valve package; the Fact Sheet and Guide are shared across all three valves.</p>
-  <div class="grid">
-    <div class="card"><div class="tag">Design Document</div><h3 data-i18n="d1-h">The design</h3><p data-i18n="d1-p">The five analysis types (Needs, Job-Task, Learner, Instructional Context, Performance Context), measurable objectives, the Zero-Gate assessment plan, Kirkpatrick levels, and the path to an authoring tool (Rise).</p></div>
-    <div class="card"><div class="tag">Design Script</div><h3 data-i18n="d2-h">The storyboard</h3><p data-i18n="d2-p">Screen-by-screen and scene-by-scene: what is on screen, the narration, developer notes, and the interaction / xAPI assessment at each beat.</p></div>
-    <div class="card"><div class="tag">3D Fact Sheet</div><h3 data-i18n="d3-h">The telemetry criteria</h3><p data-i18n="d3-p">Technical + pedagogical spec and, above all, the table that maps every xAPI signal → what it evaluates → the metric → the line KPI. Shared.</p></div>
-    <div class="card"><div class="tag">Facilitator Guide</div><h3 data-i18n="d4-h">How it is run</h3><p data-i18n="d4-p">The blended flow and the Level 3 / Level 4 supervised-practice observation checklists for the fine-motor skill the browser cannot measure. Shared.</p></div>
-  </div>
+ <h2><span class="n">01</span><span data-i18n="h-what">What is in each package</span></h2>
+ <p class="section-sub" data-i18n="sub-what">Four deliverable types. The first three live inside every valve package; the Fact Sheet and Guide are shared across all three valves.</p>
+ <div class="grid">
+ <div class="card"><div class="tag">Design Document</div><h3 data-i18n="d1-h">The design</h3><p data-i18n="d1-p">The five analysis types (Needs, Job-Task, Learner, Instructional Context, Performance Context), measurable objectives, the Zero-Gate assessment plan, Kirkpatrick levels, and the path to an authoring tool (Rise).</p></div>
+ <div class="card"><div class="tag">Design Script</div><h3 data-i18n="d2-h">The storyboard</h3><p data-i18n="d2-p">Screen-by-screen and scene-by-scene: what is on screen, the narration, developer notes, and the interaction / xAPI assessment at each beat.</p></div>
+ <div class="card"><div class="tag">3D Fact Sheet</div><h3 data-i18n="d3-h">The telemetry criteria</h3><p data-i18n="d3-p">Technical + pedagogical spec and, above all, the table that maps every xAPI signal → what it evaluates → the metric → the line KPI. Shared.</p></div>
+ <div class="card"><div class="tag">Facilitator Guide</div><h3 data-i18n="d4-h">How it is run</h3><p data-i18n="d4-p">The blended flow and the Level 3 / Level 4 supervised-practice observation checklists for the fine-motor skill the browser cannot measure. Shared.</p></div>
+ </div>
 
-  <h2><span class="n">02</span><span data-i18n="h-valves">One package per valve</span></h2>
-  <p class="section-sub" data-i18n="sub-valves">One operator = one room = one valve. The method, the engine and the telemetry are shared; only the geometry and the Job Breakdown change. Each ZIP is self-contained (EN + ES + the shared documents).</p>
+ <h2><span class="n">02</span><span data-i18n="h-valves">One package per valve</span></h2>
+ <p class="section-sub" data-i18n="sub-valves">One operator = one room = one valve. The method, the engine and the telemetry are shared; only the geometry and the Job Breakdown change. Each ZIP is self-contained (EN + ES + the shared documents).</p>
 
-  <div class="valve">
-    <div class="vhead"><h3>1 · THV-in-SAV</h3><span class="kp" data-i18n="v1-kp">flared sewing cuff</span></div>
-    <p class="vdesc" data-i18n="v1-desc">Suture the flared sewing cuff. A skipped hole leaves a gap in cuff fixation → paravalvular leak.</p>
-    <div class="dl">
-      <span class="lab" data-i18n="lab-en">English</span>
-      <a class="file" href="files/valvula-1-thv-in-sav/01-Design-Document-EN.docx"><span class="ic">DOC</span>Design Document</a>
-      <a class="file" href="files/valvula-1-thv-in-sav/02-Design-Script-EN.docx"><span class="ic">DOC</span>Design Script</a>
-      <span class="lab" data-i18n="lab-es">Español</span>
-      <a class="file" href="files/valvula-1-thv-in-sav/01-Documento-de-Diseno-ES.docx"><span class="ic">DOC</span>Documento de Diseño</a>
-      <a class="file" href="files/valvula-1-thv-in-sav/02-Guion-de-Diseno-ES.docx"><span class="ic">DOC</span>Guión de Diseño</a>
-      <span class="lab">ZIP</span>
-      <a class="file zip" href="files/zips/Valvula-1-THV-in-SAV.zip"><span class="ic">ZIP</span><span data-i18n="zip-all">Full package (EN+ES)</span></a>
-    </div>
-  </div>
+ <div class="valve">
+ <div class="vhead"><h3>1 · THV-in-SAV</h3><span class="kp" data-i18n="v1-kp">flared sewing cuff</span></div>
+ <p class="vdesc" data-i18n="v1-desc">Suture the flared sewing cuff. A skipped hole leaves a gap in cuff fixation → paravalvular leak.</p>
+ <div class="dl">
+ <span class="lab" data-i18n="lab-en">English</span>
+ <a class="file" href="files/valvula-1-thv-in-sav/01-Design-Document-EN.docx"><span class="ic">DOC</span>Design Document</a>
+ <a class="file" href="files/valvula-1-thv-in-sav/02-Design-Script-EN.docx"><span class="ic">DOC</span>Design Script</a>
+ <span class="lab" data-i18n="lab-es">Español</span>
+ <a class="file" href="files/valvula-1-thv-in-sav/01-Documento-de-Diseno-ES.docx"><span class="ic">DOC</span>Documento de Diseño</a>
+ <a class="file" href="files/valvula-1-thv-in-sav/02-Guion-de-Diseno-ES.docx"><span class="ic">DOC</span>Guión de Diseño</a>
+ <span class="lab">ZIP</span>
+ <a class="file zip" href="files/zips/Valvula-1-THV-in-SAV.zip"><span class="ic">ZIP</span><span data-i18n="zip-all">Full package (EN+ES)</span></a>
+ </div>
+ </div>
 
-  <div class="valve">
-    <div class="vhead"><h3>2 · Aortic THV-in-THV</h3><span class="kp" data-i18n="v2-kp">guide thread · one stitch per cell</span></div>
-    <p class="vdesc" data-i18n="v2-desc">Follow the guide-marker thread, one stitch per cell, even spacing. A skipped cell → gap in skirt fixation → paravalvular leak.</p>
-    <div class="dl">
-      <span class="lab" data-i18n="lab-en2">English</span>
-      <a class="file" href="files/valvula-2-thv-in-thv/01-Design-Document-EN.docx"><span class="ic">DOC</span>Design Document</a>
-      <a class="file" href="files/valvula-2-thv-in-thv/02-Design-Script-EN.docx"><span class="ic">DOC</span>Design Script</a>
-      <span class="lab" data-i18n="lab-es2">Español</span>
-      <a class="file" href="files/valvula-2-thv-in-thv/01-Documento-de-Diseno-ES.docx"><span class="ic">DOC</span>Documento de Diseño</a>
-      <a class="file" href="files/valvula-2-thv-in-thv/02-Guion-de-Diseno-ES.docx"><span class="ic">DOC</span>Guión de Diseño</a>
-      <span class="lab">ZIP</span>
-      <a class="file zip" href="files/zips/Valvula-2-THV-in-THV.zip"><span class="ic">ZIP</span><span data-i18n="zip-all2">Full package (EN+ES)</span></a>
-    </div>
-  </div>
+ <div class="valve">
+ <div class="vhead"><h3>2 · Aortic THV-in-THV</h3><span class="kp" data-i18n="v2-kp">guide thread · one stitch per cell</span></div>
+ <p class="vdesc" data-i18n="v2-desc">Follow the guide-marker thread, one stitch per cell, even spacing. A skipped cell → gap in skirt fixation → paravalvular leak.</p>
+ <div class="dl">
+ <span class="lab" data-i18n="lab-en2">English</span>
+ <a class="file" href="files/valvula-2-thv-in-thv/01-Design-Document-EN.docx"><span class="ic">DOC</span>Design Document</a>
+ <a class="file" href="files/valvula-2-thv-in-thv/02-Design-Script-EN.docx"><span class="ic">DOC</span>Design Script</a>
+ <span class="lab" data-i18n="lab-es2">Español</span>
+ <a class="file" href="files/valvula-2-thv-in-thv/01-Documento-de-Diseno-ES.docx"><span class="ic">DOC</span>Documento de Diseño</a>
+ <a class="file" href="files/valvula-2-thv-in-thv/02-Guion-de-Diseno-ES.docx"><span class="ic">DOC</span>Guión de Diseño</a>
+ <span class="lab">ZIP</span>
+ <a class="file zip" href="files/zips/Valvula-2-THV-in-THV.zip"><span class="ic">ZIP</span><span data-i18n="zip-all2">Full package (EN+ES)</span></a>
+ </div>
+ </div>
 
-  <div class="valve">
-    <div class="vhead"><h3>3 · THV-in-Surgical Mitral</h3><span class="kp" data-i18n="v3-kp">D-shaped contour · tension by zone</span></div>
-    <p class="vdesc" data-i18n="v3-desc">Suture the D-shaped contour, modulating tension by zone. A skipped zone → gap in the wide-skirt seal → leak.</p>
-    <div class="dl">
-      <span class="lab" data-i18n="lab-en3">English</span>
-      <a class="file" href="files/valvula-3-mitral/01-Design-Document-EN.docx"><span class="ic">DOC</span>Design Document</a>
-      <a class="file" href="files/valvula-3-mitral/02-Design-Script-EN.docx"><span class="ic">DOC</span>Design Script</a>
-      <span class="lab" data-i18n="lab-es3">Español</span>
-      <a class="file" href="files/valvula-3-mitral/01-Documento-de-Diseno-ES.docx"><span class="ic">DOC</span>Documento de Diseño</a>
-      <a class="file" href="files/valvula-3-mitral/02-Guion-de-Diseno-ES.docx"><span class="ic">DOC</span>Guión de Diseño</a>
-      <span class="lab">ZIP</span>
-      <a class="file zip" href="files/zips/Valvula-3-Mitral-quirurgica.zip"><span class="ic">ZIP</span><span data-i18n="zip-all3">Full package (EN+ES)</span></a>
-    </div>
-  </div>
+ <div class="valve">
+ <div class="vhead"><h3>3 · THV-in-Surgical Mitral</h3><span class="kp" data-i18n="v3-kp">D-shaped contour · tension by zone</span></div>
+ <p class="vdesc" data-i18n="v3-desc">Suture the D-shaped contour, modulating tension by zone. A skipped zone → gap in the wide-skirt seal → leak.</p>
+ <div class="dl">
+ <span class="lab" data-i18n="lab-en3">English</span>
+ <a class="file" href="files/valvula-3-mitral/01-Design-Document-EN.docx"><span class="ic">DOC</span>Design Document</a>
+ <a class="file" href="files/valvula-3-mitral/02-Design-Script-EN.docx"><span class="ic">DOC</span>Design Script</a>
+ <span class="lab" data-i18n="lab-es3">Español</span>
+ <a class="file" href="files/valvula-3-mitral/01-Documento-de-Diseno-ES.docx"><span class="ic">DOC</span>Documento de Diseño</a>
+ <a class="file" href="files/valvula-3-mitral/02-Guion-de-Diseno-ES.docx"><span class="ic">DOC</span>Guión de Diseño</a>
+ <span class="lab">ZIP</span>
+ <a class="file zip" href="files/zips/Valvula-3-Mitral-quirurgica.zip"><span class="ic">ZIP</span><span data-i18n="zip-all3">Full package (EN+ES)</span></a>
+ </div>
+ </div>
 
-  <h2><span class="n">03</span><span data-i18n="h-shared">Shared documents</span></h2>
-  <p class="section-sub" data-i18n="sub-shared">These three apply to all valves and are also included inside every ZIP.</p>
-  <div class="dl">
-    <span class="lab" data-i18n="lab-ensh">English</span>
-    <a class="file" href="files/compartidos/00-Portfolio-Page-EN.docx"><span class="ic">DOC</span>Portfolio Page</a>
-    <a class="file" href="files/compartidos/03-3D-Factsheet-Telemetry-EN.docx"><span class="ic">DOC</span>3D Fact Sheet · Telemetry</a>
-    <a class="file" href="files/compartidos/04-Instructional-Guide-EN.docx"><span class="ic">DOC</span>Facilitator Guide</a>
-    <a class="file" href="files/compartidos/05-Pedagogical-Journey-EN.docx"><span class="ic">DOC</span>Pedagogical Journey</a>
-    <span class="lab" data-i18n="lab-essh">Español</span>
-    <a class="file" href="files/compartidos/00-Pagina-Portafolio-ES.docx"><span class="ic">DOC</span>Página de Portafolio</a>
-    <a class="file" href="files/compartidos/03-Ficha-3D-Telemetria-ES.docx"><span class="ic">DOC</span>Ficha 3D · Telemetría</a>
-    <a class="file" href="files/compartidos/04-Guia-Instruccional-ES.docx"><span class="ic">DOC</span>Guía Instruccional</a>
-    <a class="file" href="files/compartidos/05-Recorrido-Pedagogico-ES.docx"><span class="ic">DOC</span>Recorrido Pedagógico</a>
-  </div>
+ <h2><span class="n">03</span><span data-i18n="h-shared">Shared documents</span></h2>
+ <p class="section-sub" data-i18n="sub-shared">These three apply to all valves and are also included inside every ZIP.</p>
+ <div class="dl">
+ <span class="lab" data-i18n="lab-ensh">English</span>
+ <a class="file" href="files/compartidos/00-Portfolio-Page-EN.docx"><span class="ic">DOC</span>Portfolio Page</a>
+ <a class="file" href="files/compartidos/03-3D-Factsheet-Telemetry-EN.docx"><span class="ic">DOC</span>3D Fact Sheet · Telemetry</a>
+ <a class="file" href="files/compartidos/04-Instructional-Guide-EN.docx"><span class="ic">DOC</span>Facilitator Guide</a>
+ <a class="file" href="files/compartidos/05-Pedagogical-Journey-EN.docx"><span class="ic">DOC</span>Pedagogical Journey</a>
+ <a class="file" href="files/compartidos/06-Storyline-Build-Guide-EN.docx"><span class="ic">DOC</span>Storyline Build Guide</a>
+ <span class="lab" data-i18n="lab-essh">Español</span>
+ <a class="file" href="files/compartidos/00-Pagina-Portafolio-ES.docx"><span class="ic">DOC</span>Página de Portafolio</a>
+ <a class="file" href="files/compartidos/03-Ficha-3D-Telemetria-ES.docx"><span class="ic">DOC</span>Ficha 3D · Telemetría</a>
+ <a class="file" href="files/compartidos/04-Guia-Instruccional-ES.docx"><span class="ic">DOC</span>Guía Instruccional</a>
+ <a class="file" href="files/compartidos/05-Recorrido-Pedagogico-ES.docx"><span class="ic">DOC</span>Recorrido Pedagógico</a>
+ <a class="file" href="files/compartidos/06-Guia-Storyline-ES.docx"><span class="ic">DOC</span>Guía Storyline</a>
+ </div>
 
-  <p class="section-sub" style="margin-top:16px" data-i18n="journey-link">See also the <a href="../recorrido-pedagogico/">pedagogical journey</a> — the learning pathway these documents sit inside.</p>
+ <p class="section-sub" style="margin-top:16px" data-i18n="journey-link">See also the <a href="../recorrido-pedagogico/">pedagogical journey</a> — the learning pathway these documents sit inside.</p>
 
-  <h2><span class="n">04</span><span data-i18n="h-demos">Try the simulators</span></h2>
-  <p class="section-sub" data-i18n="sub-demos">The design documents above describe exactly these live demos.</p>
-  <div class="demo-row">
-    <a class="demo" href="../surcido-thv-sav/">THV-in-SAV<span data-i18n="dm1">Flared cuff</span></a>
-    <a class="demo" href="../surcido-thv-thv/">Aortic THV-in-THV<span data-i18n="dm2">Guide thread</span></a>
-    <a class="demo" href="../surcido-mitral/">THV-in-Surgical Mitral<span data-i18n="dm3">D-shaped contour</span></a>
-  </div>
+ <h2><span class="n">04</span><span data-i18n="h-demos">Try the simulators</span></h2>
+ <p class="section-sub" data-i18n="sub-demos">The design documents above describe exactly these live demos.</p>
+ <div class="demo-row">
+ <a class="demo" href="../surcido-thv-sav/">THV-in-SAV<span data-i18n="dm1">Flared cuff</span></a>
+ <a class="demo" href="../surcido-thv-thv/">Aortic THV-in-THV<span data-i18n="dm2">Guide thread</span></a>
+ <a class="demo" href="../surcido-mitral/">THV-in-Surgical Mitral<span data-i18n="dm3">D-shaped contour</span></a>
+ </div>
 
-  <div class="kirk" data-i18n="kirk"><b>Honest measurement.</b> The browser simulator proves the <b>decision and the sequence (Kirkpatrick L2)</b>. Fine motor skill is verified in supervised practice (L3) with the observation checklist in the Facilitator Guide; transfer is confirmed in line KPIs (L4). The simulator never claims to measure motor skill.</div>
+ <div class="kirk" data-i18n="kirk"><b>Honest measurement.</b> The browser simulator proves the <b>decision and the sequence (Kirkpatrick L2)</b>. Fine motor skill is verified in supervised practice (L3) with the observation checklist in the Facilitator Guide; transfer is confirmed in line KPIs (L4). The simulator never claims to measure motor skill.</div>
 </main>
 
 <footer class="disc" data-i18n="footer">AI-assisted instructional design under human authorship and governance (EU AI Act 2024/1689, Art. 50). Author and decision-maker: Ana Eslava-Graterol. Brand-neutral; no confidential manufacturer data is used.</footer>
@@ -174,76 +176,76 @@
 <!-- ES strings -->
 <script>
 window.PAGE_I18N = {
-  en: {
-    "brand-role":"LXD · Compliance · MedTech",
-    "nav-demos":"Demos",
-    "eyebrow":"Open portfolio example · Instructional design",
-    "hero":"The instructional design behind the simulators",
-    "lead":"These are the design documents the three suturing simulators are built from. Each simulator is the <b>Development</b> deliverable of a full ADDIE cycle; this package makes the design visible — the analysis, the objectives, the assessment, and what every xAPI signal measures.",
-    "note":"<b>How to read this page.</b> First, the four deliverable types (what each document is). Then one block per valve with its editable Word files (EN/ES) and a self-contained ZIP. All regulated steps, tolerances and figures are marked <code>[VERIFY]</code> — confirm with the site's validated SOP before use.",
-    "h-what":"What is in each package",
-    "sub-what":"Four deliverable types. The first three live inside every valve package; the Fact Sheet and Guide are shared across all three valves.",
-    "d1-h":"The design","d1-p":"The five analysis types (Needs, Job-Task, Learner, Instructional Context, Performance Context), measurable objectives, the Zero-Gate assessment plan, Kirkpatrick levels, and the path to an authoring tool (Rise).",
-    "d2-h":"The storyboard","d2-p":"Screen-by-screen and scene-by-scene: what is on screen, the narration, developer notes, and the interaction / xAPI assessment at each beat.",
-    "d3-h":"The telemetry criteria","d3-p":"Technical + pedagogical spec and, above all, the table that maps every xAPI signal → what it evaluates → the metric → the line KPI. Shared.",
-    "d4-h":"How it is run","d4-p":"The blended flow and the Level 3 / Level 4 supervised-practice observation checklists for the fine-motor skill the browser cannot measure. Shared.",
-    "h-valves":"One package per valve",
-    "sub-valves":"One operator = one room = one valve. The method, the engine and the telemetry are shared; only the geometry and the Job Breakdown change. Each ZIP is self-contained (EN + ES + the shared documents).",
-    "v1-kp":"flared sewing cuff","v1-desc":"Suture the flared sewing cuff. A skipped hole leaves a gap in cuff fixation → paravalvular leak.",
-    "v2-kp":"guide thread · one stitch per cell","v2-desc":"Follow the guide-marker thread, one stitch per cell, even spacing. A skipped cell → gap in skirt fixation → paravalvular leak.",
-    "v3-kp":"D-shaped contour · tension by zone","v3-desc":"Suture the D-shaped contour, modulating tension by zone. A skipped zone → gap in the wide-skirt seal → leak.",
-    "lab-en":"English","lab-es":"Español","lab-en2":"English","lab-es2":"Español","lab-en3":"English","lab-es3":"Español","lab-ensh":"English","lab-essh":"Español",
-    "zip-all":"Full package (EN+ES)","zip-all2":"Full package (EN+ES)","zip-all3":"Full package (EN+ES)",
-    "h-shared":"Shared documents",
-    "sub-shared":"These three apply to all valves and are also included inside every ZIP.",
-    "h-demos":"Try the simulators",
-    "sub-demos":"The design documents above describe exactly these live demos.",
-    "dm1":"Flared cuff","dm2":"Guide thread","dm3":"D-shaped contour",
-    "kirk":"<b>Honest measurement.</b> The browser simulator proves the <b>decision and the sequence (Kirkpatrick L2)</b>. Fine motor skill is verified in supervised practice (L3) with the observation checklist in the Facilitator Guide; transfer is confirmed in line KPIs (L4). The simulator never claims to measure motor skill.",
-    "journey-link":"See also the <a href=\"../recorrido-pedagogico/\">pedagogical journey</a> — the learning pathway these documents sit inside.",
-    "footer":"AI-assisted instructional design under human authorship and governance (EU AI Act 2024/1689, Art. 50). Author and decision-maker: Ana Eslava-Graterol. Brand-neutral; no confidential manufacturer data is used."
-  },
-  es: {
-    "brand-role":"LXD · Compliance · MedTech",
-    "nav-demos":"Demos",
-    "eyebrow":"Ejemplo abierto de portafolio · Diseño instruccional",
-    "hero":"El diseño instruccional detrás de los simuladores",
-    "lead":"Estos son los documentos de diseño con los que se construyeron los tres simuladores de surcido. Cada simulador es el entregable de <b>Desarrollo</b> de un ciclo ADDIE completo; este paquete hace visible el diseño — el análisis, los objetivos, la evaluación y qué mide cada señal xAPI.",
-    "note":"<b>Cómo leer esta página.</b> Primero, los cuatro tipos de entregable (qué es cada documento). Luego un bloque por válvula con sus Word editables (EN/ES) y un ZIP autónomo. Todos los pasos regulados, tolerancias y cifras llevan <code>[VERIFY]</code> — confírmalos con el SOP validado del sitio antes de usarlos.",
-    "h-what":"Qué contiene cada paquete",
-    "sub-what":"Cuatro tipos de entregable. Los tres primeros viven dentro de cada paquete de válvula; la Ficha y la Guía son compartidas entre las tres válvulas.",
-    "d1-h":"El diseño","d1-p":"Los cinco tipos de análisis (Necesidades, Puesto/Tarea, Aprendiz, Contexto instruccional, Contexto de desempeño), objetivos medibles, el plan de evaluación Cero-Gate, los niveles de Kirkpatrick y la ruta a un authoring tool (Rise).",
-    "d2-h":"El storyboard","d2-p":"Pantalla a pantalla y escena a escena: qué hay en pantalla, la narración, las notas de desarrollo y la interacción / evaluación xAPI en cada momento.",
-    "d3-h":"Los criterios de telemetría","d3-p":"Spec técnico + pedagógico y, sobre todo, la tabla que mapea cada señal xAPI → qué evalúa → la métrica → el KPI de línea. Compartido.",
-    "d4-h":"Cómo se ejecuta","d4-p":"El flujo semipresencial y las listas de observación de práctica supervisada N3 / N4 para la destreza motora que el navegador no puede medir. Compartido.",
-    "h-valves":"Un paquete por válvula",
-    "sub-valves":"Un operario = una sala = una válvula. El método, el motor y la telemetría son compartidos; solo cambian la geometría y el desglose de la tarea. Cada ZIP es autónomo (EN + ES + los documentos compartidos).",
-    "v1-kp":"reborde de sutura acampanado","v1-desc":"Surcir el reborde de sutura acampanado. Un orificio omitido deja un hueco en la fijación del reborde → fuga paravalvular.",
-    "v2-kp":"hilo-guía · una puntada por celda","v2-desc":"Seguir el hilo-guía marcador, una puntada por celda, espaciado uniforme. Una celda omitida → hueco en la fijación del faldón → fuga paravalvular.",
-    "v3-kp":"contorno en D · tensión por zona","v3-desc":"Surcir el contorno en D, modulando la tensión por zona. Una zona omitida → hueco en el sellado del faldón ancho → fuga.",
-    "lab-en":"Inglés","lab-es":"Español","lab-en2":"Inglés","lab-es2":"Español","lab-en3":"Inglés","lab-es3":"Español","lab-ensh":"Inglés","lab-essh":"Español",
-    "zip-all":"Paquete completo (EN+ES)","zip-all2":"Paquete completo (EN+ES)","zip-all3":"Paquete completo (EN+ES)",
-    "h-shared":"Documentos compartidos",
-    "sub-shared":"Estos tres aplican a todas las válvulas y también van incluidos dentro de cada ZIP.",
-    "h-demos":"Prueba los simuladores",
-    "sub-demos":"Los documentos de diseño de arriba describen exactamente estas demos en vivo.",
-    "dm1":"Reborde acampanado","dm2":"Hilo-guía","dm3":"Contorno en D",
-    "kirk":"<b>Medición honesta.</b> El simulador en navegador demuestra la <b>decisión y la secuencia (Kirkpatrick N2)</b>. La destreza motora fina se verifica en práctica supervisada (N3) con la lista de observación de la Guía; la transferencia se confirma en los KPI de línea (N4). El simulador nunca afirma medir la destreza motora.",
-    "journey-link":"Ver también el <a href=\"../recorrido-pedagogico/\">recorrido pedagógico</a> — el itinerario de aprendizaje en el que viven estos documentos.",
-    "footer":"Diseño instruccional asistido por IA bajo autoría y gobernanza humana (Ley de IA de la UE 2024/1689, art. 50). Autora y responsable de las decisiones: Ana Eslava-Graterol. Marca neutra; no se usa información confidencial del fabricante."
-  }
+ en: {
+ "brand-role":"LXD · Compliance · MedTech",
+ "nav-demos":"Demos",
+ "eyebrow":"Open portfolio example · Instructional design",
+ "hero":"The instructional design behind the simulators",
+ "lead":"These are the design documents the three suturing simulators are built from. Each simulator is the <b>Development</b> deliverable of a full ADDIE cycle; this package makes the design visible — the analysis, the objectives, the assessment, and what every xAPI signal measures.",
+ "note":"<b>How to read this page.</b> First, the four deliverable types (what each document is). Then one block per valve with its editable Word files (EN/ES) and a self-contained ZIP. All regulated steps, tolerances and figures are marked <code></code> — confirm with the site's validated SOP before use.",
+ "h-what":"What is in each package",
+ "sub-what":"Four deliverable types. The first three live inside every valve package; the Fact Sheet and Guide are shared across all three valves.",
+ "d1-h":"The design","d1-p":"The five analysis types (Needs, Job-Task, Learner, Instructional Context, Performance Context), measurable objectives, the Zero-Gate assessment plan, Kirkpatrick levels, and the path to an authoring tool (Rise).",
+ "d2-h":"The storyboard","d2-p":"Screen-by-screen and scene-by-scene: what is on screen, the narration, developer notes, and the interaction / xAPI assessment at each beat.",
+ "d3-h":"The telemetry criteria","d3-p":"Technical + pedagogical spec and, above all, the table that maps every xAPI signal → what it evaluates → the metric → the line KPI. Shared.",
+ "d4-h":"How it is run","d4-p":"The blended flow and the Level 3 / Level 4 supervised-practice observation checklists for the fine-motor skill the browser cannot measure. Shared.",
+ "h-valves":"One package per valve",
+ "sub-valves":"One operator = one room = one valve. The method, the engine and the telemetry are shared; only the geometry and the Job Breakdown change. Each ZIP is self-contained (EN + ES + the shared documents).",
+ "v1-kp":"flared sewing cuff","v1-desc":"Suture the flared sewing cuff. A skipped hole leaves a gap in cuff fixation → paravalvular leak.",
+ "v2-kp":"guide thread · one stitch per cell","v2-desc":"Follow the guide-marker thread, one stitch per cell, even spacing. A skipped cell → gap in skirt fixation → paravalvular leak.",
+ "v3-kp":"D-shaped contour · tension by zone","v3-desc":"Suture the D-shaped contour, modulating tension by zone. A skipped zone → gap in the wide-skirt seal → leak.",
+ "lab-en":"English","lab-es":"Español","lab-en2":"English","lab-es2":"Español","lab-en3":"English","lab-es3":"Español","lab-ensh":"English","lab-essh":"Español",
+ "zip-all":"Full package (EN+ES)","zip-all2":"Full package (EN+ES)","zip-all3":"Full package (EN+ES)",
+ "h-shared":"Shared documents",
+ "sub-shared":"These three apply to all valves and are also included inside every ZIP.",
+ "h-demos":"Try the simulators",
+ "sub-demos":"The design documents above describe exactly these live demos.",
+ "dm1":"Flared cuff","dm2":"Guide thread","dm3":"D-shaped contour",
+ "kirk":"<b>Honest measurement.</b> The browser simulator proves the <b>decision and the sequence (Kirkpatrick L2)</b>. Fine motor skill is verified in supervised practice (L3) with the observation checklist in the Facilitator Guide; transfer is confirmed in line KPIs (L4). The simulator never claims to measure motor skill.",
+ "journey-link":"See also the <a href=\"../recorrido-pedagogico/\">pedagogical journey</a> — the learning pathway these documents sit inside.",
+ "footer":"AI-assisted instructional design under human authorship and governance (EU AI Act 2024/1689, Art. 50). Author and decision-maker: Ana Eslava-Graterol. Brand-neutral; no confidential manufacturer data is used."
+ },
+ es: {
+ "brand-role":"LXD · Compliance · MedTech",
+ "nav-demos":"Demos",
+ "eyebrow":"Ejemplo abierto de portafolio · Diseño instruccional",
+ "hero":"El diseño instruccional detrás de los simuladores",
+ "lead":"Estos son los documentos de diseño con los que se construyeron los tres simuladores de surcido. Cada simulador es el entregable de <b>Desarrollo</b> de un ciclo ADDIE completo; este paquete hace visible el diseño — el análisis, los objetivos, la evaluación y qué mide cada señal xAPI.",
+ "note":"<b>Cómo leer esta página.</b> Primero, los cuatro tipos de entregable (qué es cada documento). Luego un bloque por válvula con sus Word editables (EN/ES) y un ZIP autónomo. Todos los pasos regulados, tolerancias y cifras llevan <code></code> — confírmalos con el SOP validado del sitio antes de usarlos.",
+ "h-what":"Qué contiene cada paquete",
+ "sub-what":"Cuatro tipos de entregable. Los tres primeros viven dentro de cada paquete de válvula; la Ficha y la Guía son compartidas entre las tres válvulas.",
+ "d1-h":"El diseño","d1-p":"Los cinco tipos de análisis (Necesidades, Puesto/Tarea, Aprendiz, Contexto instruccional, Contexto de desempeño), objetivos medibles, el plan de evaluación Cero-Gate, los niveles de Kirkpatrick y la ruta a un authoring tool (Rise).",
+ "d2-h":"El storyboard","d2-p":"Pantalla a pantalla y escena a escena: qué hay en pantalla, la narración, las notas de desarrollo y la interacción / evaluación xAPI en cada momento.",
+ "d3-h":"Los criterios de telemetría","d3-p":"Spec técnico + pedagógico y, sobre todo, la tabla que mapea cada señal xAPI → qué evalúa → la métrica → el KPI de línea. Compartido.",
+ "d4-h":"Cómo se ejecuta","d4-p":"El flujo semipresencial y las listas de observación de práctica supervisada N3 / N4 para la destreza motora que el navegador no puede medir. Compartido.",
+ "h-valves":"Un paquete por válvula",
+ "sub-valves":"Un operario = una sala = una válvula. El método, el motor y la telemetría son compartidos; solo cambian la geometría y el desglose de la tarea. Cada ZIP es autónomo (EN + ES + los documentos compartidos).",
+ "v1-kp":"reborde de sutura acampanado","v1-desc":"Surcir el reborde de sutura acampanado. Un orificio omitido deja un hueco en la fijación del reborde → fuga paravalvular.",
+ "v2-kp":"hilo-guía · una puntada por celda","v2-desc":"Seguir el hilo-guía marcador, una puntada por celda, espaciado uniforme. Una celda omitida → hueco en la fijación del faldón → fuga paravalvular.",
+ "v3-kp":"contorno en D · tensión por zona","v3-desc":"Surcir el contorno en D, modulando la tensión por zona. Una zona omitida → hueco en el sellado del faldón ancho → fuga.",
+ "lab-en":"Inglés","lab-es":"Español","lab-en2":"Inglés","lab-es2":"Español","lab-en3":"Inglés","lab-es3":"Español","lab-ensh":"Inglés","lab-essh":"Español",
+ "zip-all":"Paquete completo (EN+ES)","zip-all2":"Paquete completo (EN+ES)","zip-all3":"Paquete completo (EN+ES)",
+ "h-shared":"Documentos compartidos",
+ "sub-shared":"Estos tres aplican a todas las válvulas y también van incluidos dentro de cada ZIP.",
+ "h-demos":"Prueba los simuladores",
+ "sub-demos":"Los documentos de diseño de arriba describen exactamente estas demos en vivo.",
+ "dm1":"Reborde acampanado","dm2":"Hilo-guía","dm3":"Contorno en D",
+ "kirk":"<b>Medición honesta.</b> El simulador en navegador demuestra la <b>decisión y la secuencia (Kirkpatrick N2)</b>. La destreza motora fina se verifica en práctica supervisada (N3) con la lista de observación de la Guía; la transferencia se confirma en los KPI de línea (N4). El simulador nunca afirma medir la destreza motora.",
+ "journey-link":"Ver también el <a href=\"../recorrido-pedagogico/\">recorrido pedagógico</a> — el itinerario de aprendizaje en el que viven estos documentos.",
+ "footer":"Diseño instruccional asistido por IA bajo autoría y gobernanza humana (Ley de IA de la UE 2024/1689, art. 50). Autora y responsable de las decisiones: Ana Eslava-Graterol. Marca neutra; no se usa información confidencial del fabricante."
+ }
 };
 </script>
 <script>
 /* Theme toggle (shared pattern) */
 (function(){
-  var btn=document.getElementById('oi-theme-btn');if(!btn)return;
-  var root=document.documentElement;var cycle=['dark','light','system'];
-  var nextLabel={dark:'Light',light:'Auto',system:'Dark'};
-  var saved=localStorage.getItem('oi-theme')||'dark';
-  function apply(t){if(t==='system')root.removeAttribute('data-theme');else root.setAttribute('data-theme',t);
-    var ni=(cycle.indexOf(t)+1)%cycle.length;btn.textContent=nextLabel[cycle[ni]];localStorage.setItem('oi-theme',t);saved=t;}
-  apply(saved);btn.addEventListener('click',function(){apply(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
+ var btn=document.getElementById('oi-theme-btn');if(!btn)return;
+ var root=document.documentElement;var cycle=['dark','light','system'];
+ var nextLabel={dark:'Light',light:'Auto',system:'Dark'};
+ var saved=localStorage.getItem('oi-theme')||'dark';
+ function apply(t){if(t==='system')root.removeAttribute('data-theme');else root.setAttribute('data-theme',t);
+ var ni=(cycle.indexOf(t)+1)%cycle.length;btn.textContent=nextLabel[cycle[ni]];localStorage.setItem('oi-theme',t);saved=t;}
+ apply(saved);btn.addEventListener('click',function(){apply(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
 })();
 </script>
 </body>
