@@ -1,9 +1,3 @@
-<!-- ============================================================
-     FILE: tooling-sprint/index.html
-     UPLOAD TO: create folder "tooling-sprint" → upload as index.html
-     WHAT IT IS: Tooling Sprint — 5 modules: Rise, Storyline/SCORM,
-     SCORM Cloud evidence, Camtasia video, portfolio walk-through
-     ============================================================ -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,330 +7,165 @@
 <link rel="stylesheet" href="../../shared/oi.css">
 <script src="../../shared/i18n.js" defer></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
-
-  :root {
-    --fire: #B45309;
-    --fire-bright: #D97706;
-    --fire-mid: #F59E0B;
-    --fire-soft: #FFFBEB;
-    --paper: #FEFDF8;
-    --panel: #FFFFFF;
-    --line: #FDE68A;
-    --ink: #1C1000;
-    --ink-soft: #57534E;
-    --green: #166534; --green-soft: #DCFCE7;
-    --blue: #1D4ED8;  --blue-soft: #EFF6FF;
-    --red: #991B1B;   --red-soft: #FEE2E2;
-    --radius: 8px;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background: var(--paper);
-    font-family: 'Space Grotesk', sans-serif;
-    color: var(--ink); min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  *:focus-visible { outline: 3px solid var(--fire-bright); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  }
-
-  /* TOP BAR */
-  .top-bar {
-    background: var(--fire); color: #fff;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    padding-left: max(24px, env(safe-area-inset-left, 0px));
-    padding-right: max(24px, env(safe-area-inset-right, 0px));
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em;
-    display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center;
-  }
-  .back-link { color: rgba(255,255,255,0.7); text-decoration: none; }
-  .back-link:hover { color: #fff; }
-  .top-sep { opacity: 0.4; }
-
-  /* HERO */
-  .hero {
-    background: linear-gradient(135deg, #78350F 0%, var(--fire) 100%);
-    color: #fff; padding: 52px 24px 44px; text-align: center;
-  }
-  .hero-label {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
-    letter-spacing: 0.18em; text-transform: uppercase;
-    color: rgba(255,255,255,0.55); margin-bottom: 16px;
-  }
-  .hero h1 { font-size: clamp(24px, 4vw, 42px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; line-height: 1.1; }
-  .hero h1 em { font-style: normal; color: #FDE68A; }
-  .hero-sub { font-size: 15px; color: rgba(255,255,255,0.75); max-width: 600px; margin: 0 auto 24px; line-height: 1.6; }
-
-  .skill-grid {
-    display: inline-flex; flex-wrap: wrap; gap: 8px; justify-content: center;
-  }
-  .skill-chip {
-    background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 8px; padding: 6px 14px;
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
-    color: rgba(255,255,255,0.9);
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-  }
-  .skill-chip .chip-label { font-size: 9px; opacity: 0.6; letter-spacing: 0.08em; text-transform: uppercase; }
-
-  /* XP */
-  .xp-bar-wrap { max-width: 640px; margin: 0 auto; padding: 20px 24px 0; display: flex; align-items: center; gap: 12px; }
-  .xp-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--fire); font-weight: 700; white-space: nowrap; }
-  .xp-track { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
-  .xp-fill  { height: 100%; background: var(--fire-bright); border-radius: 3px; transition: width 0.5s ease; }
-  .xp-count { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-soft); white-space: nowrap; }
-
-  /* MAP */
-  .map-section { max-width: 640px; margin: 0 auto; padding: 24px 24px 60px; }
-  .map-title { font-size: 12px; font-family: 'IBM Plex Mono', monospace; color: var(--ink-soft); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
-
-  .level-card {
-    background: var(--panel); border: 1.5px solid var(--line); border-radius: var(--radius);
-    padding: 20px 22px; margin-bottom: 10px; cursor: pointer;
-    display: flex; align-items: flex-start; gap: 16px;
-    transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
-    text-align: left; width: 100%; font-family: inherit;
-  }
-  .level-card:hover:not(.locked) { border-color: var(--fire-mid); box-shadow: 0 4px 16px rgba(180,83,9,0.15); transform: translateY(-1px); }
-  .level-card.locked { opacity: 0.45; cursor: default; }
-  .level-card.done   { border-color: var(--fire); background: var(--fire-soft); }
-
-  .level-num {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
-    color: var(--fire); background: var(--fire-soft); border-radius: 50%;
-    width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; margin-top: 1px;
-  }
-  .level-card.done .level-num { background: var(--fire); color: #fff; }
-
-  .level-body { flex: 1; }
-  .level-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.01em; }
-  .level-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
-  .level-meta { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-  .level-artifact {
-    display: flex; align-items: center; gap: 6px; margin-top: 8px;
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--fire); font-weight: 700;
-  }
-
-  .badge {
-    font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700;
-    padding: 2px 8px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.06em;
-  }
-  .badge-type { background: var(--fire-soft); color: var(--fire); }
-  .badge-done { background: var(--fire); color: #fff; }
-  .badge-lock { background: #F5F5F4; color: #78716C; }
-
-  /* OVERLAY */
-  .overlay {
-    display: none; position: fixed; inset: 0;
-    background: rgba(28,16,0,0.7); z-index: 100;
-    align-items: flex-start; justify-content: center;
-    overflow-y: auto; padding: 32px 16px 64px;
-  }
-  .overlay.open { display: flex; }
-  .modal {
-    background: var(--panel); border-radius: 14px; max-width: 700px; width: 100%;
-    padding: 36px 36px 32px; position: relative;
-    box-shadow: 0 24px 80px rgba(0,0,0,0.3);
-  }
-  .modal-close {
-    position: absolute; top: 16px; right: 16px;
-    background: none; border: none; font-size: 22px;
-    color: var(--ink-soft); cursor: pointer; line-height: 1; padding: 4px; font-family: inherit;
-  }
-  .modal-close:hover { color: var(--ink); }
-  .modal-eyebrow {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
-    letter-spacing: 0.14em; text-transform: uppercase; color: var(--fire); margin-bottom: 10px;
-  }
-  .modal h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
-  .modal-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 24px; }
-  hr.divider { border: none; border-top: 1px solid var(--line); margin: 20px 0; }
-
-  /* ARTIFACT BOX */
-  .artifact-box {
-    background: var(--fire-soft); border: 1.5px solid var(--line); border-radius: 8px;
-    padding: 14px 16px; margin-bottom: 20px;
-    display: flex; align-items: center; gap: 10px;
-    font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700; color: var(--fire);
-  }
-
-  /* STEP LIST */
-  .step-list { list-style: none; padding: 0; margin: 0 0 16px; }
-  .step-item {
-    display: flex; align-items: flex-start; gap: 12px;
-    padding: 10px 0; border-bottom: 1px solid var(--line);
-  }
-  .step-item:last-child { border-bottom: none; }
-  .step-num {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
-    color: var(--fire); background: var(--fire-soft); border-radius: 50%;
-    width: 24px; height: 24px; min-width: 24px;
-    display: flex; align-items: center; justify-content: center; margin-top: 1px;
-  }
-  .step-body { flex: 1; }
-  .step-action { font-size: 14px; font-weight: 600; line-height: 1.4; margin-bottom: 4px; }
-  .step-detail { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
-  .step-link { color: var(--blue); font-weight: 600; }
-
-  /* CHECKLIST */
-  .check-group { margin-bottom: 20px; }
-  .check-group-label {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
-    letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft);
-    margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
-  }
-  .checklist-item {
-    display: flex; align-items: flex-start; gap: 12px;
-    padding: 10px 0; border-bottom: 1px solid var(--line);
-  }
-  .checklist-item:last-child { border-bottom: none; }
-  .check-box {
-    width: 20px; height: 20px; border: 2px solid var(--line); border-radius: 4px;
-    flex-shrink: 0; cursor: pointer; background: var(--panel);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; transition: background 0.12s, border-color 0.12s; margin-top: 2px;
-  }
-  .check-box.checked { background: var(--fire); border-color: var(--fire); color: #fff; }
-  .check-text  { font-size: 14px; line-height: 1.5; font-weight: 600; }
-  .check-note  { font-size: 12px; color: var(--ink-soft); margin-top: 3px; font-weight: 400; }
-
-  /* BUILDER */
-  .builder-field { margin-bottom: 20px; }
-  .builder-label { font-size: 13px; font-weight: 700; margin-bottom: 6px; display: block; }
-  .builder-hint  { font-size: 12px; color: var(--ink-soft); margin-bottom: 8px; font-style: italic; }
-  .builder-input {
-    width: 100%; min-height: 80px; padding: 12px; border: 1.5px solid var(--line);
-    border-radius: 8px; font-family: inherit; font-size: 14px; color: var(--ink);
-    background: var(--paper); resize: vertical; line-height: 1.55; transition: border-color 0.12s;
-  }
-  .builder-input:focus { outline: none; border-color: var(--fire-mid); }
-  .model-answer {
-    display: none; margin-top: 10px; padding: 12px 14px;
-    background: var(--fire-soft); border-left: 3px solid var(--fire-mid);
-    border-radius: 6px; font-size: 13px; line-height: 1.6; color: var(--ink);
-  }
-  .model-answer strong { color: var(--fire); }
-
-  /* BOSS */
-  .boss-header { text-align: center; margin-bottom: 24px; }
-  .boss-icon   { font-size: 44px; line-height: 1; margin-bottom: 8px; }
-  .boss-title  { font-size: 18px; font-weight: 700; }
-  .boss-sub    { font-size: 13px; color: var(--ink-soft); margin-top: 4px; line-height: 1.5; }
-  .boss-q {
-    background: var(--fire-soft); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px;
-    font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--fire);
-  }
-  .boss-input {
-    width: 100%; min-height: 96px; padding: 12px; border: 1.5px solid var(--line);
-    border-radius: 8px; font-family: inherit; font-size: 14px; color: var(--ink);
-    background: var(--paper); resize: vertical; line-height: 1.55;
-    transition: border-color 0.12s; margin-bottom: 6px;
-  }
-  .boss-input:focus { outline: none; border-color: var(--fire-mid); }
-
-  /* PROGRESS WIDGET */
-  .prog-note {
-    background: var(--blue-soft); border-left: 3px solid var(--blue);
-    border-radius: 6px; padding: 10px 14px; margin-bottom: 16px;
-    font-size: 13px; color: #1E3A8A; line-height: 1.5;
-  }
-
-  /* BUTTONS */
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 11px 22px; border-radius: 8px; font-family: inherit;
-    font-size: 14px; font-weight: 700; cursor: pointer; border: none;
-    transition: background 0.15s, transform 0.1s;
-  }
-  .btn:active { transform: scale(0.97); }
-  .btn-primary { background: var(--fire); color: #fff; }
-  .btn-primary:hover { background: var(--fire-bright); }
-  .btn-ghost { background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); }
-  .btn-ghost:hover { border-color: var(--fire-mid); }
-  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-
-  /* FINAL */
-  .final-screen { display: none; text-align: center; padding: 48px 24px 64px; }
-  .final-screen.show { display: block; }
-  .final-icon { font-size: 56px; margin-bottom: 16px; }
-  .final-screen h2 { font-size: 26px; font-weight: 700; margin-bottom: 12px; }
-  .final-screen p  { font-size: 15px; color: var(--ink-soft); line-height: 1.65; max-width: 520px; margin: 0 auto 24px; }
-  .final-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 20px; }
-  .final-chip {
-    background: var(--fire-soft); color: var(--fire);
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
-    padding: 5px 12px; border-radius: 20px;
-  }
-
-  /* TOAST */
-  .toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
-    background: var(--oi-primary-btn); color: #fff; padding: 12px 22px; border-radius: 30px;
-    font-size: 14px; font-weight: 600; white-space: nowrap; z-index: 300;
-    transition: transform 0.3s ease, opacity 0.3s ease; opacity: 0; pointer-events: none;
-  }
-  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
-  footer { text-align: center; padding: 24px; font-size: 12px; color: var(--ink-soft); }
-  footer a { color: var(--fire); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-</style>
-<style>/* OI token remap — applied after local tokens */
-:root{
-  --paper:var(--oi-surface);
-  --panel:var(--oi-surface2);
-  --ink:var(--oi-ink);
-  --ink-soft:var(--oi-muted);
-  --line:var(--oi-line);
-  --teal:var(--oi-primary);
-  --teal-bright:var(--oi-primary);
-  --teal-soft:var(--oi-surface2);
-  --amber:var(--oi-accent);
-  --amber-bright:var(--oi-accent);
-  --amber-soft:var(--oi-surface2);
-  --amber-pale:var(--oi-surface2);
-  --amber-glow:var(--oi-accent);
-  --blue:var(--oi-primary);
-  --blue-soft:var(--oi-surface2);
-  --indigo:var(--oi-primary-deep);
-  --indigo-bright:var(--oi-primary);
-  --indigo-mid:var(--oi-primary);
-  --indigo-soft:var(--oi-surface2);
-  --green:var(--oi-berry);
-  --green-bright:var(--oi-berry);
-  --green-glow:var(--oi-berry);
-  --green-soft:var(--oi-surface2);
-  --green-pale:var(--oi-surface2);
-  --purple:var(--oi-primary-deep);
-  --purple-soft:var(--oi-surface2);
-  --coral:var(--oi-berry);
-  --coral-soft:var(--oi-surface2);
-  --red:var(--oi-muted);
-  --red-soft:var(--oi-surface2);
-  --sky:var(--oi-primary);
-  --sky-dark:var(--oi-primary-deep);
-  --sky-light:var(--oi-primary);
-  --sky-soft:var(--oi-surface2);
-  --cobalt:var(--oi-primary);
-  --cobalt-bright:var(--oi-primary);
-  --cobalt-mid:var(--oi-primary);
-  --cobalt-soft:var(--oi-surface2);
-  --fire:var(--oi-accent);
-  --fire-bright:var(--oi-accent);
-  --fire-mid:var(--oi-accent);
-  --fire-soft:var(--oi-surface2);
-  --rose:var(--oi-berry);
-  --rose-bright:var(--oi-berry);
-  --rose-mid:var(--oi-berry);
-  --rose-soft:var(--oi-surface2);
+:root {
+  --ink:#1C1E2E; --canvas:#F7F8FC; --surface:#FFFFFF; --surface-alt:#F0F2FA;
+  --line:#E6E8F2; --muted:#5B5F77; --primary:#3B5BD6; --primary-deep:#22307C;
+  --accent:#E8A33D; --accent-text:#9A5B00; --amber-bg:#FBF4E4;
+  --success:#0A7E5B; --success-soft:#E6FAF4; --success-ink:#0A7E5B; --focus-ring:#3B5BD6;
+  --font-display:'Fraunces',Georgia,serif; --font-body:'Inter',system-ui,sans-serif; --font-mono:'IBM Plex Mono',monospace;
+  color-scheme:light;
 }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  color-scheme:dark; --ink:#EEF0F8; --canvas:#0F1120; --surface:#171A2B; --surface-alt:#1E2238;
+  --line:#2A2D44; --muted:#A6ADC8; --primary:#9DB2FF; --primary-deep:#B9C8F6; --accent:#EEC272;
+  --accent-text:#EEC272; --amber-bg:rgba(238,194,114,0.14); --success:#34C98C; --success-soft:rgba(52,201,140,0.12); --success-ink:#5FE0AE; --focus-ring:#9DB2FF;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --ink:#EEF0F8; --canvas:#0F1120; --surface:#171A2B; --surface-alt:#1E2238;
+  --line:#2A2D44; --muted:#A6ADC8; --primary:#9DB2FF; --primary-deep:#B9C8F6; --accent:#EEC272;
+  --accent-text:#EEC272; --amber-bg:rgba(238,194,114,0.14); --success:#34C98C; --success-soft:rgba(52,201,140,0.12); --success-ink:#5FE0AE; --focus-ring:#9DB2FF;
+}
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+body{ font-family:var(--font-body); font-size:16px; line-height:1.6; color:var(--ink); background:var(--canvas); }
+:focus-visible{ outline:3px solid var(--focus-ring); outline-offset:2px; border-radius:4px; }
+a{ color:var(--primary); }
+code{ font-family:var(--font-mono); font-size:0.875em; background:var(--surface-alt); border:1px solid var(--line); border-radius:4px; padding:2px 6px; }
+ul,ol{ padding-left:20px; } li{ line-height:1.6; margin-bottom:6px; }
+p{ line-height:1.65; margin-bottom:10px; } p:last-child{ margin-bottom:0; }
+
+.lesson-hero{ background:#22307C; color:#fff; padding:40px max(32px,env(safe-area-inset-left,0px)) 48px; padding-right:max(32px,env(safe-area-inset-right,0px)); }
+.hero-breadcrumb{ display:inline-block; color:rgba(255,255,255,0.82); text-decoration:none; font-size:0.85rem; margin-bottom:20px; }
+.hero-breadcrumb:hover{ color:#fff; }
+.hero-kicker{ display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#F3C06B; margin-bottom:14px; }
+.lesson-hero h1{ font-family:var(--font-display); font-size:clamp(28px,4.5vw,46px); font-weight:700; color:#fff; line-height:1.1; letter-spacing:-0.025em; text-wrap:balance; margin-bottom:16px; max-width:720px; }
+.lesson-hero h1 em{ font-style:italic; color:#F3C06B; }
+.hero-desc{ font-size:17px; color:rgba(255,255,255,0.88); line-height:1.7; max-width:640px; margin-bottom:28px; }
+.meta-row{ display:flex; gap:10px; flex-wrap:wrap; }
+.meta-pill{ font-size:12px; font-weight:500; color:#fff; background:rgba(255,255,255,0.16); border-radius:20px; padding:4px 12px; }
+
+.progress-bar{ position:sticky; top:0; z-index:30; background:var(--surface); border-bottom:1px solid var(--line); padding:10px max(16px,env(safe-area-inset-left,0px)); display:flex; align-items:center; gap:14px; }
+.progress-track{ flex:1; height:8px; background:var(--surface-alt); border-radius:999px; overflow:hidden; border:1px solid var(--line); }
+.progress-fill{ height:100%; width:0%; background:var(--primary); border-radius:999px; transition:width .35s ease; }
+.progress-label{ font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap; }
+.progress-label b{ color:var(--primary-deep); }
+
+.section{ max-width:900px; margin:0 auto; padding:44px max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+.section-kicker{ font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-text); margin-bottom:10px; }
+.section h2{ font-family:var(--font-display); font-size:clamp(22px,3vw,30px); font-weight:700; color:var(--primary-deep); letter-spacing:-0.02em; line-height:1.15; text-wrap:balance; margin-bottom:10px; }
+.section-sub{ font-size:16px; color:var(--muted); line-height:1.7; max-width:640px; margin-bottom:0; }
+:root[data-theme="dark"] .section h2{ color:var(--primary); }
+
+.callout{ border-left:3px solid var(--primary); padding:14px 16px; background:rgba(59,91,214,0.07); border-radius:0 8px 8px 0; margin:16px 0; font-size:14px; }
+.callout.amber{ border-color:var(--accent); background:var(--amber-bg); }
+.callout strong{ color:var(--primary-deep); font-weight:600; }
+:root[data-theme="dark"] .callout strong{ color:var(--primary); }
+.callout.amber strong{ color:var(--accent-text); }
+
+/* module cards */
+.sprint{ max-width:900px; margin:0 auto; padding:0 max(16px,env(safe-area-inset-left,0px)); }
+.mod{ border:1px solid var(--line); border-radius:14px; background:var(--surface); margin-top:18px; overflow:hidden; }
+.mod.locked{ opacity:0.6; }
+.mod.done{ border-color:var(--success); }
+.mod-head{ display:flex; gap:16px; align-items:flex-start; width:100%; text-align:left; font-family:inherit; background:transparent; border:none; padding:20px 22px; cursor:pointer; color:inherit; }
+.mod-head:disabled{ cursor:not-allowed; }
+.mod-num{ flex-shrink:0; width:38px; height:38px; border-radius:10px; background:var(--surface-alt); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; font-size:16px; color:var(--primary-deep); }
+.mod.done .mod-num{ background:var(--success); border-color:var(--success); color:#fff; }
+:root[data-theme="dark"] .mod-num{ color:var(--primary); }
+:root[data-theme="dark"] .mod.done .mod-num{ color:#0F1120; }
+.mod-main{ flex:1; min-width:0; }
+.mod-name{ font-family:var(--font-display); font-size:1.12rem; font-weight:600; color:var(--primary-deep); margin-bottom:4px; }
+:root[data-theme="dark"] .mod-name{ color:var(--primary); }
+.mod-desc{ font-size:14px; color:var(--muted); line-height:1.6; }
+.mod-artifact{ display:inline-block; margin-top:10px; font-size:13px; font-weight:600; color:var(--accent-text); background:var(--amber-bg); border:1px solid var(--accent); border-radius:8px; padding:5px 11px; }
+.mod-tags{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.tag{ font-family:var(--font-mono); font-size:10px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding:3px 9px; border-radius:6px; background:var(--surface-alt); color:var(--muted); border:1px solid var(--line); }
+.tag.shipped{ background:var(--success-soft); color:var(--success-ink); border-color:var(--success); }
+.tag.lock{ background:var(--amber-bg); color:var(--accent-text); border-color:var(--accent); }
+.mod-chev{ flex-shrink:0; color:var(--muted); font-size:18px; transition:transform .2s; }
+.mod[data-open="true"] .mod-chev{ transform:rotate(180deg); }
+.mod-panel{ display:none; padding:4px 22px 24px; border-top:1px solid var(--line); }
+.mod[data-open="true"] .mod-panel{ display:block; }
+
+.grp{ margin-top:18px; }
+.grp-label{ font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--primary); margin-bottom:8px; }
+:root[data-theme="dark"] .grp-label{ color:var(--primary); }
+.step{ display:flex; gap:11px; padding:10px 0; border-top:1px solid var(--line); }
+.step:first-child{ border-top:none; }
+.step input[type="checkbox"]{ flex-shrink:0; width:20px; height:20px; margin-top:2px; accent-color:var(--primary); cursor:pointer; }
+.step-body{ flex:1; }
+.step-text{ font-size:14.5px; font-weight:600; color:var(--ink); line-height:1.5; }
+.step-note{ font-size:13px; color:var(--muted); line-height:1.55; margin-top:3px; }
+.step-note code{ font-size:0.9em; }
+
+.field{ margin-top:18px; }
+.field-label{ font-size:14px; font-weight:600; color:var(--primary-deep); margin-bottom:6px; }
+:root[data-theme="dark"] .field-label{ color:var(--primary); }
+.field-hint{ font-size:13px; color:var(--muted); line-height:1.55; margin-bottom:8px; }
+textarea{ width:100%; min-height:88px; font-family:inherit; font-size:14px; line-height:1.55; color:var(--ink); background:var(--surface); border:1.5px solid var(--line); border-radius:9px; padding:10px 12px; resize:vertical; }
+textarea:focus{ border-color:var(--primary); outline:none; box-shadow:0 0 0 3px rgba(59,91,214,0.18); }
+.reveal-btn{ margin-top:8px; font-family:inherit; font-size:13px; font-weight:600; color:var(--primary); background:transparent; border:1.5px solid var(--line); border-radius:8px; padding:7px 14px; cursor:pointer; }
+.reveal-btn:hover{ border-color:var(--primary); }
+.model{ display:none; margin-top:10px; font-size:13px; line-height:1.6; color:var(--ink); background:var(--surface-alt); border-left:3px solid var(--primary); border-radius:0 8px 8px 0; padding:12px 14px; }
+.model.show{ display:block; }
+.model strong{ color:var(--primary-deep); }
+:root[data-theme="dark"] .model strong{ color:var(--primary); }
+
+/* artifact gate */
+.gate-block{ margin-top:22px; padding:18px; border:1.5px dashed var(--accent); border-radius:12px; background:var(--amber-bg); }
+.gate-block.ok{ border-style:solid; border-color:var(--success); background:var(--success-soft); }
+.gate-block h4{ font-size:14px; font-weight:700; color:var(--accent-text); margin-bottom:8px; }
+.gate-block.ok h4{ color:var(--success-ink); }
+.url-row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.url-input{ flex:1; min-width:220px; font-family:var(--font-mono); font-size:13px; color:var(--ink); background:var(--surface); border:1.5px solid var(--line); border-radius:9px; padding:10px 12px; }
+.url-input:focus{ border-color:var(--primary); outline:none; box-shadow:0 0 0 3px rgba(59,91,214,0.18); }
+.gate-msg{ font-size:13px; margin-top:9px; color:var(--accent-text); font-weight:600; }
+.gate-msg.ok{ color:var(--success-ink); }
+.complete-btn{ font-family:inherit; font-size:14px; font-weight:700; padding:11px 20px; border-radius:10px; border:1.5px solid var(--line); background:var(--surface-alt); color:var(--muted); cursor:not-allowed; white-space:nowrap; }
+.complete-btn.ready{ background:var(--primary); border-color:var(--primary); color:#fff; cursor:pointer; }
+:root[data-theme="dark"] .complete-btn.ready{ color:#0F1120; }
+.complete-btn.ready:hover{ filter:brightness(1.07); }
+
+.rubric{ margin-top:16px; display:grid; gap:8px; }
+.rubric-item{ display:flex; gap:10px; align-items:flex-start; font-size:14px; }
+.rubric-item input{ width:19px; height:19px; margin-top:2px; accent-color:var(--primary); cursor:pointer; }
+
+/* portfolio index */
+.pf{ max-width:900px; margin:30px auto 0; padding:0 max(16px,env(safe-area-inset-left,0px)); }
+.pf-panel{ border:1.5px solid var(--line); border-radius:16px; background:var(--surface); padding:26px; }
+.pf-panel.full{ border-color:var(--success); background:var(--success-soft); }
+.pf-h{ font-family:var(--font-display); font-size:1.25rem; font-weight:700; color:var(--primary-deep); margin-bottom:6px; }
+:root[data-theme="dark"] .pf-h{ color:var(--primary); }
+.pf-sub{ font-size:14px; color:var(--muted); margin-bottom:16px; }
+.pf-list{ list-style:none; padding:0; margin:0 0 16px; }
+.pf-list li{ display:flex; gap:12px; align-items:baseline; padding:10px 0; border-top:1px solid var(--line); font-size:14px; }
+.pf-list li:first-child{ border-top:none; }
+.pf-mk{ flex-shrink:0; font-family:var(--font-mono); font-weight:700; color:var(--muted); min-width:28px; }
+.pf-mk.on{ color:var(--success-ink); }
+.pf-link{ word-break:break-all; }
+.pf-empty{ color:var(--muted); font-style:italic; }
+.pf-actions{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:4px; }
+.ghost-btn{ font-family:inherit; font-size:13px; font-weight:600; padding:9px 16px; border-radius:9px; border:1.5px solid var(--line); background:transparent; color:var(--primary); cursor:pointer; text-decoration:none; }
+.ghost-btn:hover{ border-color:var(--primary); }
+.ghost-btn:disabled{ opacity:0.5; cursor:not-allowed; }
+
+.page-footer{ border-top:1px solid var(--line); margin-top:40px; padding:40px max(16px,env(safe-area-inset-left,0px)) 56px; padding-right:max(16px,env(safe-area-inset-right,0px)); display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.btn-nav{ display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; padding:10px 20px; border-radius:10px; text-decoration:none; border:1.5px solid var(--line); background:var(--surface); color:var(--primary); }
+.btn-nav.filled{ background:var(--primary); border-color:var(--primary); color:#fff; }
+:root[data-theme="dark"] .btn-nav.filled{ color:#0F1120; }
+
+/* ── oi.css override guard ── */
+.lesson-hero h1, .lesson-hero h1 a{ color:#fff !important; }
+.lesson-hero h1 em{ color:#F3C06B !important; }
+.hero-breadcrumb{ color:rgba(255,255,255,0.82) !important; }
+.hero-breadcrumb:hover{ color:#fff !important; }
+.hero-kicker{ color:#F3C06B !important; }
+.hero-desc{ color:rgba(255,255,255,0.88) !important; }
+.meta-pill{ color:#fff !important; }
+.btn-nav{ color:var(--primary) !important; }
+.btn-nav.filled{ color:#fff !important; }
+:root[data-theme="dark"] .btn-nav.filled{ color:#0F1120 !important; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .btn-nav.filled{ color:#0F1120 !important; } }
+#lang-btn{ display:none !important; }
 </style>
 
 <style id="portada-css">
@@ -344,40 +173,26 @@
   html[data-lang="es"] .i18n-en{ display:none !important; }
   html:not([data-lang="es"]) .i18n-es{ display:none !important; }
   .oip[hidden]{ display:none !important; }
-  .oip{ position:fixed; inset:0; z-index:1000; overflow:auto;
-    background:var(--canvas, var(--oi-canvas, #F7F8FC));
-    font-family:'Inter', system-ui, -apple-system, sans-serif;
-    display:flex; align-items:flex-start; justify-content:center; padding:56px 24px; }
+  .oip{ position:fixed; inset:0; z-index:1000; overflow:auto; background:var(--canvas,#F7F8FC); font-family:'Inter',system-ui,-apple-system,sans-serif; display:flex; align-items:flex-start; justify-content:center; padding:56px 24px; }
   .oip-inner{ max-width:680px; width:100%; }
-  .oip-kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-    color:var(--primary, var(--oi-primary, #3B5BD6)); margin:0 0 18px; line-height:1.4; }
-  .oip-title{ font-family:'Fraunces','Palatino Linotype',Georgia,serif; font-weight:700;
-    color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.15;
-    font-size:clamp(28px, 5vw, 40px); letter-spacing:-.01em; margin:0 0 18px; }
-  .oip-lead{ color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.6; font-size:17px;
-    max-width:65ch; margin:0 0 22px; }
-  /* the single gold accent on the page: the relevance gate */
-  .oip-gate{ border-left:4px solid var(--accent, var(--oi-accent, #E8A33D));
-    background:color-mix(in srgb, var(--accent, #E8A33D) 8%, transparent);
-    padding:16px 18px; border-radius:0 10px 10px 0; }
-  .oip-a{ font-size:16px; line-height:1.55; color:var(--ink, var(--oi-ink, #1C1E2E)); margin:0; max-width:62ch; }
+  .oip-kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--primary,#3B5BD6); margin:0 0 18px; line-height:1.4; }
+  .oip-title{ font-family:'Fraunces','Palatino Linotype',Georgia,serif; font-weight:700; color:var(--ink,#1C1E2E); line-height:1.15; font-size:clamp(28px,5vw,40px); letter-spacing:-.01em; margin:0 0 18px; }
+  .oip-lead{ color:var(--ink,#1C1E2E); line-height:1.6; font-size:17px; max-width:65ch; margin:0 0 22px; }
+  .oip-gate{ border-left:4px solid var(--accent,#E8A33D); background:var(--amber-bg,#FBF4E4); padding:16px 18px; border-radius:0 10px 10px 0; }
+  .oip-a{ font-size:16px; line-height:1.55; color:var(--ink,#1C1E2E); margin:0; max-width:62ch; }
   .oip-a strong, .oip-lead strong{ font-weight:700; }
-  .oip-meta{ color:var(--muted, var(--oi-muted, #5B5F77)); font-size:13px; line-height:1.6; margin:22px 0; }
+  .oip-meta{ color:var(--muted,#5B5F77); font-size:13px; line-height:1.6; margin:22px 0; }
   .oip-actions{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-  .oip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    min-height:44px; padding:11px 22px; border-radius:10px; font-family:'Inter',sans-serif;
-    font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid transparent; }
-  .oip-btn-primary{ background:var(--oi-primary-btn, #3B5BD6); color:#FFFFFF; border-color:var(--oi-primary-btn, #3B5BD6); }
-  .oip-btn-primary:hover{ filter:brightness(1.07); }
-  .oip-btn-ghost{ background:transparent; color:var(--ink, var(--oi-ink, #1C1E2E));
-    border-color:var(--line, var(--oi-line, #E6E8F2)); }
-  .oip-btn-ghost:hover{ border-color:var(--ink, #1C1E2E); }
-  .oip-btn:focus-visible{ outline:3px solid var(--focus-ring, var(--oi-focus, #3B5BD6)); outline-offset:2px; }
-  @media (max-width:640px){ .oip{ padding:36px 18px; } .oip-lead{ font-size:17px; } }
+  .oip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:11px 22px; border-radius:10px; font-family:'Inter',sans-serif; font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid transparent; }
+  .oip-btn-primary{ background:#3B5BD6; color:#FFFFFF; border-color:#3B5BD6; } .oip-btn-primary:hover{ filter:brightness(1.07); }
+  .oip-btn-ghost{ background:transparent; color:var(--ink,#1C1E2E); border-color:var(--line,#E6E8F2); } .oip-btn-ghost:hover{ border-color:var(--ink,#1C1E2E); }
+  .oip-btn:focus-visible{ outline:3px solid var(--focus-ring,#3B5BD6); outline-offset:2px; }
+  @media (max-width:640px){ .oip{ padding:36px 18px; } }
 </style>
 </head>
 <body>
 <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px">Skip to content</a>
+
 <header class="oi-site-header">
   <div class="oi-brand">
     <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-brand-name">Ana Eslava-Graterol</a>
@@ -388,532 +203,465 @@
     <button id="oi-theme-btn" class="oi-ctrl-btn">Light</button>
   </div>
 </header>
-<div class="top-bar" data-i18n-sec="sec-topbar">
-  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="back-link">← All tracks</a>
-  <span class="top-sep">|</span>
-  <strong>Tooling Sprint</strong>
-  <span class="top-sep">·</span>
-  <span>Rise → Storyline → SCORM → Camtasia → Portfolio</span>
-  <span class="top-sep">·</span>
-  <span>5 modules · ~2 weeks hands-on</span>
-</div>
 
-<div class="hero" data-i18n-sec="sec-hero">
-  <div class="hero-label">Artifact-driven · Build then evidence</div>
-  <h1>Build the skills. <em>Ship the artifacts.</em></h1>
-  <p class="hero-sub">Four tools appear in most postings. This sprint closes them in priority order — each module ends with a concrete portfolio artifact, not just a checkbox. No artifact = module not complete.</p>
-  <div class="skill-grid">
-    <div class="skill-chip">Articulate Rise 360<span class="chip-label">closeable · 2–3 days</span></div>
-    <div class="skill-chip">Storyline 360<span class="chip-label">closeable · 1 week</span></div>
-    <div class="skill-chip">SCORM + LRS<span class="chip-label">1 afternoon</span></div>
-    <div class="skill-chip">Camtasia / Video<span class="chip-label">biggest gap · 1 weekend</span></div>
-    <div class="skill-chip">Portfolio walk-through<span class="chip-label">rehearse each artifact</span></div>
+<div class="lesson-hero">
+  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="hero-breadcrumb" data-i18n="breadcrumb">← Bootcamp Hub</a>
+  <div class="hero-kicker" data-i18n="tag">A tool is proven by an artifact</div>
+  <h1 data-i18n="page-h1">Tooling Sprint: <em>ship the artifacts</em>, don't claim the tools</h1>
+  <p class="hero-desc" data-i18n="page-sub">Four tools the postings ask for — Rise, Storyline, SCORM/xAPI reporting, and video — each turned into a real portfolio artifact. A module is not complete until you paste its shareable link: no artifact, no completion. The sprint collects your four links and exports them as one portfolio index.</p>
+  <div class="meta-row">
+    <span class="meta-pill" data-i18n="meta1">5 modules · sequential</span>
+    <span class="meta-pill" data-i18n="meta2">Artifact-gated</span>
+    <span class="meta-pill" data-i18n="meta3">Saves your links</span>
+    <span class="meta-pill" data-i18n="meta4">EN / ES</span>
   </div>
 </div>
 
-<div class="xp-bar-wrap">
-  <span class="xp-label">Artifacts shipped</span>
-  <div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
-  <span class="xp-count" id="xpCount">0 / 5</span>
+<div class="progress-bar" role="status" aria-live="polite">
+  <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+  <span class="progress-label"><span data-i18n="prog-label">Artifacts shipped</span>: <b id="pcount">0</b>/5</span>
 </div>
 
-<div class="map-section">
-  <div class="map-title">Sprint modules</div>
-  <div id="map"></div>
-</div>
+<main id="main-content">
+  <section class="section">
+    <p class="section-kicker" data-i18n="ctx-kicker">How this sprint works</p>
+    <h2 data-i18n="ctx-h2">Completing a checklist is not shipping an artifact</h2>
+    <p class="section-sub" data-i18n="ctx-sub">Each module walks you through building something real in an external tool, then asks for the one thing that proves it: a shareable link. The "mark complete" button stays locked until every step is ticked and a valid link is pasted — so the sprint can only ever report artifacts you actually shipped. Your work and links are saved in this browser and export as a JSON index.</p>
+    <div class="callout amber" style="margin-top:18px;">
+      <strong data-i18n="ctx-cl-l">Honest by design:</strong> <span data-i18n="ctx-cl-t">the building happens in Rise, Storyline, SCORM Cloud and Camtasia — this page can't open those. What it can do, and does, is refuse to mark a module done without the real link, and hand you back the index of everything you shipped. Feedback here is amber, never red: a missing link is a prompt, not a failure.</span>
+    </div>
+  </section>
 
-<div class="final-screen" id="finalScreen" data-i18n-sec="sec-final">
-  <div class="final-icon"></div>
-  <h2>Sprint complete. Four tools, four artifacts.</h2>
-  <p>You can now demonstrate — not claim — Rise, Storyline, SCORM reporting, and video production. Each artifact is a screener blocker closed.</p>
-  <div class="final-chips">
-    <span class="final-chip">Rise module live</span>
-    <span class="final-chip">Storyline scenario + SCORM</span>
-    <span class="final-chip">SCORM Cloud dashboard</span>
-    <span class="final-chip">Video microlearning</span>
-    <span class="final-chip">Portfolio walk-through rehearsed</span>
-  </div>
-  <div class="btn-row" style="justify-content:center;margin-top:28px;">
-    <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/unicef-apply/" class="btn btn-ghost">← Application lab</a>
-    <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="btn btn-ghost">All tracks</a>
-  </div>
-</div>
+  <div class="sprint" id="sprint"></div>
 
-<div class="overlay" id="overlay" role="dialog" aria-modal="true">
-  <div class="modal" id="modal">
-    <button class="modal-close" id="modalClose" aria-label="Close"></button>
-    <div id="modalContent"></div>
-  </div>
-</div>
+  <section class="pf">
+    <div class="pf-panel" id="pfPanel">
+      <div class="pf-h" data-i18n="pf-h">Your portfolio index</div>
+      <p class="pf-sub" data-i18n="pf-sub">The shareable links you ship appear here. When all five are in, export the index and drop it into your portfolio repository.</p>
+      <ul class="pf-list" id="pfList"></ul>
+      <div class="pf-actions">
+        <button class="ghost-btn" id="exportBtn" type="button" disabled data-i18n="pf-export">⭳ Export portfolio index (JSON)</button>
+        <button class="ghost-btn" id="resetBtn" type="button" data-i18n="pf-reset">Reset this sprint</button>
+      </div>
+    </div>
+  </section>
+</main>
 
-<div class="toast" id="toast"></div>
-
-<footer>
-  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/">← Learning Architect Bootcamp</a> · Four tools. Four artifacts. Then the next posting.
+<footer class="page-footer">
+  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="btn-nav" data-i18n="footer-back">← Bootcamp</a>
+  <a href="https://profeanaeslavaedtech.github.io/portofolio/" class="btn-nav filled" data-i18n="footer-portfolio">Portfolio →</a>
 </footer>
 
 <script>
-const LEVELS = [
-  {
-    id: 1,
-    name: "Articulate Rise 360",
-    desc: "Sign up, build a real course from an existing lesson, publish it, and get a shareable link. This is the artifact that closes the single biggest UNICEF screening gap.",
-    type: "checklist",
-    artifact: "→ Artifact: Live Rise module with a Review 360 or web URL",
-    groups: [
-      {
-        label: "Setup (30 min)",
-        items: [
-          { text: "Go to articulate.com/360 → Start Free Trial (30 days, no credit card required)", note: "Use your portfolio email so the account can persist." },
-          { text: "Open Rise 360 from the Articulate 360 dashboard", note: "Rise is the block-based tool. Storyline is the slide tool. Don't confuse them." },
-          { text: "Complete the 'Rise Quick Start' in-app tutorial (click ? → Quick Start)", note: "~20 minutes. Shows you blocks, lessons, sections, and the publish flow." }
-        ]
-      },
-      {
-        label: "Build (2–3 days)",
-        items: [
-          { text: "Choose an existing lesson, unit, or training piece you've already designed — rebuild it in Rise", note: "Do NOT build something new from scratch for the first artifact. Rebuild something you know so you can focus on the tool, not the content." },
-          { text: "Add at least 3 different block types: e.g. Text + Media, Sorting Activity, Knowledge Check", note: "Screeners check if you know Rise beyond paragraph blocks. Interactive blocks show authoring fluency." },
-          { text: "Add at least one multimedia block (video, audio, or annotated image)", note: "You can embed a Loom or YouTube link if you don't have original video yet." },
-          { text: "Add a quiz with at least 3 questions — one multiple choice, one true/false, one matching", note: "Use the built-in Quiz lesson type. Set a passing score (e.g. 80%)." },
-          { text: "Check the course on your phone using Preview → Mobile", note: "Rise is responsive by default but some block arrangements break on small screens. Fix anything that looks wrong." }
-        ]
-      },
-      {
-        label: "Publish & Evidence (1 hour)",
-        items: [
-          { text: "Publish via Share → Publish Online (free, no hosting needed) → copy the shareable URL", note: "This gives you a link that works in a browser without any LMS. Screenshot the published course in a browser." },
-          { text: "Add the URL and a screenshot to your portfolio page with the label 'Built in Articulate Rise 360'", note: "The link proves it's real. The screenshot gives a quick visual without requiring the interviewer to click." },
-          { text: "Also publish as SCORM 1.2 ZIP (for Storyline module 2) — download the ZIP file", note: "You'll upload this to SCORM Cloud in module 3." }
-        ]
-      }
-    ]
-  },
-  {
-    id: 2,
-    name: "Storyline 360 — Branching Scenario",
-    desc: "Variables, branching paths, consequence slides, and a SCORM publish. This is what separates 'I've used Storyline' from 'I design with Storyline.'",
-    type: "checklist",
-    artifact: "→ Artifact: Publishable Storyline scenario (SCORM ZIP + Review 360 link)",
-    groups: [
-      {
-        label: "Design first — before you open the tool (1 hour)",
-        items: [
-          { text: "Write a branching scenario brief: one real workplace situation, two decision points, at least three outcomes", note: "Example: 'A supply chain officer receives an urgent vendor request with missing documentation. Do they: A) approve now, B) escalate, or C) ask for documents?' Design this on paper BEFORE touching Storyline." },
-          { text: "Map the branches on paper: which choices lead where, what feedback each path shows", note: "A flow diagram with 6–10 boxes. If you can't draw it, you can't build it." }
-        ]
-      },
-      {
-        label: "Build in Storyline 360 (3–4 days)",
-        items: [
-          { text: "Open Storyline 360 from the Articulate 360 dashboard → New Project", note: "Storyline uses slides, layers, triggers, and variables — very different from Rise." },
-          { text: "Complete the Storyline Quick Start tutorial before building your scenario", note: "Helps you understand slides, layers, states, and triggers in 30 minutes." },
-          { text: "Build the scenario: at least 6 slides (intro, 2 decision slides, correct path, 2 consequence slides)", note: "Use Text Entry or Button click → True/False Variable → Jump to Slide trigger for branching." },
-          { text: "Add a True/False variable that tracks whether the learner chose correctly, and use it on the final results slide", note: "This is the technical differentiator. Variables show you understand Storyline logic, not just slide design." },
-          { text: "Add custom feedback slides — do NOT use the default 'Correct/Incorrect' popups", note: "Custom feedback shows design thinking: why was that choice wrong? What should the learner do instead?" },
-          { text: "Add a results slide (Insert → New Slide → Results) — show score and pass/fail message", note: "Set passing score to 100% (only correct branching passes). This generates SCORM tracking data." }
-        ]
-      },
-      {
-        label: "Publish & Evidence",
-        items: [
-          { text: "Publish → Articulate Review 360 → copy the shareable link", note: "For portfolio and interview use." },
-          { text: "Also Publish → SCORM 1.2 → download ZIP", note: "You'll upload this to SCORM Cloud in module 3." },
-          { text: "Add the Review 360 link to your portfolio with the caption 'Branching scenario — Storyline 360'", note: "Include one screenshot of the branching slide showing the decision buttons." }
-        ]
-      }
-    ]
-  },
-  {
-    id: 3,
-    name: "SCORM Cloud + LRS Evidence",
-    desc: "Upload your SCORM package, capture completion/score data, and screenshot the dashboard. This turns 'SCORM/xAPI' in your CV from a claim into evidence.",
-    type: "builder",
-    artifact: "→ Artifact: SCORM Cloud dashboard screenshot showing your module's reporting data",
-    fields: [
-      {
-        label: "Step 1: Publish to SCORM Cloud (free tier)",
-        hint: "Go to scormcloud.com → Sign up free → Create App → Upload SCORM Package (the ZIP from module 1 or 2). Launch your own course as a test learner. Complete it. Go to Reporting → see your completion, score, and time-on-task. Screenshot it. Paste the screenshot URL or describe what data you see.",
-        model: "<strong>What the dashboard should show:</strong> Learner name · Completion status (Completed/Passed) · Score (if quiz exists) · Time on task · Launch date. This is exactly the data an LMS captures — SCORM Cloud is an LMS that shows you the raw tracking layer. In an interview: 'I published a SCORM package to SCORM Cloud to verify the tracking data before deploying to the client LMS — here's the completion report.' That's a production workflow answer, not a theory answer."
-      },
-      {
-        label: "Step 2 (optional but powerful): xAPI statement to a free LRS",
-        hint: "Sign up for Veracity LRS (veracity.it/learning-locker-free) or Learning Locker free tier. In Storyline: Edit → Player → Reporting → Tracking: Report with xAPI. In the LRS endpoint, paste your Veracity endpoint + key. Launch the course → check the LRS statements page. Describe what you see or paste a screenshot URL.",
-        model: "<strong>xAPI statement structure you'll see:</strong> Actor (who) · Verb (completed/passed/answered) · Object (your course/question ID) · Result (score, success, completion) · Context (platform, session ID). In an interview: 'I tested xAPI statement delivery to a free LRS — here are three verb types the course generates. This is how I'd verify tracking integration before a production LMS deploy.' Rare. Only a small percentage of applicants can say this with evidence."
-      },
-      {
-        label: "Step 3: Write your CV line for SCORM/xAPI",
-        hint: "Based on what you built and evidenced, write the specific CV bullet for SCORM/xAPI. Use the evidence you just generated — not a generic claim.",
-        model: "<strong>Model bullet:</strong> 'Published SCORM 1.2 packages and verified completion tracking via SCORM Cloud; tested xAPI statement delivery to [Veracity/Learning Locker] LRS — confirmation report and tracking data available in portfolio.' — or shorter: 'SCORM/xAPI development and testing: publish-to-LRS workflow with reporting evidence.'"
-      }
-    ]
-  },
-  {
-    id: 4,
-    name: "Camtasia — Video Microlearning",
-    desc: "Record a 3–5 minute screencast, add captions, run WCAG checks, publish. Video production is the single biggest structural gap across all postings — four of six roles named it.",
-    type: "checklist",
-    artifact: "→ Artifact: 3–5 min video microlearning piece, captioned, WCAG-checked, portfolio-linked",
-    groups: [
-      {
-        label: "Setup",
-        items: [
-          { text: "Download Camtasia free trial from techsmith.com/camtasia — 30-day full access", note: "Windows or Mac. If budget allows later: ~€300 one-time license. Free trial is enough for one artifact." },
-          { text: "Choose your recording topic: a tool walkthrough, a process explanation, or a how-to for something in your domain", note: "Best choice: a Storyline or Rise authoring step you already know. 'How to add a branching trigger in Storyline' is short, demonstrable, and shows double fluency." },
-          { text: "Write a 3–5 minute script before recording", note: "Time it out loud. 3 minutes of video = roughly 400–450 words at a comfortable pace. Do NOT improvise on-screen — you will restart 6 times." }
-        ]
-      },
-      {
-        label: "Record & Edit",
-        items: [
-          { text: "Use Camtasia's built-in recorder (Record Screen) — record screen + microphone simultaneously", note: "Check audio levels first: open Recorder → Audio → verify green bar moves when you speak." },
-          { text: "After recording: trim dead air at the start and end (drag the clip edges on the timeline)", note: "Every second of dead air in a portfolio video costs you attention. Lead with something happening." },
-          { text: "Add a title card at the start (5 sec): your name, the topic, the tool used", note: "Insert → Annotations → Title. Looks professional and gives screeners context." },
-          { text: "Add captions: Tools → Captions → Auto-generate → review every line and correct errors", note: "Auto-captions in Camtasia are good but not perfect. Reading every line is required for WCAG 1.2.2 compliance — you cannot just auto-generate and publish." },
-          { text: "Add zoom effects on key clicks (Animations → Zoom-n-Pan) to highlight small UI elements", note: "This is the core Camtasia microlearning skill. Shows you know how to direct visual attention." },
-          { text: "Add a brief end card (5 sec): 'Built by [name] · [portfolio URL]'", note: "Portfolio link in a video is a hire-me artifact that follows the link, not just the file." }
-        ]
-      },
-      {
-        label: "Publish & Evidence",
-        items: [
-          { text: "Export at 1080p MP4 (Share → Local File → MP4) — upload to YouTube (unlisted) or Vimeo (free tier)", note: "YouTube Unlisted = shareable by link, not indexed. Perfect for portfolio use." },
-          { text: "Run the published video through WAVE (wave.webaim.org) if embedded in a page, or check: do captions exist? Does the player have keyboard controls? Is there a transcript option?", note: "WCAG 1.2.2 requires synchronized captions for prerecorded audio. Your published video satisfies this if Camtasia captions were exported and embedded." },
-          { text: "Add the video to your portfolio page with: the YouTube/Vimeo embed, a one-line description, and the label 'Video microlearning — Camtasia'", note: "Also note the tools used (Camtasia + screen recording + auto-caption + manual correction) in the project description." }
-        ]
-      }
-    ]
-  },
-  {
-    id: 5,
-    name: "Portfolio Walk-Through",
-    desc: "You've built four artifacts. Now rehearse talking through each one. An interviewer will ask you to walk them through your portfolio — practice it out loud, not in your head.",
-    type: "boss",
-    artifact: "→ Artifact: Confident verbal portfolio presentation (2 min per piece)",
-    questions: [
-      {
-        q: "'Walk me through your Storyline scenario — what was the learner deciding, and what did the branching structure achieve?'",
-        model: "<strong>Structure to hit:</strong> (1) What problem the scenario addresses — the real-world decision the learner faces. (2) The branching architecture — how many decision points, what path logic, what each consequence taught. (3) The Storyline technical choices — why you used a variable, how the results slide tracks success. (4) What you'd do differently next time.<br><br><strong>What they're testing:</strong> Can you explain design decisions, not just tool operations? 'I added a variable because I needed to track the learner's first choice across multiple slides — the results slide reads that variable to determine which feedback they see' is a design answer. 'I clicked Insert → Variable' is an operator answer. They want designers."
-      },
-      {
-        q: "'Show me your SCORM reporting evidence. What does it tell you about the learner experience?'",
-        model: "<strong>Structure to hit:</strong> Open your SCORM Cloud screenshot. (1) Name the data points visible: completion status, score, time on task. (2) Explain what each tells you: time-on-task reveals if learners are reading or clicking through; score reveals if the assessment discriminates between prepared and unprepared learners; completion tells you if the course logic closes correctly. (3) Explain what you'd act on: 'If time-on-task was under 30 seconds for a 5-minute course, I'd suspect a click-through problem and redesign the interaction to require engagement.'<br><br>This answer shows you use data, not just collect it — rare in ID candidates."
-      },
-      {
-        q: "'Talk me through the video microlearning piece. What production decisions did you make and why?'",
-        model: "<strong>Structure to hit:</strong> (1) Why this topic — what the learner needed to be able to do after watching. (2) The production choices: script before recording, Camtasia for annotation and zoom control, auto-caption with manual review for WCAG 1.2.2. (3) What you'd add with more budget: a second camera for face-on reaction, ElevenLabs for AI voiceover in a second language, animated intro. (4) The accessibility sign-off: 'Captions are manually reviewed — I don't publish auto-generated without correction because AI caption error rates vary by accent.'<br><br>That accessibility specificity ends the interview in your favor."
-      }
-    ]
-  }
-];
-
-let completed = new Set();
-let checkState = {};
-
-function xp() {
-  const done = completed.size;
-  document.getElementById('xpFill').style.width = (done / LEVELS.length * 100) + '%';
-  document.getElementById('xpCount').textContent = done + ' / ' + LEVELS.length;
-}
-
-function renderMap() {
-  const map = document.getElementById('map');
-  map.innerHTML = '';
-  LEVELS.forEach((lvl, i) => {
-    const locked = i > 0 && !completed.has(LEVELS[i - 1].id);
-    const done = completed.has(lvl.id);
-    const btn = document.createElement('button');
-    btn.className = 'level-card' + (locked ? ' locked' : '') + (done ? ' done' : '');
-    btn.disabled = locked;
-    btn.onclick = () => !locked && openLevel(lvl.id);
-    btn.innerHTML = `
-      <div class="level-num">${done ? '' : lvl.id}</div>
-      <div class="level-body">
-        <div class="level-name">${lvl.name}</div>
-        <div class="level-desc">${lvl.desc}</div>
-        <div class="level-artifact">${lvl.artifact}</div>
-        <div class="level-meta">
-          <span class="badge badge-type">${lvl.type}</span>
-          ${done ? '<span class="badge badge-done">Shipped </span>' : ''}
-          ${locked ? '<span class="badge badge-lock"> locked</span>' : ''}
-        </div>
-      </div>`;
-    map.appendChild(btn);
-  });
-}
-
-function openLevel(id) {
-  const lvl = LEVELS.find(l => l.id === id);
-  if (!lvl) return;
-  checkState[id] = checkState[id] || {};
-  document.getElementById('overlay').classList.add('open');
-  document.getElementById('overlay').scrollTop = 0;
-  renderContent(lvl);
-}
-
-function renderContent(lvl) {
-  const c = document.getElementById('modalContent');
-  const header = `
-    <div class="modal-eyebrow">Module ${lvl.id} · ${lvl.type}</div>
-    <h2>${lvl.name}</h2>
-    <div class="modal-desc">${lvl.desc}</div>
-    <div class="artifact-box"> ${lvl.artifact}</div>
-    <hr class="divider">`;
-  if (lvl.type === 'checklist') c.innerHTML = header + buildChecklist(lvl);
-  else if (lvl.type === 'builder') c.innerHTML = header + buildBuilder(lvl);
-  else if (lvl.type === 'boss')    c.innerHTML = header + buildBoss(lvl);
-  attachEvents(lvl);
-}
-
-function buildChecklist(lvl) {
-  let html = '';
-  lvl.groups.forEach((grp, gi) => {
-    html += `<div class="check-group"><div class="check-group-label">${grp.label}</div>`;
-    grp.items.forEach((item, ii) => {
-      const key = `${gi}-${ii}`;
-      const isChecked = checkState[lvl.id] && checkState[lvl.id][key];
-      html += `
-        <div class="checklist-item">
-          <div class="check-box ${isChecked ? 'checked' : ''}" id="cb-${gi}-${ii}"
-            role="checkbox" aria-checked="${isChecked ? 'true' : 'false'}" tabindex="0"
-            onclick="toggleGroupCheck(${lvl.id},${gi},${ii})"
-            onkeydown="if(event.key==='Enter'||event.key===' ')toggleGroupCheck(${lvl.id},${gi},${ii})">${isChecked ? '' : ''}</div>
-          <div>
-            <div class="check-text">${item.text}</div>
-            <div class="check-note">${item.note}</div>
-          </div>
-        </div>`;
-    });
-    html += '</div>';
-  });
-  html += `<div class="prog-note">!️ Mark this module complete only when you have a shareable artifact link. "I did it in my head" doesn't close the screening gap.</div>`;
-  html += `<div class="btn-row"><button class="btn btn-primary" id="completeBtn">I have the artifact — mark complete →</button></div>`;
-  return html;
-}
-
-function buildBuilder(lvl) {
-  const fields = lvl.fields.map((f, i) => `
-    <div class="builder-field">
-      <label class="builder-label" for="bf${i}">${f.label}</label>
-      <div class="builder-hint">${f.hint}</div>
-      <textarea class="builder-input" id="bf${i}" placeholder="Your notes / URL / CV line…"></textarea>
-      <div class="model-answer" id="ma${i}">${f.model}</div>
-    </div>`).join('');
-  return `<div>${fields}<div class="btn-row"><button class="btn btn-ghost" id="revealBtn">Show model answers</button><button class="btn btn-primary" id="completeBtn">Evidence captured — mark complete →</button></div></div>`;
-}
-
-function buildBoss(lvl) {
-  const qs = lvl.questions.map((q, i) => `
-    <div class="boss-q">${q.q}</div>
-    <textarea class="boss-input" id="bq${i}" placeholder="Speak this answer out loud first, then write it…"></textarea>
-    <div class="model-answer" id="bm${i}">${q.model}</div>
-    ${i < lvl.questions.length - 1 ? '<hr class="divider">' : ''}
-  `).join('');
-  return `
-    <div class="boss-header">
-      <div class="boss-icon">️</div>
-      <div class="boss-title">Portfolio Walk-Through Rehearsal</div>
-      <div class="boss-sub">Say it out loud before you write it. An interview is not a writing exercise.</div>
-    </div>
-    <div>${qs}<div class="btn-row" style="margin-top:16px;"><button class="btn btn-ghost" id="revealBtn">Show model structures</button><button class="btn btn-primary" id="completeBtn">Rehearsal done →</button></div></div>`;
-}
-
-function attachEvents(lvl) {
-  const reveal = document.getElementById('revealBtn');
-  if (reveal) reveal.onclick = () => document.querySelectorAll('.model-answer').forEach(el => el.style.display = 'block');
-  const complete = document.getElementById('completeBtn');
-  if (complete) complete.onclick = () => completeLevel(lvl.id);
-}
-
-function toggleGroupCheck(lvlId, gi, ii) {
-  if (!checkState[lvlId]) checkState[lvlId] = {};
-  const key = `${gi}-${ii}`;
-  checkState[lvlId][key] = !checkState[lvlId][key];
-  const cb = document.getElementById(`cb-${gi}-${ii}`);
-  if (checkState[lvlId][key]) {
-    cb.classList.add('checked');
-    cb.setAttribute('aria-checked', 'true');
-    cb.textContent = '';
-  } else {
-    cb.classList.remove('checked');
-    cb.setAttribute('aria-checked', 'false');
-    cb.textContent = '';
-  }
-}
-
-function completeLevel(id) {
-  completed.add(id);
-  closeModal();
-  renderMap(); xp();
-  showToast('Artifact shipped! ');
-  if (completed.size === LEVELS.length) {
-    setTimeout(() => {
-      document.getElementById('finalScreen').classList.add('show');
-      document.getElementById('finalScreen').scrollIntoView({ behavior: 'smooth' });
-    }, 800);
-  }
-}
-
-function closeModal() {
-  document.getElementById('overlay').classList.remove('open');
-}
-
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2800);
-}
-
-document.getElementById('modalClose').onclick = closeModal;
-document.getElementById('overlay').addEventListener('click', e => {
-  if (e.target === document.getElementById('overlay')) closeModal();
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-renderMap(); xp();
-</script>
-<script>
 window.PAGE_I18N = {
-  en: {
-    'brand-role': 'LXD · LQA · AI Governance',
-    'nav-back': 'Bootcamp'
+  en:{
+    'brand-role':'LXD · LQA · AI Governance','nav-back':'Bootcamp','breadcrumb':'← Bootcamp Hub',
+    'tag':'A tool is proven by an artifact','page-h1':'Tooling Sprint: <em>ship the artifacts</em>, don\'t claim the tools',
+    'page-sub':'Four tools the postings ask for — Rise, Storyline, SCORM/xAPI reporting, and video — each turned into a real portfolio artifact. A module is not complete until you paste its shareable link: no artifact, no completion. The sprint collects your four links and exports them as one portfolio index.',
+    'meta1':'5 modules · sequential','meta2':'Artifact-gated','meta3':'Saves your links','meta4':'EN / ES','prog-label':'Artifacts shipped',
+    'ctx-kicker':'How this sprint works','ctx-h2':'Completing a checklist is not shipping an artifact',
+    'ctx-sub':'Each module walks you through building something real in an external tool, then asks for the one thing that proves it: a shareable link. The "mark complete" button stays locked until every step is ticked and a valid link is pasted — so the sprint can only ever report artifacts you actually shipped. Your work and links are saved in this browser and export as a JSON index.',
+    'ctx-cl-l':'Honest by design:','ctx-cl-t':'the building happens in Rise, Storyline, SCORM Cloud and Camtasia — this page can\'t open those. What it can do, and does, is refuse to mark a module done without the real link, and hand you back the index of everything you shipped. Feedback here is amber, never red: a missing link is a prompt, not a failure.',
+    'pf-h':'Your portfolio index','pf-sub':'The shareable links you ship appear here. When all five are in, export the index and drop it into your portfolio repository.',
+    'pf-export':'⭳ Export portfolio index (JSON)','pf-reset':'Reset this sprint',
+    'footer-back':'← Bootcamp','footer-portfolio':'Portfolio →'
   },
-  es: {
-    'brand-role': 'LXD · LQA · Gobernanza de IA',
-    'nav-back': 'Bootcamp'
+  es:{
+    'brand-role':'LXD · LQA · Gobernanza de IA','nav-back':'Bootcamp','breadcrumb':'← Centro del Bootcamp',
+    'tag':'Una herramienta se demuestra con un artefacto','page-h1':'Tooling Sprint: <em>entrega los artefactos</em>, no declares las herramientas',
+    'page-sub':'Cuatro herramientas que piden las ofertas — Rise, Storyline, reporting SCORM/xAPI y vídeo — cada una convertida en un artefacto real de portafolio. Un módulo no está completo hasta que pegas su enlace compartible: sin artefacto, no hay completado. El sprint reúne tus cuatro enlaces y los exporta como un único índice de portafolio.',
+    'meta1':'5 módulos · secuencial','meta2':'Con candado de artefacto','meta3':'Guarda tus enlaces','meta4':'EN / ES','prog-label':'Artefactos entregados',
+    'ctx-kicker':'Cómo funciona este sprint','ctx-h2':'Completar una checklist no es entregar un artefacto',
+    'ctx-sub':'Cada módulo te guía para construir algo real en una herramienta externa y luego te pide lo único que lo prueba: un enlace compartible. El botón "marcar completo" sigue bloqueado hasta que todos los pasos estén marcados y haya un enlace válido pegado — así el sprint solo puede reportar artefactos que de verdad entregaste. Tu trabajo y tus enlaces se guardan en este navegador y se exportan como un índice JSON.',
+    'ctx-cl-l':'Honesto por diseño:','ctx-cl-t':'la construcción ocurre en Rise, Storyline, SCORM Cloud y Camtasia — esta página no puede abrirlas. Lo que sí puede hacer, y hace, es negarse a marcar un módulo como hecho sin el enlace real, y devolverte el índice de todo lo que entregaste. El feedback aquí es ámbar, nunca rojo: un enlace que falta es un aviso, no un fracaso.',
+    'pf-h':'Tu índice de portafolio','pf-sub':'Los enlaces compartibles que entregas aparecen aquí. Cuando estén los cinco, exporta el índice y súbelo a tu repositorio de portafolio.',
+    'pf-export':'⭳ Exportar índice de portafolio (JSON)','pf-reset':'Reiniciar este sprint',
+    'footer-back':'← Bootcamp','footer-portfolio':'Portafolio →'
   }
 };
-</script>
-<template id="sec-topbar-en">
-  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="back-link">← All tracks</a>
-  <span class="top-sep">|</span>
-  <strong>Tooling Sprint</strong>
-  <span class="top-sep">·</span>
-  <span>Rise → Storyline → SCORM → Camtasia → Portfolio</span>
-  <span class="top-sep">·</span>
-  <span>5 modules · ~2 weeks hands-on</span>
-</template>
-<template id="sec-hero-en">
-  <div class="hero-label">Artifact-driven · Build then evidence</div>
-  <h1>Build the skills. <em>Ship the artifacts.</em></h1>
-  <p class="hero-sub">Four tools appear in most postings. This sprint closes them in priority order — each module ends with a concrete portfolio artifact, not just a checkbox. No artifact = module not complete.</p>
-  <div class="skill-grid">
-    <div class="skill-chip">Articulate Rise 360<span class="chip-label">closeable · 2–3 days</span></div>
-    <div class="skill-chip">Storyline 360<span class="chip-label">closeable · 1 week</span></div>
-    <div class="skill-chip">SCORM + LRS<span class="chip-label">1 afternoon</span></div>
-    <div class="skill-chip">Camtasia / Video<span class="chip-label">biggest gap · 1 weekend</span></div>
-    <div class="skill-chip">Portfolio walk-through<span class="chip-label">rehearse each artifact</span></div>
-  </div>
-</template>
-<template id="sec-final-en">
-  <div class="final-icon"></div>
-  <h2>Sprint complete. Four tools, four artifacts.</h2>
-  <p>You can now demonstrate — not claim — Rise, Storyline, SCORM reporting, and video production. Each artifact is a screener blocker closed.</p>
-  <div class="final-chips">
-    <span class="final-chip">Rise module live</span>
-    <span class="final-chip">Storyline scenario + SCORM</span>
-    <span class="final-chip">SCORM Cloud dashboard</span>
-    <span class="final-chip">Video microlearning</span>
-    <span class="final-chip">Portfolio walk-through rehearsed</span>
-  </div>
-  <div class="btn-row" style="justify-content:center;margin-top:28px;">
-    <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/unicef-apply/" class="btn btn-ghost">← Application lab</a>
-    <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="btn btn-ghost">All tracks</a>
-  </div>
-</template>
-<template id="sec-topbar-es">
-  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="back-link">← Todos los módulos</a>
-  <span class="top-sep">|</span>
-  <strong>Sprint de Herramientas</strong>
-  <span class="top-sep">·</span>
-  <span>Rise → Storyline → SCORM → Camtasia → Portfolio</span>
-  <span class="top-sep">·</span>
-  <span>5 módulos · ~2 semanas prácticas</span>
-</template>
-<template id="sec-hero-es">
-  <div class="hero-label">Basado en artefactos · Construye y luego evidencia</div>
-  <h1>Construye las habilidades. <em>Entrega los artefactos.</em></h1>
-  <p class="hero-sub">Cuatro herramientas aparecen en la mayoría de las ofertas. Este sprint las cierra en orden de prioridad — cada módulo termina con un artefacto concreto para el portfolio, no solo un checkbox. Sin artefacto = módulo incompleto.</p>
-  <div class="skill-grid">
-    <div class="skill-chip">Articulate Rise 360<span class="chip-label">cerrable · 2–3 días</span></div>
-    <div class="skill-chip">Storyline 360<span class="chip-label">cerrable · 1 semana</span></div>
-    <div class="skill-chip">SCORM + LRS<span class="chip-label">1 tarde</span></div>
-    <div class="skill-chip">Camtasia / Video<span class="chip-label">mayor brecha · 1 fin de semana</span></div>
-    <div class="skill-chip">Portfolio walk-through<span class="chip-label">ensaya cada artefacto</span></div>
-  </div>
-</template>
-<template id="sec-final-es">
-  <div class="final-icon"></div>
-  <h2>Sprint completado. Cuatro herramientas, cuatro artefactos.</h2>
-  <p>Ahora puedes demostrar — no solo afirmar — Rise, Storyline, reportes SCORM y producción de video. Cada artefacto es un bloqueador de criba cerrado.</p>
-  <div class="final-chips">
-    <span class="final-chip">Módulo Rise publicado</span>
-    <span class="final-chip">Escenario Storyline + SCORM</span>
-    <span class="final-chip">Dashboard SCORM Cloud</span>
-    <span class="final-chip">Microlearning en video</span>
-    <span class="final-chip">Portfolio walk-through ensayado</span>
-  </div>
-  <div class="btn-row" style="justify-content:center;margin-top:28px;">
-    <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/unicef-apply/" class="btn btn-ghost">← Laboratorio de solicitudes</a>
-    <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="btn btn-ghost">Todos los módulos</a>
-  </div>
-</template>
-<script>
-(function(){
-  var btn=document.getElementById('oi-theme-btn');
-  if(!btn)return;
-  var root=document.documentElement;
-  var cycle=['dark','light','system'];
-  var nextLabel={dark:'Light',light:'Auto',system:'Dark'};
-  var saved=localStorage.getItem('oi-theme')||'dark';
-  function apply(t){
-    if(t==='system') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme',t);
-    var ni=(cycle.indexOf(t)+1)%cycle.length;
-    btn.textContent=nextLabel[cycle[ni]];
-    localStorage.setItem('oi-theme',t);
-    saved=t;
-  }
-  apply(saved);
-  btn.addEventListener('click',function(){apply(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
-})();
 </script>
 
 <div id="brgCover" class="oip" role="region" aria-label="Why this training matters" data-pkey="tooling-sprint">
   <div class="oip-inner">
-    <p class="oip-kicker"><span class="i18n-en">Motivation layer · Tooling Sprint</span><span class="i18n-es">Capa de motivación · Sprint de Herramientas</span></p>
-    <h1 class="oip-title"><span class="i18n-en">A tool is proven with an artifact.</span><span class="i18n-es">Una herramienta se demuestra con un artefacto.</span></h1>
-    <p class="oip-lead"><span class="i18n-en"><strong>From</strong> the four tools most postings ask for, <strong>you’ll learn to publish</strong> a Rise module, <strong>to create</strong> a branching scenario in Storyline, <strong>to track</strong> data with SCORM and xAPI, and <strong>to record</strong> a micro-video — each one an artifact for your portfolio.</span><span class="i18n-es"><strong>A partir de</strong> las cuatro herramientas que más piden las ofertas, <strong>aprenderás a publicar</strong> un módulo en Rise, <strong>a crear</strong> un escenario con ramificación en Storyline, <strong>a rastrear</strong> datos con SCORM y xAPI y <strong>a grabar</strong> un microvídeo — cada uno, un artefacto para tu portafolio.</span></p>
+    <p class="oip-kicker"><span class="i18n-en">Tooling Sprint · ship four artifacts</span><span class="i18n-es">Tooling Sprint · entrega cuatro artefactos</span></p>
+    <h1 class="oip-title"><span class="i18n-en">A tool is proven by an artifact — not by a CV line.</span><span class="i18n-es">Una herramienta se demuestra con un artefacto — no con una línea del CV.</span></h1>
+    <p class="oip-lead"><span class="i18n-en">You\'ll build a Rise module, a Storyline branching scenario, a SCORM Cloud reporting record, and a captioned video — each a real, linkable artifact. This page refuses to mark any module complete until you paste its <strong>shareable link</strong>, then collects all four into one portfolio index you can export.</span><span class="i18n-es">Construirás un módulo Rise, un escenario ramificado en Storyline, un registro de reporting en SCORM Cloud y un vídeo con subtítulos — cada uno un artefacto real y enlazable. Esta página se niega a marcar cualquier módulo como completo hasta que pegas su <strong>enlace compartible</strong>, y luego reúne los cuatro en un índice de portafolio que puedes exportar.</span></p>
     <div class="oip-gate">
-      <p class="oip-a"><span class="i18n-en"><strong>This training is for you if</strong> you want proof you can use the core eLearning tools, not just a list on your CV. If now isn’t your moment, that’s fine.</span><span class="i18n-es"><strong>Este training es para ti si</strong> quieres pruebas de que manejas las herramientas clave de eLearning, no solo una lista en tu CV. Si ahora no es tu momento, no pasa nada.</span></p>
+      <p class="oip-a"><span class="i18n-en"><strong>This sprint is for you if</strong> your CV lists tools you can\'t yet show. If now isn\'t your moment, that\'s fine.</span><span class="i18n-es"><strong>Este sprint es para ti si</strong> tu CV lista herramientas que aún no puedes mostrar. Si ahora no es tu momento, no pasa nada.</span></p>
     </div>
-    <p class="oip-meta"><span class="i18n-en">5 modules · ~2 weeks hands-on · EN/ES</span><span class="i18n-es">5 módulos · ~2 semanas práctica · EN/ES</span></p>
+    <p class="oip-meta"><span class="i18n-en">5 modules · sequential unlock · artifact-gated · EN/ES</span><span class="i18n-es">5 módulos · desbloqueo secuencial · con candado de artefacto · EN/ES</span></p>
     <div class="oip-actions">
-      <button class="oip-btn oip-btn-primary" type="button" id="brgStart"><span class="i18n-en">Start the training →</span><span class="i18n-es">Empezar la formación →</span></button>
-      <a class="oip-btn oip-btn-ghost" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">I don’t need it</span><span class="i18n-es">No lo necesito</span></a>
+      <button class="oip-btn oip-btn-primary" type="button" id="brgStart"><span class="i18n-en">Start the sprint →</span><span class="i18n-es">Empezar el sprint →</span></button>
+      <a class="oip-btn oip-btn-ghost" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">I don\'t need it</span><span class="i18n-es">No lo necesito</span></a>
     </div>
   </div>
 </div>
+
 <script>
+/* theme toggle */
+(function(){
+  var tb=document.getElementById('oi-theme-btn'); if(!tb)return;
+  var root=document.documentElement, cycle=['dark','light','system'], nextLabel={dark:'Light',light:'Auto',system:'Dark'}, saved;
+  try{saved=localStorage.getItem('oi-theme')||'dark';}catch(e){saved='dark';}
+  function applyTheme(t){ if(t==='system')root.removeAttribute('data-theme'); else root.setAttribute('data-theme',t);
+    tb.textContent=nextLabel[cycle[(cycle.indexOf(t)+1)%cycle.length]]; try{localStorage.setItem('oi-theme',t);}catch(e){} saved=t; }
+  applyTheme(saved); tb.addEventListener('click',function(){applyTheme(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
+})();
+</script>
+<script>
+/* cover */
 (function(){
   var c=document.getElementById('brgCover'); if(!c) return;
   var key='portada-seen:'+(c.getAttribute('data-pkey')||location.pathname);
   try{ if(sessionStorage.getItem(key)==='1'){ c.setAttribute('hidden',''); return; } }catch(e){}
-  function go(){
-    c.setAttribute('hidden','');
-    try{ sessionStorage.setItem(key,'1'); }catch(e){}
-    window.scrollTo(0,0);
-    var h=document.querySelector('h1:not(.oip-title)');
-    if(h){ h.setAttribute('tabindex','-1'); h.focus(); }
-    document.removeEventListener('keydown', onKey);
-  }
+  function go(){ c.setAttribute('hidden',''); try{ sessionStorage.setItem(key,'1'); }catch(e){} window.scrollTo(0,0);
+    var h=document.querySelector('h1:not(.oip-title)'); if(h){ h.setAttribute('tabindex','-1'); h.focus(); } document.removeEventListener('keydown', onKey); }
   function onKey(e){ if(e.key==='Escape') go(); }
   var s=document.getElementById('brgStart');
   if(s){ s.addEventListener('click',go); setTimeout(function(){ try{ s.focus(); }catch(e){} },60); }
   document.addEventListener('keydown', onKey);
 })();
 </script>
+<script>
+/* sprint engine */
+(function(){
+  function twin(o){ return '<span class="i18n-en">'+o.en+'</span><span class="i18n-es">'+o.es+'</span>'; }
+  function T(en,es){ return {en:en,es:es}; }
 
+  var LEVELS=[
+    { id:1, type:'checklist',
+      name:T('Articulate Rise 360','Articulate Rise 360'),
+      desc:T('Sign up, rebuild a real lesson you already designed, publish it, and get a shareable link. This is the artifact that closes the single biggest authoring-screening gap.','Date de alta, reconstruye una lección real que ya diseñaste, publícala y obtén un enlace compartible. Este es el artefacto que cierra la mayor carencia de screening de autoría.'),
+      artifact:T('Artifact: live Rise module with a Review 360 or web URL','Artefacto: módulo Rise en vivo con URL de Review 360 o web'),
+      urlHint:T('Paste the published Review 360 or web URL of your Rise module.','Pega la URL publicada (Review 360 o web) de tu módulo Rise.'),
+      groups:[
+        { label:T('Setup (30 min)','Alta (30 min)'), items:[
+          {text:T('Go to articulate.com/360 → Start Free Trial (30 days, no credit card).','Entra en articulate.com/360 → Start Free Trial (30 días, sin tarjeta).'), note:T('Use your portfolio email so the account persists.','Usa tu email de portafolio para que la cuenta persista.')},
+          {text:T('Open Rise 360 from the Articulate 360 dashboard.','Abre Rise 360 desde el panel de Articulate 360.'), note:T('Rise is the block-based tool. Storyline is the slide tool. Don\'t confuse them.','Rise es la herramienta por bloques. Storyline es la de diapositivas. No las confundas.')},
+          {text:T('Complete the in-app ‘Rise Quick Start’ (click ? → Quick Start).','Completa el ‘Rise Quick Start’ dentro de la app (clic en ? → Quick Start).'), note:T('~20 minutes. Shows blocks, lessons, sections and the publish flow.','~20 minutos. Enseña bloques, lecciones, secciones y el flujo de publicación.')}
+        ]},
+        { label:T('Build (2–3 days)','Construir (2–3 días)'), items:[
+          {text:T('Rebuild an existing lesson you\'ve already designed — don\'t invent new content for the first artifact.','Reconstruye una lección que ya diseñaste — no inventes contenido nuevo para el primer artefacto.'), note:T('Rebuild something you know so you can focus on the tool, not the content.','Reconstruye algo que conoces para centrarte en la herramienta, no en el contenido.')},
+          {text:T('Add at least 3 block types: e.g. Text + Media, Sorting Activity, Knowledge Check.','Añade al menos 3 tipos de bloque: p. ej. Texto + Media, Sorting Activity, Knowledge Check.'), note:T('Interactive blocks show authoring fluency beyond paragraph blocks.','Los bloques interactivos demuestran fluidez de autoría más allá del párrafo.')},
+          {text:T('Add at least one multimedia block (video, audio, or annotated image).','Añade al menos un bloque multimedia (vídeo, audio o imagen anotada).'), note:T('You can embed a Loom or YouTube link if you have no original video yet.','Puedes incrustar un enlace de Loom o YouTube si aún no tienes vídeo propio.')},
+          {text:T('Add a quiz with ≥3 questions — one multiple choice, one true/false, one matching. Set a passing score (e.g. 80%).','Añade un quiz con ≥3 preguntas — una de opción múltiple, una verdadero/falso, una de emparejar. Fija un aprobado (p. ej. 80%).'), note:T('Use the built-in Quiz lesson type.','Usa el tipo de lección Quiz integrado.')},
+          {text:T('Check the course on your phone via Preview → Mobile and fix anything that breaks.','Revisa el curso en el móvil con Preview → Mobile y arregla lo que se rompa.'), note:T('Rise is responsive by default but some block arrangements break on small screens.','Rise es responsive por defecto pero algunas combinaciones de bloques se rompen en pantallas pequeñas.')}
+        ]},
+        { label:T('Publish & evidence (1 hour)','Publicar y evidenciar (1 hora)'), items:[
+          {text:T('Publish via Share → Publish Online → copy the shareable URL. Screenshot the course in a browser.','Publica con Share → Publish Online → copia la URL compartible. Captura el curso en un navegador.'), note:T('This link works without any LMS.','Este enlace funciona sin ningún LMS.')},
+          {text:T('Add the URL + screenshot to your portfolio, labelled ‘Built in Articulate Rise 360’.','Añade la URL + captura a tu portafolio, etiquetado ‘Built in Articulate Rise 360’.'), note:T('The link proves it\'s real; the screenshot gives a quick visual.','El enlace prueba que es real; la captura da una vista rápida.')},
+          {text:T('Also publish as SCORM 1.2 ZIP (for module 3) — download the ZIP.','Publica también como SCORM 1.2 ZIP (para el módulo 3) — descarga el ZIP.'), note:T('You\'ll upload this to SCORM Cloud in module 3.','Lo subirás a SCORM Cloud en el módulo 3.')}
+        ]}
+      ]},
+    { id:2, type:'checklist',
+      name:T('Storyline 360 — Branching Scenario','Storyline 360 — Escenario ramificado'),
+      desc:T('Variables, branching paths, consequence slides and a SCORM publish. This separates ‘I\'ve used Storyline’ from ‘I design with Storyline.’','Variables, rutas ramificadas, slides de consecuencia y un publish SCORM. Esto separa ‘he usado Storyline’ de ‘diseño con Storyline’.'),
+      artifact:T('Artifact: publishable Storyline scenario (SCORM ZIP + Review 360 link)','Artefacto: escenario Storyline publicable (SCORM ZIP + enlace Review 360)'),
+      urlHint:T('Paste the Review 360 link of your branching scenario.','Pega el enlace Review 360 de tu escenario ramificado.'),
+      groups:[
+        { label:T('Design first — before you open the tool (1 hour)','Diseña primero — antes de abrir la herramienta (1 hora)'), items:[
+          {text:T('Write a brief: one real workplace situation, two decision points, at least three outcomes.','Escribe un brief: una situación laboral real, dos puntos de decisión, al menos tres desenlaces.'), note:T('E.g. ‘An officer gets an urgent vendor request with missing documents. Do they A) approve, B) escalate, C) ask for documents?’ Design it on paper first.','P. ej. ‘Un responsable recibe una petición urgente de un proveedor con documentos faltantes. ¿A) aprueba, B) escala, C) pide documentos?’ Diséñalo en papel primero.')},
+          {text:T('Map the branches on paper: which choices lead where, what feedback each path shows.','Mapea las ramas en papel: qué elecciones llevan a dónde, qué feedback muestra cada ruta.'), note:T('A flow diagram with 6–10 boxes. If you can\'t draw it, you can\'t build it.','Un diagrama de flujo con 6–10 cajas. Si no puedes dibujarlo, no puedes construirlo.')}
+        ]},
+        { label:T('Build in Storyline 360 (3–4 days)','Construir en Storyline 360 (3–4 días)'), items:[
+          {text:T('Open Storyline 360 → New Project.','Abre Storyline 360 → New Project.'), note:T('Storyline uses slides, layers, triggers and variables — very different from Rise.','Storyline usa slides, capas, triggers y variables — muy distinto de Rise.')},
+          {text:T('Complete the Storyline Quick Start before building.','Completa el Storyline Quick Start antes de construir.'), note:T('Covers slides, layers, states and triggers in ~30 minutes.','Cubre slides, capas, estados y triggers en ~30 minutos.')},
+          {text:T('Build the scenario: ≥6 slides (intro, 2 decision slides, correct path, 2 consequence slides).','Construye el escenario: ≥6 slides (intro, 2 slides de decisión, ruta correcta, 2 slides de consecuencia).'), note:T('Use Button click → True/False Variable → Jump to Slide trigger for branching.','Usa Button click → variable Verdadero/Falso → trigger Jump to Slide para ramificar.')},
+          {text:T('Add a True/False variable that tracks whether the learner chose correctly; use it on the results slide.','Añade una variable Verdadero/Falso que registre si el aprendiz eligió bien; úsala en la slide de resultados.'), note:T('This is the technical differentiator — variables show you understand Storyline logic.','Este es el diferenciador técnico — las variables muestran que entiendes la lógica de Storyline.')},
+          {text:T('Add custom feedback slides — do NOT use the default Correct/Incorrect popups.','Añade slides de feedback personalizado — NO uses los popups Correct/Incorrect por defecto.'), note:T('Custom feedback shows design thinking: why was that choice wrong, what to do instead.','El feedback personalizado muestra pensamiento de diseño: por qué fue incorrecto y qué hacer.')},
+          {text:T('Add a results slide (Insert → New Slide → Results); set passing score to 100%.','Añade una slide de resultados (Insert → New Slide → Results); fija el aprobado al 100%.'), note:T('Only correct branching passes. This generates SCORM tracking data.','Solo la ramificación correcta aprueba. Esto genera datos de tracking SCORM.')}
+        ]},
+        { label:T('Publish & evidence','Publicar y evidenciar'), items:[
+          {text:T('Publish → Articulate Review 360 → copy the shareable link.','Publica → Articulate Review 360 → copia el enlace compartible.'), note:T('For portfolio and interview use.','Para portafolio y entrevistas.')},
+          {text:T('Also Publish → SCORM 1.2 → download ZIP (for module 3).','Publica también → SCORM 1.2 → descarga ZIP (para el módulo 3).'), note:T('You\'ll upload this to SCORM Cloud next.','Lo subirás a SCORM Cloud a continuación.')},
+          {text:T('Add the Review 360 link to your portfolio with one screenshot of the decision slide.','Añade el enlace Review 360 a tu portafolio con una captura de la slide de decisión.'), note:T('Caption: ‘Branching scenario — Storyline 360’.','Pie: ‘Branching scenario — Storyline 360’.')}
+        ]}
+      ]},
+    { id:3, type:'builder',
+      name:T('SCORM Cloud + LRS Evidence','SCORM Cloud + evidencia LRS'),
+      desc:T('Upload your SCORM package, capture completion/score data, and screenshot the dashboard. This turns ‘SCORM/xAPI’ on your CV from a claim into evidence.','Sube tu paquete SCORM, captura datos de completion/score y haz una captura del dashboard. Esto convierte ‘SCORM/xAPI’ del CV de una afirmación en evidencia.'),
+      artifact:T('Artifact: SCORM Cloud dashboard screenshot showing your module\'s reporting data','Artefacto: captura del dashboard de SCORM Cloud con los datos de reporting de tu módulo'),
+      urlHint:T('Paste the link to your dashboard screenshot (e.g. Drive/Imgur) or your SCORM Cloud shared registration link.','Pega el enlace a la captura de tu dashboard (p. ej. Drive/Imgur) o tu enlace de registro compartido de SCORM Cloud.'),
+      fields:[
+        { label:T('Step 1: Publish to SCORM Cloud (free tier) — this is your required evidence','Paso 1: Publica en SCORM Cloud (plan gratuito) — esta es tu evidencia obligatoria'), required:true,
+          hint:T('scormcloud.com → Sign up free → Create App → Upload SCORM Package (the ZIP from module 1 or 2). Launch as a test learner, complete it, then Reporting → see completion, score, time-on-task. Screenshot it. Describe what data you see.','scormcloud.com → Sign up free → Create App → Upload SCORM Package (el ZIP del módulo 1 o 2). Lánzalo como aprendiz de prueba, complétalo, luego Reporting → mira completion, score, tiempo en tarea. Captúralo. Describe qué datos ves.'),
+          model:T('<strong>What the dashboard should show:</strong> Learner name · Completion status (Completed/Passed) · Score (if a quiz exists) · Time on task · Launch date. This is exactly the data an LMS captures. In an interview: ‘I published a SCORM package to SCORM Cloud to verify the tracking data before deploying to the client LMS — here\'s the completion report.’ A production-workflow answer, not a theory answer.','<strong>Lo que debe mostrar el dashboard:</strong> nombre del aprendiz · estado de completion (Completed/Passed) · score (si hay quiz) · tiempo en tarea · fecha de lanzamiento. Son exactamente los datos que captura un LMS. En entrevista: ‘Publiqué un paquete SCORM en SCORM Cloud para verificar el tracking antes de desplegar al LMS del cliente — aquí está el informe de completion.’ Una respuesta de flujo de producción, no de teoría.')},
+        { label:T('Step 2 (optional but powerful): xAPI statement to a free LRS','Paso 2 (opcional pero potente): statement xAPI a un LRS gratuito'), required:false,
+          hint:T('Sign up for Veracity LRS or Learning Locker free tier. In Storyline: Edit → Player → Reporting → Report with xAPI; paste your LRS endpoint + key. Launch → check the statements page. Describe what you see.','Date de alta en Veracity LRS o Learning Locker (plan gratuito). En Storyline: Edit → Player → Reporting → Report with xAPI; pega tu endpoint + key del LRS. Lanza → revisa la página de statements. Describe qué ves.'),
+          model:T('<strong>xAPI statement structure:</strong> Actor (who) · Verb (completed/passed/answered) · Object (your course/question ID) · Result (score, success, completion) · Context (platform, session ID). In an interview: ‘I tested xAPI delivery to a free LRS — here are three verb types the course generates.’ Rare; few applicants can say this with evidence.','<strong>Estructura del statement xAPI:</strong> Actor (quién) · Verb (completed/passed/answered) · Object (tu curso/ID de pregunta) · Result (score, success, completion) · Context (plataforma, ID de sesión). En entrevista: ‘Probé la entrega xAPI a un LRS gratuito — aquí hay tres tipos de verbo que genera el curso.’ Raro; pocos candidatos pueden decirlo con evidencia.')},
+        { label:T('Step 3: Write your CV line for SCORM/xAPI','Paso 3: Escribe tu línea de CV para SCORM/xAPI'), required:false,
+          hint:T('Based on what you built and evidenced, write the specific CV bullet — not a generic claim.','A partir de lo que construiste y evidenciaste, escribe el bullet de CV específico — no una afirmación genérica.'),
+          model:T('<strong>Model bullet:</strong> ‘Published SCORM 1.2 packages and verified completion tracking via SCORM Cloud; tested xAPI statement delivery to [Veracity/Learning Locker] LRS — confirmation report and tracking data in portfolio.’','<strong>Bullet modelo:</strong> ‘Publiqué paquetes SCORM 1.2 y verifiqué el tracking de completion vía SCORM Cloud; probé la entrega de statements xAPI a un LRS [Veracity/Learning Locker] — informe de confirmación y datos de tracking en el portafolio.’')}
+      ]},
+    { id:4, type:'checklist',
+      name:T('Camtasia — Video Microlearning','Camtasia — Microlearning en vídeo'),
+      desc:T('Record a 3–5 minute screencast, add captions, run WCAG checks, publish. Video production is the single biggest structural gap across postings.','Graba un screencast de 3–5 minutos, añade subtítulos, pasa los chequeos WCAG, publica. La producción de vídeo es la mayor carencia estructural en las ofertas.'),
+      artifact:T('Artifact: 3–5 min captioned, WCAG-checked video microlearning, portfolio-linked','Artefacto: microlearning en vídeo de 3–5 min con subtítulos, chequeado WCAG y enlazado al portafolio'),
+      urlHint:T('Paste the YouTube (unlisted) or Vimeo link of your published video.','Pega el enlace de YouTube (unlisted) o Vimeo de tu vídeo publicado.'),
+      groups:[
+        { label:T('Setup','Preparación'), items:[
+          {text:T('Download the Camtasia free trial from techsmith.com/camtasia (30-day full access).','Descarga la prueba gratuita de Camtasia en techsmith.com/camtasia (30 días completos).'), note:T('Windows or Mac. The free trial is enough for one artifact.','Windows o Mac. La prueba gratuita basta para un artefacto.')},
+          {text:T('Choose your topic: a tool walkthrough, a process, or a how-to in your domain.','Elige tu tema: un recorrido de herramienta, un proceso o un how-to de tu dominio.'), note:T('Best: a Storyline or Rise step you already know, e.g. ‘How to add a branching trigger in Storyline.’','Mejor: un paso de Storyline o Rise que ya dominas, p. ej. ‘Cómo añadir un branching trigger en Storyline.’')},
+          {text:T('Write a 3–5 minute script before recording; time it out loud (~400–450 words = 3 min).','Escribe un guion de 3–5 minutos antes de grabar; cronométralo en voz alta (~400–450 palabras = 3 min).'), note:T('Do NOT improvise on-screen — you will restart six times.','NO improvises en pantalla — reiniciarás seis veces.')}
+        ]},
+        { label:T('Record & edit','Grabar y editar'), items:[
+          {text:T('Use Record Screen to capture screen + microphone together; check audio levels first.','Usa Record Screen para capturar pantalla + micrófono a la vez; comprueba el audio primero.'), note:T('Open Recorder → Audio → verify the green bar moves when you speak.','Abre Recorder → Audio → verifica que la barra verde se mueve al hablar.')},
+          {text:T('Trim dead air at the start and end on the timeline.','Recorta el silencio del inicio y el final en la línea de tiempo.'), note:T('Every second of dead air costs attention. Lead with something happening.','Cada segundo de silencio cuesta atención. Empieza con algo ocurriendo.')},
+          {text:T('Add a 5-sec title card (name, topic, tool) via Insert → Annotations → Title.','Añade una tarjeta de título de 5 s (nombre, tema, herramienta) con Insert → Annotations → Title.'), note:T('Looks professional and gives screeners context.','Da aspecto profesional y contexto a quien revisa.')},
+          {text:T('Add captions: Tools → Captions → Auto-generate, then review and correct every line.','Añade subtítulos: Tools → Captions → Auto-generate, luego revisa y corrige cada línea.'), note:T('Required for WCAG 1.2.2 — you cannot auto-generate and publish without review.','Obligatorio para WCAG 1.2.2 — no puedes auto-generar y publicar sin revisar.')},
+          {text:T('Add zoom effects on key clicks (Animations → Zoom-n-Pan) to highlight small UI.','Añade efectos de zoom en los clics clave (Animations → Zoom-n-Pan) para resaltar UI pequeña.'), note:T('The core Camtasia microlearning skill — directing visual attention.','La habilidad central de microlearning en Camtasia — dirigir la atención visual.')},
+          {text:T('Add a 5-sec end card: ‘Built by [name] · [portfolio URL]’.','Añade una tarjeta final de 5 s: ‘Built by [nombre] · [URL de portafolio]’.'), note:T('A hire-me artifact that follows the link, not just the file.','Un artefacto que te vende y viaja con el enlace, no solo con el archivo.')}
+        ]},
+        { label:T('Publish & evidence','Publicar y evidenciar'), items:[
+          {text:T('Export 1080p MP4 (Share → Local File → MP4); upload to YouTube (unlisted) or Vimeo.','Exporta MP4 1080p (Share → Local File → MP4); súbelo a YouTube (unlisted) o Vimeo.'), note:T('YouTube Unlisted = shareable by link, not indexed.','YouTube Unlisted = compartible por enlace, no indexado.')},
+          {text:T('Check accessibility: captions present? keyboard controls? transcript option? (WAVE if embedded).','Comprueba accesibilidad: ¿hay subtítulos? ¿controles de teclado? ¿opción de transcripción? (WAVE si va incrustado).'), note:T('WCAG 1.2.2 requires synchronized captions for prerecorded audio.','WCAG 1.2.2 exige subtítulos sincronizados para el audio pregrabado.')},
+          {text:T('Add the video to your portfolio with embed, one-line description and tools used.','Añade el vídeo a tu portafolio con el embed, una descripción de una línea y las herramientas usadas.'), note:T('Label: ‘Video microlearning — Camtasia’.','Etiqueta: ‘Video microlearning — Camtasia’.')}
+        ]}
+      ]},
+    { id:5, type:'boss',
+      name:T('Portfolio Walk-Through','Recorrido del portafolio'),
+      desc:T('You\'ve shipped four artifacts. Now rehearse talking through each one out loud, against a rubric — an interviewer will ask you to walk them through your portfolio.','Has entregado cuatro artefactos. Ahora ensaya explicar cada uno en voz alta, contra una rúbrica — en una entrevista te pedirán que recorras tu portafolio.'),
+      artifact:T('Artifact: a confident, rubric-checked verbal walk-through (2 min per piece)','Artefacto: un recorrido verbal seguro y chequeado por rúbrica (2 min por pieza)'),
+      questions:[
+        { q:T('‘Walk me through your Storyline scenario — what was the learner deciding, and what did the branching achieve?’','‘Explícame tu escenario Storyline — ¿qué decidía el aprendiz y qué lograba la ramificación?’'),
+          model:T('<strong>Hit:</strong> (1) the real-world decision the learner faces; (2) the branching architecture — decision points, path logic, what each consequence taught; (3) the technical choices — why a variable, how the results slide tracks success; (4) what you\'d change next time.<br><br><strong>They\'re testing</strong> whether you explain design decisions, not tool operations. ‘I used a variable to track the first choice across slides’ is a design answer; ‘I clicked Insert → Variable’ is an operator answer. They want designers.','<strong>Toca:</strong> (1) la decisión real que afronta el aprendiz; (2) la arquitectura de ramificación — puntos de decisión, lógica de rutas, qué enseñaba cada consecuencia; (3) las decisiones técnicas — por qué una variable, cómo la slide de resultados registra el éxito; (4) qué cambiarías la próxima vez.<br><br><strong>Evalúan</strong> si explicas decisiones de diseño, no operaciones de herramienta. ‘Usé una variable para rastrear la primera elección entre slides’ es respuesta de diseño; ‘Hice clic en Insert → Variable’ es de operador. Quieren diseñadores.')},
+        { q:T('‘Show me your SCORM reporting evidence. What does it tell you about the learner experience?’','‘Muéstrame tu evidencia de reporting SCORM. ¿Qué te dice sobre la experiencia del aprendiz?’'),
+          model:T('<strong>Hit:</strong> open your SCORM Cloud screenshot. (1) Name the data points: completion, score, time-on-task. (2) Explain each: time-on-task reveals reading vs click-through; score reveals whether the assessment discriminates; completion tells you if the logic closes. (3) What you\'d act on: ‘If time-on-task was under 30s for a 5-min course, I\'d suspect click-through and redesign to require engagement.’ This shows you use data, not just collect it.','<strong>Toca:</strong> abre tu captura de SCORM Cloud. (1) Nombra los datos: completion, score, tiempo en tarea. (2) Explica cada uno: el tiempo revela lectura vs clic rápido; el score revela si la evaluación discrimina; la completion dice si la lógica cierra. (3) Qué accionarías: ‘Si el tiempo bajara de 30 s en un curso de 5 min, sospecharía clic rápido y rediseñaría para exigir interacción.’ Muestra que usas los datos, no solo los recoges.')},
+        { q:T('‘Talk me through the video microlearning — what production decisions did you make and why?’','‘Explícame el microlearning en vídeo — ¿qué decisiones de producción tomaste y por qué?’'),
+          model:T('<strong>Hit:</strong> (1) why this topic — what the learner needed to do after watching; (2) the production choices: script before recording, Camtasia for annotation and zoom, auto-caption with manual review for WCAG 1.2.2; (3) what you\'d add with budget; (4) the accessibility sign-off: ‘Captions are manually reviewed — I don\'t publish auto-generated without correction because error rates vary by accent.’ That specificity ends the interview in your favour.','<strong>Toca:</strong> (1) por qué este tema — qué debía poder hacer el aprendiz tras verlo; (2) las decisiones de producción: guion antes de grabar, Camtasia para anotación y zoom, auto-subtítulos con revisión manual para WCAG 1.2.2; (3) qué añadirías con presupuesto; (4) el visto bueno de accesibilidad: ‘Los subtítulos se revisan a mano — no publico auto-generados sin corregir porque la tasa de error varía con el acento.’ Esa precisión cierra la entrevista a tu favor.')}
+      ],
+      rubric:[
+        T('I named the real-world problem / decision for each piece (not just features).','Nombré el problema / la decisión real de cada pieza (no solo las funciones).'),
+        T('I explained at least one design decision and why (variable, feedback, zoom, captions).','Expliqué al menos una decisión de diseño y su porqué (variable, feedback, zoom, subtítulos).'),
+        T('I stated the outcome or what I\'d act on from the data / accessibility sign-off.','Enuncié el resultado o qué accionaría a partir de los datos / el visto bueno de accesibilidad.')
+      ]}
+  ];
+
+  var PKEY='tooling-sprint:v2';
+  var store={ done:{}, checks:{}, texts:{}, urls:{}, rubric:{} };
+  try{ var raw=localStorage.getItem(PKEY); if(raw) store=Object.assign(store, JSON.parse(raw)); }catch(e){}
+  function save(){ try{ localStorage.setItem(PKEY, JSON.stringify(store)); }catch(e){} }
+
+  function validUrl(u){ if(!u) return false; u=u.trim(); return /^https?:\/\/[^\s.]+\.[^\s]{2,}/i.test(u); }
+  function isDone(id){ return !!store.done[id]; }
+
+  var sprint=document.getElementById('sprint');
+
+  function checklistComplete(lvl){
+    var allChecked=true;
+    lvl.groups.forEach(function(g,gi){ g.items.forEach(function(it,ii){ if(!(store.checks[lvl.id]&&store.checks[lvl.id][gi+'-'+ii])) allChecked=false; }); });
+    return allChecked && validUrl(store.urls[lvl.id]);
+  }
+  function builderComplete(lvl){
+    // required evidence field must be non-empty AND a valid artifact url
+    var reqOk=true;
+    lvl.fields.forEach(function(f,fi){ if(f.required){ var v=(store.texts[lvl.id]&&store.texts[lvl.id][fi])||''; if(!v.trim()) reqOk=false; } });
+    return reqOk && validUrl(store.urls[lvl.id]);
+  }
+  function bossComplete(lvl){
+    return lvl.rubric.every(function(_,ri){ return store.rubric[lvl.id]&&store.rubric[lvl.id][ri]; });
+  }
+  function canComplete(lvl){
+    if(lvl.type==='checklist') return checklistComplete(lvl);
+    if(lvl.type==='builder') return builderComplete(lvl);
+    if(lvl.type==='boss') return bossComplete(lvl);
+    return false;
+  }
+
+  function render(){
+    sprint.innerHTML='';
+    LEVELS.forEach(function(lvl,i){
+      var locked = i>0 && !isDone(LEVELS[i-1].id);
+      var done = isDone(lvl.id);
+      var card=document.createElement('div');
+      card.className='mod'+(locked?' locked':'')+(done?' done':'');
+      card.setAttribute('data-open','false');
+
+      var head=document.createElement('button');
+      head.type='button'; head.className='mod-head';
+      head.setAttribute('aria-expanded','false');
+      head.disabled=locked;
+      head.innerHTML='<span class="mod-num" aria-hidden="true">'+(done?'✓':lvl.id)+'</span>'+
+        '<span class="mod-main"><span class="mod-name">'+twin(lvl.name)+'</span>'+
+        '<span class="mod-desc">'+twin(lvl.desc)+'</span>'+
+        '<span class="mod-artifact">→ '+twin(lvl.artifact)+'</span>'+
+        '<span class="mod-tags"><span class="tag">'+lvl.type+'</span>'+
+        (done?'<span class="tag shipped">'+twin(T('Shipped ✓','Entregado ✓'))+'</span>':'')+
+        (locked?'<span class="tag lock">'+twin(T('Locked — finish the previous module','Bloqueado — termina el módulo anterior'))+'</span>':'')+
+        '</span></span>'+
+        '<span class="mod-chev" aria-hidden="true">▾</span>';
+
+      var panel=document.createElement('div'); panel.className='mod-panel';
+      buildPanel(panel, lvl);
+
+      head.addEventListener('click',function(){
+        if(locked) return;
+        var open=card.getAttribute('data-open')==='true';
+        card.setAttribute('data-open', open?'false':'true');
+        head.setAttribute('aria-expanded', open?'false':'true');
+      });
+
+      card.appendChild(head); card.appendChild(panel);
+      sprint.appendChild(card);
+    });
+    updateProgress();
+    renderPortfolio();
+  }
+
+  function buildPanel(panel, lvl){
+    if(lvl.type==='checklist'){
+      lvl.groups.forEach(function(g,gi){
+        var grp=document.createElement('div'); grp.className='grp';
+        grp.innerHTML='<div class="grp-label">'+twin(g.label)+'</div>';
+        g.items.forEach(function(it,ii){
+          var row=document.createElement('label'); row.className='step';
+          var cb=document.createElement('input'); cb.type='checkbox';
+          cb.checked=!!(store.checks[lvl.id]&&store.checks[lvl.id][gi+'-'+ii]);
+          cb.addEventListener('change',function(){
+            store.checks[lvl.id]=store.checks[lvl.id]||{}; store.checks[lvl.id][gi+'-'+ii]=cb.checked; save(); syncGate(lvl, panel);
+          });
+          var body=document.createElement('span'); body.className='step-body';
+          body.innerHTML='<span class="step-text">'+twin(it.text)+'</span><span class="step-note">'+twin(it.note)+'</span>';
+          row.appendChild(cb); row.appendChild(body); grp.appendChild(row);
+        });
+        panel.appendChild(grp);
+      });
+      panel.appendChild(buildGate(lvl, panel));
+    } else if(lvl.type==='builder'){
+      lvl.fields.forEach(function(f,fi){
+        var field=document.createElement('div'); field.className='field';
+        field.innerHTML='<div class="field-label">'+twin(f.label)+(f.required?' <span style="color:var(--accent-text)">*</span>':'')+'</div><div class="field-hint">'+twin(f.hint)+'</div>';
+        var ta=document.createElement('textarea');
+        ta.setAttribute('aria-label', f.label.en);
+        ta.value=(store.texts[lvl.id]&&store.texts[lvl.id][fi])||'';
+        ta.addEventListener('input',function(){ store.texts[lvl.id]=store.texts[lvl.id]||{}; store.texts[lvl.id][fi]=ta.value; save(); syncGate(lvl, panel); });
+        field.appendChild(ta);
+        var rb=document.createElement('button'); rb.type='button'; rb.className='reveal-btn'; rb.innerHTML=twin(T('Show model answer','Ver respuesta modelo'));
+        var model=document.createElement('div'); model.className='model'; model.innerHTML=twin(f.model);
+        rb.addEventListener('click',function(){ model.classList.toggle('show'); rb.innerHTML= model.classList.contains('show')?twin(T('Hide model answer','Ocultar respuesta modelo')):twin(T('Show model answer','Ver respuesta modelo')); });
+        field.appendChild(rb); field.appendChild(model);
+        panel.appendChild(field);
+      });
+      panel.appendChild(buildGate(lvl, panel));
+    } else if(lvl.type==='boss'){
+      lvl.questions.forEach(function(qq,qi){
+        var field=document.createElement('div'); field.className='field';
+        field.innerHTML='<div class="field-label">'+twin(qq.q)+'</div>';
+        var ta=document.createElement('textarea'); ta.placeholder='';
+        ta.setAttribute('aria-label', qq.q.en);
+        ta.value=(store.texts[lvl.id]&&store.texts[lvl.id][qi])||'';
+        ta.addEventListener('input',function(){ store.texts[lvl.id]=store.texts[lvl.id]||{}; store.texts[lvl.id][qi]=ta.value; save(); });
+        var hintp=document.createElement('div'); hintp.className='field-hint'; hintp.innerHTML=twin(T('Speak your answer out loud first, then jot the structure here.','Di tu respuesta en voz alta primero, luego anota la estructura aquí.'));
+        field.appendChild(hintp); field.appendChild(ta);
+        var rb=document.createElement('button'); rb.type='button'; rb.className='reveal-btn'; rb.innerHTML=twin(T('Show model structure','Ver estructura modelo'));
+        var model=document.createElement('div'); model.className='model'; model.innerHTML=twin(qq.model);
+        rb.addEventListener('click',function(){ model.classList.toggle('show'); rb.innerHTML= model.classList.contains('show')?twin(T('Hide model structure','Ocultar estructura modelo')):twin(T('Show model structure','Ver estructura modelo')); });
+        field.appendChild(rb); field.appendChild(model);
+        panel.appendChild(field);
+      });
+      var gate=document.createElement('div'); gate.className='gate-block';
+      gate.innerHTML='<h4>'+twin(T('Rehearsal rubric — tick all three to finish','Rúbrica del ensayo — marca las tres para terminar'))+'</h4>';
+      var rub=document.createElement('div'); rub.className='rubric';
+      lvl.rubric.forEach(function(r,ri){
+        var row=document.createElement('label'); row.className='rubric-item';
+        var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!(store.rubric[lvl.id]&&store.rubric[lvl.id][ri]);
+        cb.addEventListener('change',function(){ store.rubric[lvl.id]=store.rubric[lvl.id]||{}; store.rubric[lvl.id][ri]=cb.checked; save(); syncGate(lvl, panel); });
+        var sp=document.createElement('span'); sp.innerHTML=twin(r);
+        row.appendChild(cb); row.appendChild(sp); rub.appendChild(row);
+      });
+      gate.appendChild(rub);
+      var msg=document.createElement('div'); msg.className='gate-msg'; msg.setAttribute('data-gatemsg','');
+      var btn=document.createElement('button'); btn.type='button'; btn.className='complete-btn'; btn.setAttribute('data-complete','');
+      btn.innerHTML=twin(T('Mark rehearsal done','Marcar ensayo como hecho'));
+      btn.addEventListener('click',function(){ if(!canComplete(lvl)) return; store.done[lvl.id]=true; save(); render(); });
+      gate.appendChild(document.createElement('div')).className='';
+      gate.appendChild(msg); gate.appendChild(btn);
+      panel.appendChild(gate);
+      syncGateEl(lvl, gate);
+    }
+  }
+
+  function buildGate(lvl, panel){
+    var gate=document.createElement('div'); gate.className='gate-block';
+    gate.innerHTML='<h4>'+twin(T('Artifact gate — a module completes only with a shareable link','Candado de artefacto — un módulo se completa solo con un enlace compartible'))+'</h4>'+
+      '<div class="field-hint">'+twin(lvl.urlHint)+'</div>';
+    var row=document.createElement('div'); row.className='url-row';
+    var inp=document.createElement('input'); inp.type='url'; inp.className='url-input'; inp.placeholder='https://…';
+    inp.setAttribute('aria-label', 'Shareable artifact link');
+    inp.value=store.urls[lvl.id]||'';
+    var btn=document.createElement('button'); btn.type='button'; btn.className='complete-btn'; btn.setAttribute('data-complete','');
+    btn.innerHTML=twin(T('Mark module complete','Marcar módulo completo'));
+    inp.addEventListener('input',function(){ store.urls[lvl.id]=inp.value; save(); syncGate(lvl, panel); });
+    btn.addEventListener('click',function(){ if(!canComplete(lvl)) return; store.done[lvl.id]=true; save(); render(); });
+    row.appendChild(inp); row.appendChild(btn);
+    gate.appendChild(row);
+    var msg=document.createElement('div'); msg.className='gate-msg'; msg.setAttribute('data-gatemsg','');
+    gate.appendChild(msg);
+    setTimeout(function(){ syncGateEl(lvl, gate); },0);
+    return gate;
+  }
+
+  function syncGate(lvl, panel){ var g=panel.querySelector('.gate-block'); if(g) syncGateEl(lvl, g); updateProgress(); }
+  function syncGateEl(lvl, gate){
+    var btn=gate.querySelector('[data-complete]'); var msg=gate.querySelector('[data-gatemsg]');
+    var ok=canComplete(lvl);
+    if(btn){ btn.classList.toggle('ready', ok); }
+    gate.classList.toggle('ok', ok);
+    if(!msg) return;
+    if(isDone(lvl.id)){ msg.className='gate-msg ok'; msg.innerHTML=twin(T('Shipped. Link saved to your portfolio index below.','Entregado. Enlace guardado en tu índice de portafolio abajo.')); return; }
+    if(ok){ msg.className='gate-msg ok'; msg.innerHTML=twin(T('Ready — everything\'s in. Mark it complete.','Listo — está todo. Márcalo como completo.')); return; }
+    msg.className='gate-msg';
+    if(lvl.type==='boss'){ msg.innerHTML=twin(T('Tick all three rubric checks to finish the rehearsal.','Marca las tres casillas de la rúbrica para terminar el ensayo.')); return; }
+    var needLink=!validUrl(store.urls[lvl.id]);
+    if(lvl.type==='checklist'){
+      var allChecked=true; lvl.groups.forEach(function(g,gi){ g.items.forEach(function(it,ii){ if(!(store.checks[lvl.id]&&store.checks[lvl.id][gi+'-'+ii])) allChecked=false; }); });
+      if(!allChecked && needLink){ msg.innerHTML=twin(T('Tick every step, then paste the shareable link (https://…).','Marca cada paso y luego pega el enlace compartible (https://…).')); }
+      else if(!allChecked){ msg.innerHTML=twin(T('A few steps are still unticked.','Quedan pasos sin marcar.')); }
+      else { msg.innerHTML=twin(T('Needs a shareable link (https://…) before it can complete.','Necesita un enlace compartible (https://…) antes de poder completarse.')); }
+    } else {
+      var reqMissing=false; lvl.fields.forEach(function(f,fi){ if(f.required){ var v=(store.texts[lvl.id]&&store.texts[lvl.id][fi])||''; if(!v.trim()) reqMissing=true; } });
+      if(reqMissing && needLink){ msg.innerHTML=twin(T('Describe your dashboard evidence, then paste the shareable link (https://…).','Describe la evidencia del dashboard y luego pega el enlace compartible (https://…).')); }
+      else if(reqMissing){ msg.innerHTML=twin(T('The required evidence field is still empty.','El campo de evidencia obligatorio sigue vacío.')); }
+      else { msg.innerHTML=twin(T('Needs a shareable link (https://…) before it can complete.','Necesita un enlace compartible (https://…) antes de poder completarse.')); }
+    }
+  }
+
+  function updateProgress(){
+    var n=LEVELS.filter(function(l){ return isDone(l.id); }).length;
+    document.getElementById('pcount').textContent=n;
+    document.getElementById('pfill').style.width=(n/LEVELS.length*100)+'%';
+    var exp=document.getElementById('exportBtn'); if(exp) exp.disabled = n<LEVELS.length;
+    var pane=document.getElementById('pfPanel'); if(pane) pane.classList.toggle('full', n===LEVELS.length);
+  }
+
+  function renderPortfolio(){
+    var list=document.getElementById('pfList'); list.innerHTML='';
+    LEVELS.forEach(function(lvl){
+      var li=document.createElement('li');
+      var done=isDone(lvl.id); var url=store.urls[lvl.id];
+      var mk='<span class="pf-mk'+(done?' on':'')+'">'+(done?'✓':'·')+'</span>';
+      var body;
+      if(lvl.type==='boss'){ body=done?twin(T('Rehearsal complete','Ensayo completo')):'<span class="pf-empty">'+twin(T('not yet rehearsed','aún sin ensayar'))+'</span>'; }
+      else if(done && url){ body='<a class="pf-link" href="'+encodeURI(url)+'" target="_blank" rel="noopener">'+url.replace(/</g,'&lt;')+'</a>'; }
+      else { body='<span class="pf-empty">'+twin(T('not shipped yet','aún no entregado'))+'</span>'; }
+      li.innerHTML=mk+'<span><strong>'+twin(lvl.name)+'</strong><br>'+body+'</span>';
+      list.appendChild(li);
+    });
+  }
+
+  document.getElementById('exportBtn').addEventListener('click',function(){
+    var idx={ artifact:'tooling-sprint-portfolio-index', generated:new Date().toISOString(),
+      artifacts:LEVELS.filter(function(l){return l.type!=='boss';}).map(function(l){ return { module:l.name.en, shippedLink:store.urls[l.id]||null, complete:isDone(l.id) }; }),
+      rehearsal:{ complete:isDone(5) }, shipped:LEVELS.filter(function(l){return isDone(l.id);}).length+'/'+LEVELS.length };
+    var blob=new Blob([JSON.stringify(idx,null,2)],{type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='tooling-sprint-portfolio-index.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    store={ done:{}, checks:{}, texts:{}, urls:{}, rubric:{} }; save(); render();
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>
