@@ -4,185 +4,159 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Live Facilitation &amp; Webinar Design — Ana Eslava Bootcamp</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../shared/oi.css">
 <script src="../../shared/i18n.js" defer></script>
 <style>
-  :root {
-    --ink: #1C1E2E; --canvas: #F7F8FC; --surface: #FFFFFF;
-    --primary: #3B5BD6; --primary-deep: #22307C;
-    --accent: #E8A33D; --muted: #5B5F77; --border: #DDE1EE;
-    --success: #0A7E5B; --success-soft: #E6FAF4;
-    --warn: #9C4B00; --warn-soft: #FFF3E0;
-    --radius: 12px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ink: #E8EAF6; --canvas: #0F1120; --surface: #181B2E;
-      --muted: #9397B0; --border: #2A2D45;
-      --success: #34C98C; --success-soft: rgba(52,201,140,0.12);
-      --warn: #F5A623; --warn-soft: rgba(245,166,35,0.12);
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --ink: #E8EAF6; --canvas: #0F1120; --surface: #181B2E;
-    --muted: #9397B0; --border: #2A2D45;
-    --success: #34C98C; --success-soft: rgba(52,201,140,0.12);
-    --warn: #F5A623; --warn-soft: rgba(245,166,35,0.12);
-    color-scheme: dark;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--canvas); color: var(--ink);
-    font-family: 'Inter', sans-serif; min-height: 100vh;
-  }
-  .header {
-    background: var(--primary-deep); color: #fff;
-    padding: 36px max(16px, env(safe-area-inset-left,0px));
-    padding-right: max(16px, env(safe-area-inset-right,0px));
-  }
-  .header a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.85rem; }
-  .header a:hover { color: #fff; }
-  .tag {
-    display: inline-block; background: var(--accent); color: #1C1E2E;
-    font-size: 0.72rem; font-weight: 600; letter-spacing: .06em;
-    text-transform: uppercase; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px;
-  }
-  h1 { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.6rem,4vw,2.4rem);
-       font-weight: 600; line-height: 1.2; margin-bottom: 8px; }
-  .subtitle { color: rgba(255,255,255,0.75); font-size: 1rem; max-width: 580px; }
-  .meta-row { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 16px; }
-  .meta-pill {
-    background: rgba(255,255,255,0.15); font-size: 0.82rem;
-    padding: 4px 12px; border-radius: 20px;
-  }
-  .main {
-    max-width: 900px; margin: 0 auto;
-    padding: 40px max(16px, env(safe-area-inset-left,0px));
-    padding-right: max(16px, env(safe-area-inset-right,0px));
-  }
-  .module-nav {
-    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px;
-  }
-  .module-btn {
-    padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 500;
-    border: 1.5px solid var(--border); background: var(--surface);
-    color: var(--muted); cursor: pointer; text-decoration: none;
-  }
-  .module-btn.active {
-    background: var(--primary); border-color: var(--primary); color: #fff;
-  }
-  .module-btn.pending {
-    opacity: 0.5; cursor: default; pointer-events: none;
-  }
-  .section { background: var(--surface); border: 1px solid var(--border);
-             border-radius: var(--radius); padding: 28px; margin-bottom: 24px; }
-  .section-label {
-    font-size: 0.72rem; font-weight: 600; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
-  }
-  h2 { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 600;
-       margin-bottom: 12px; text-wrap: balance; }
-  h3 { font-weight: 600; font-size: 1rem; margin-bottom: 8px; margin-top: 16px; }
-  p { line-height: 1.65; color: var(--ink); margin-bottom: 10px; }
-  p:last-child { margin-bottom: 0; }
-  .muted { color: var(--muted); }
-  ul, ol { padding-left: 20px; }
-  li { line-height: 1.65; margin-bottom: 4px; }
-  .callout {
-    border-left: 3px solid var(--primary); padding: 14px 16px;
-    background: rgba(59,91,214,0.07); border-radius: 0 8px 8px 0;
-    margin: 16px 0;
-  }
-  .callout.warn {
-    border-color: var(--warn); background: var(--warn-soft);
-  }
-  .callout.success {
-    border-color: var(--success); background: var(--success-soft);
-  }
-  .callout strong { color: var(--primary); }
-  .callout.warn strong { color: var(--warn); }
-  .callout.success strong { color: var(--success); }
-  .tlo-box {
-    background: rgba(59,91,214,0.07); border: 1px solid rgba(59,91,214,0.25);
-    border-radius: 8px; padding: 16px; margin: 16px 0; font-style: italic;
-    color: var(--primary-deep);
-  }
-  :root[data-theme="dark"] .tlo-box { color: #A5B4FC; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .tlo-box { color: #A5B4FC; }
-  }
-  .time-block {
-    display: grid; gap: 0;
-  }
-  .time-row {
-    display: flex; align-items: flex-start; gap: 12px; padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .time-row:last-child { border-bottom: none; }
-  .time-badge {
-    min-width: 60px; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem;
-    color: var(--muted); padding-top: 2px; white-space: nowrap;
-  }
-  .activity-label {
-    font-size: 0.7rem; font-weight: 600; letter-spacing: .05em;
-    text-transform: uppercase; padding: 1px 6px; border-radius: 3px;
-    margin-right: 6px; white-space: nowrap;
-  }
-  .act-open   { background: rgba(59,91,214,0.12); color: var(--primary); }
-  .act-teach  { background: rgba(52,201,140,0.12); color: var(--success); }
-  .act-apply  { background: rgba(232,163,61,0.15); color: var(--warn); }
-  .act-close  { background: rgba(91,95,119,0.12); color: var(--muted); }
-  .activity-name { font-weight: 500; }
-  .activity-note { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
-  .exercise-card {
-    background: rgba(232,163,61,0.08); border: 1.5px solid rgba(232,163,61,0.3);
-    border-radius: 10px; padding: 20px; margin: 16px 0;
-  }
-  .exercise-title { font-weight: 600; margin-bottom: 8px; }
-  .step-list { list-style: none; padding: 0; counter-reset: steps; }
-  .step-list li {
-    counter-increment: steps; padding: 8px 0 8px 32px; position: relative;
-    border-bottom: 1px solid rgba(232,163,61,0.15);
-  }
-  .step-list li:last-child { border-bottom: none; }
-  .step-list li::before {
-    content: counter(steps); position: absolute; left: 0; top: 8px;
-    width: 22px; height: 22px; background: var(--accent); color: #1C1E2E;
-    border-radius: 50%; font-size: 0.75rem; font-weight: 700;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .gap-row {
-    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
-  }
-  .gap-pill {
-    font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 4px;
-    background: rgba(59,91,214,0.1); color: var(--primary);
-  }
-  .deliverable-box {
-    border: 1.5px dashed var(--accent); border-radius: 10px;
-    padding: 20px; margin: 16px 0;
-  }
-  .deliverable-box h3 { color: var(--warn); margin-top: 0; }
-  .checklist { list-style: none; padding: 0; }
-  .checklist li { padding: 6px 0 6px 28px; position: relative; border-bottom: 1px solid var(--border); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist li::before {
-    content: ""; position: absolute; left: 0; color: var(--muted);
-    font-size: 1rem; top: 5px;
-  }
-  code { font-family: 'IBM Plex Mono', monospace; font-size: 0.85em;
-         background: rgba(59,91,214,0.08); padding: 1px 5px; border-radius: 3px; }
-</style>
-<style>/* OI token remap — applied after local tokens */
-:root{
-  --paper:var(--oi-surface);
-  --panel:var(--oi-surface2);
-  --ink:var(--oi-ink);
-  --ink-soft:var(--oi-muted);
-  --line:var(--oi-line);
+:root {
+  --ink: #1C1E2E; --canvas: #F7F8FC; --surface: #FFFFFF; --surface-alt: #F0F2FA;
+  --line: #E6E8F2; --muted: #5B5F77; --primary: #3B5BD6; --primary-deep: #22307C;
+  --accent: #E8A33D; --accent-text: #9A5B00; --amber-bg: #FBF4E4;
+  --success: #0A7E5B; --success-soft: #E6FAF4; --success-ink: #0A7E5B; --focus-ring: #3B5BD6;
+  --font-display: 'Fraunces', Georgia, serif; --font-body: 'Inter', system-ui, sans-serif; --font-mono: 'IBM Plex Mono', monospace;
+  color-scheme: light;
 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark; --ink:#EEF0F8; --canvas:#0F1120; --surface:#171A2B; --surface-alt:#1E2238;
+  --line:#2A2D44; --muted:#A6ADC8; --primary:#9DB2FF; --primary-deep:#B9C8F6; --accent:#EEC272;
+  --accent-text:#EEC272; --amber-bg:rgba(238,194,114,0.14); --success:#34C98C; --success-soft:rgba(52,201,140,0.12); --success-ink:#5FE0AE; --focus-ring:#9DB2FF;
+}}
+:root[data-theme="dark"] {
+  color-scheme: dark; --ink:#EEF0F8; --canvas:#0F1120; --surface:#171A2B; --surface-alt:#1E2238;
+  --line:#2A2D44; --muted:#A6ADC8; --primary:#9DB2FF; --primary-deep:#B9C8F6; --accent:#EEC272;
+  --accent-text:#EEC272; --amber-bg:rgba(238,194,114,0.14); --success:#34C98C; --success-soft:rgba(52,201,140,0.12); --success-ink:#5FE0AE; --focus-ring:#9DB2FF;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--canvas); }
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+a { color: var(--primary); }
+code { font-family: var(--font-mono); font-size: 0.875em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; }
+ul, ol { padding-left: 20px; } li { line-height: 1.65; margin-bottom: 6px; }
+p { line-height: 1.65; margin-bottom: 10px; } p:last-child { margin-bottom: 0; }
+
+.lesson-hero { background:#22307C; color:#fff; padding:40px max(32px,env(safe-area-inset-left,0px)) 48px; padding-right:max(32px,env(safe-area-inset-right,0px)); }
+.hero-breadcrumb { display:inline-block; color:rgba(255,255,255,0.82); text-decoration:none; font-size:0.85rem; margin-bottom:20px; }
+.hero-breadcrumb:hover { color:#fff; }
+.hero-kicker { display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#F3C06B; margin-bottom:14px; }
+.lesson-hero h1 { font-family:var(--font-display); font-size:clamp(28px,4.5vw,46px); font-weight:700; color:#fff; line-height:1.1; letter-spacing:-0.025em; text-wrap:balance; margin-bottom:16px; max-width:660px; }
+.lesson-hero h1 em { font-style:italic; color:#F3C06B; }
+.hero-desc { font-size:17px; color:rgba(255,255,255,0.88); line-height:1.7; max-width:600px; margin-bottom:28px; }
+.meta-row { display:flex; gap:10px; flex-wrap:wrap; }
+.meta-pill { font-size:12px; font-weight:500; color:#fff; background:rgba(255,255,255,0.16); border-radius:20px; padding:4px 12px; }
+
+.progress-bar { position:sticky; top:0; z-index:30; background:var(--surface); border-bottom:1px solid var(--line); padding:10px max(16px,env(safe-area-inset-left,0px)); display:flex; align-items:center; gap:14px; }
+.progress-track { flex:1; height:8px; background:var(--surface-alt); border-radius:999px; overflow:hidden; border:1px solid var(--line); }
+.progress-fill { height:100%; width:0%; background:var(--primary); border-radius:999px; transition:width .35s ease; }
+.progress-label { font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap; }
+.progress-label b { color:var(--primary-deep); }
+
+.section { max-width:900px; margin:0 auto; padding:52px max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+.section + .section { border-top:1px solid var(--line); }
+.section-kicker { font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-text); margin-bottom:10px; }
+.section h2 { font-family:var(--font-display); font-size:clamp(22px,3vw,32px); font-weight:700; color:var(--primary-deep); letter-spacing:-0.02em; line-height:1.15; text-wrap:balance; margin-bottom:10px; }
+.section-sub { font-size:16px; color:var(--muted); line-height:1.7; max-width:600px; margin-bottom:0; }
+
+.card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:24px 26px; margin-top:22px; }
+.card h3 { font-family:var(--font-display); font-size:1.08rem; font-weight:600; color:var(--primary-deep); margin-bottom:10px; }
+.card h4 { font-weight:600; font-size:0.95rem; margin:16px 0 6px; }
+.phase-label { display:inline-flex; align-items:center; gap:7px; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:6px; margin-bottom:14px; }
+.phase-label.teach { background:rgba(59,91,214,0.1); color:var(--primary); }
+.phase-label.doit  { background:var(--amber-bg); color:var(--accent-text); border:1px solid var(--accent); }
+
+.callout { border-left:3px solid var(--primary); padding:14px 16px; background:rgba(59,91,214,0.07); border-radius:0 8px 8px 0; margin:16px 0; font-size:14px; }
+.callout.success { border-color:var(--success); background:var(--success-soft); }
+.callout.amber { border-color:var(--accent); background:var(--amber-bg); }
+.callout strong { color:var(--primary-deep); font-weight:600; }
+:root[data-theme="dark"] .callout strong { color:var(--primary); }
+.callout.amber strong { color:var(--accent-text); }
+
+.rsvp { list-style:none; padding:0; margin-top:8px; }
+.rsvp li { display:flex; gap:14px; padding:12px 0; border-bottom:1px solid var(--line); }
+.rsvp li:last-child { border-bottom:none; }
+.rsvp .tc { min-width:92px; font-family:var(--font-mono); font-size:12px; color:var(--muted); padding-top:3px; white-space:nowrap; }
+.rsvp .seg { font-weight:700; color:var(--primary-deep); }
+:root[data-theme="dark"] .rsvp .seg { color:var(--primary); }
+.rsvp .note { font-size:13.5px; color:var(--muted); margin-top:2px; }
+
+.gap-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.gap-pill { font-size:12px; font-weight:600; padding:3px 10px; border-radius:6px; background:rgba(59,91,214,0.1); color:var(--primary); }
+:root[data-theme="dark"] .gap-pill { color:var(--primary); }
+
+/* practice engine */
+.practice { background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; padding:22px 24px; margin-top:22px; }
+.practice-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:4px; }
+.practice-status { font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:3px 10px; border-radius:999px; background:var(--surface-alt); color:var(--muted); white-space:nowrap; }
+.practice-status.done { background:var(--success-soft); color:var(--success-ink); }
+.practice-intro { font-size:14px; color:var(--muted); margin:6px 0 4px; }
+.q { padding:16px 0; border-top:1px solid var(--line); } .q:first-of-type { border-top:none; }
+.q-stem { font-size:14.5px; font-weight:600; color:var(--ink); margin-bottom:12px; }
+.q-opts { display:grid; gap:8px; }
+.q-opt { display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left; font-family:inherit; font-size:14px; line-height:1.5; color:var(--ink); background:var(--surface); border:1.5px solid var(--line); border-radius:9px; padding:11px 14px; cursor:pointer; }
+.q-opt:hover:not(:disabled) { border-color:var(--primary); }
+.q-opt:disabled { cursor:default; }
+.q-opt .mk { flex-shrink:0; width:20px; height:20px; border-radius:50%; border:2px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; margin-top:1px; }
+.q-opt.correct { border-color:var(--success); background:var(--success-soft); }
+.q-opt.correct .mk { border-color:var(--success); background:var(--success); color:#fff; }
+.q-opt.wrong { border-color:var(--accent); background:var(--amber-bg); color:var(--accent-text); }
+.q-opt.wrong .mk { border-color:var(--accent); background:var(--accent); color:#1C1E2E; }
+.q-fb { margin-top:10px; font-size:13px; line-height:1.55; padding:10px 12px; border-radius:8px; display:none; }
+.q-fb.show { display:block; }
+.q-fb.ok { background:var(--success-soft); color:var(--ink); border-left:3px solid var(--success); }
+.q-fb.review { background:var(--amber-bg); color:var(--accent-text); border-left:3px solid var(--accent); }
+.q-fb .fbk { font-weight:700; }
+
+.gate { max-width:900px; margin:0 auto 10px; padding:0 max(16px,env(safe-area-inset-left,0px)); }
+.gate-panel { border:1.5px solid var(--line); border-radius:16px; padding:28px; background:var(--surface); }
+.gate-panel.open { border-color:var(--success); background:var(--success-soft); }
+.gate-h { font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--primary-deep); margin-bottom:6px; }
+.gate-sub { font-size:14px; color:var(--muted); margin-bottom:18px; }
+.gate-checks { display:grid; gap:8px; margin-bottom:20px; }
+.gate-check { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--muted); }
+.gate-check .dot { width:22px; height:22px; border-radius:50%; border:2px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; flex-shrink:0; }
+.gate-check.on { color:var(--ink); } .gate-check.on .dot { border-color:var(--success); background:var(--success); color:#fff; }
+.gate-btn { display:inline-flex; align-items:center; gap:8px; font-family:inherit; font-size:15px; font-weight:700; padding:13px 26px; border-radius:11px; border:1.5px solid var(--line); background:var(--surface-alt); color:var(--muted); cursor:not-allowed; }
+.gate-btn.ready { background:var(--primary); border-color:var(--primary); color:#fff; cursor:pointer; }
+:root[data-theme="dark"] .gate-btn.ready { color:#0F1120; }
+.gate-btn.ready:hover { filter:brightness(1.07); }
+.gate-attempts { font-size:12px; color:var(--muted); margin-top:12px; }
+.mastery-badge { display:none; margin-top:18px; padding:16px 18px; border-radius:12px; background:var(--success-soft); border:1px solid var(--success); }
+.mastery-badge.show { display:block; }
+.mastery-badge .mb-h { font-weight:700; color:var(--success-ink); font-size:15px; margin-bottom:6px; }
+.mastery-badge .mb-p { font-size:13px; color:var(--ink); margin-bottom:10px; }
+.gate-actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.ghost-btn { font-family:inherit; font-size:13px; font-weight:600; padding:9px 16px; border-radius:9px; border:1.5px solid var(--line); background:transparent; color:var(--primary); cursor:pointer; text-decoration:none; }
+.ghost-btn:hover { border-color:var(--primary); }
+
+.ext-box { border:1.5px dashed var(--accent); border-radius:12px; padding:20px 22px; margin-top:18px; background:var(--amber-bg); }
+.ext-box h4 { color:var(--accent-text); margin-top:0; margin-bottom:8px; font-size:0.98rem; }
+.ext-box ul { margin:8px 0 0; font-size:14px; }
+.topic-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-top:12px; }
+.topic-card .tt { font-family:var(--font-display); font-weight:600; color:var(--primary-deep); margin-bottom:6px; }
+:root[data-theme="dark"] .topic-card .tt { color:var(--primary); }
+.topic-card .tm { font-size:13.5px; color:var(--muted); }
+
+.page-footer { border-top:1px solid var(--line); padding:40px max(16px,env(safe-area-inset-left,0px)) 56px; padding-right:max(16px,env(safe-area-inset-right,0px)); display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.btn-nav { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; padding:10px 20px; border-radius:10px; text-decoration:none; border:1.5px solid var(--line); background:var(--surface); color:var(--primary); }
+.btn-nav.filled { background:var(--primary); border-color:var(--primary); color:#fff; }
+:root[data-theme="dark"] .btn-nav.filled { color:#0F1120; }
+.btn-nav:hover { opacity:0.9; }
+
+@media (max-width:680px){ .lesson-hero { padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); } }
+
+/* ── oi.css override guard: oi.css applies a{color:primary!important} and recolours headings.
+   These rules keep the navy hero and filled button correct in both themes, whatever oi.css is live. */
+.lesson-hero h1, .lesson-hero h1 a { color:#fff !important; }
+.lesson-hero h1 em { color:#F3C06B !important; }
+.hero-breadcrumb { color:rgba(255,255,255,0.82) !important; }
+.hero-breadcrumb:hover { color:#fff !important; }
+.hero-kicker { color:#F3C06B !important; }
+.hero-desc { color:rgba(255,255,255,0.88) !important; }
+.meta-pill { color:#fff !important; }
+.btn-nav { color:var(--primary) !important; }
+.btn-nav.filled { color:#fff !important; }
+:root[data-theme="dark"] .btn-nav.filled { color:#0F1120 !important; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .btn-nav.filled { color:#0F1120 !important; } }
+#lang-btn { display:none !important; }
 </style>
 
 <style id="portada-css">
@@ -190,40 +164,26 @@
   html[data-lang="es"] .i18n-en{ display:none !important; }
   html:not([data-lang="es"]) .i18n-es{ display:none !important; }
   .oip[hidden]{ display:none !important; }
-  .oip{ position:fixed; inset:0; z-index:1000; overflow:auto;
-    background:var(--canvas, var(--oi-canvas, #F7F8FC));
-    font-family:'Inter', system-ui, -apple-system, sans-serif;
-    display:flex; align-items:flex-start; justify-content:center; padding:56px 24px; }
+  .oip{ position:fixed; inset:0; z-index:1000; overflow:auto; background:var(--canvas,#F7F8FC); font-family:'Inter',system-ui,-apple-system,sans-serif; display:flex; align-items:flex-start; justify-content:center; padding:56px 24px; }
   .oip-inner{ max-width:680px; width:100%; }
-  .oip-kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-    color:var(--primary, var(--oi-primary, #3B5BD6)); margin:0 0 18px; line-height:1.4; }
-  .oip-title{ font-family:'Fraunces','Palatino Linotype',Georgia,serif; font-weight:700;
-    color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.15;
-    font-size:clamp(28px, 5vw, 40px); letter-spacing:-.01em; margin:0 0 18px; }
-  .oip-lead{ color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.6; font-size:17px;
-    max-width:65ch; margin:0 0 22px; }
-  /* the single gold accent on the page: the relevance gate */
-  .oip-gate{ border-left:4px solid var(--accent, var(--oi-accent, #E8A33D));
-    background:color-mix(in srgb, var(--accent, #E8A33D) 8%, transparent);
-    padding:16px 18px; border-radius:0 10px 10px 0; }
-  .oip-a{ font-size:16px; line-height:1.55; color:var(--ink, var(--oi-ink, #1C1E2E)); margin:0; max-width:62ch; }
+  .oip-kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--primary,#3B5BD6); margin:0 0 18px; line-height:1.4; }
+  .oip-title{ font-family:'Fraunces','Palatino Linotype',Georgia,serif; font-weight:700; color:var(--ink,#1C1E2E); line-height:1.15; font-size:clamp(28px,5vw,40px); letter-spacing:-.01em; margin:0 0 18px; }
+  .oip-lead{ color:var(--ink,#1C1E2E); line-height:1.6; font-size:17px; max-width:65ch; margin:0 0 22px; }
+  .oip-gate{ border-left:4px solid var(--accent,#E8A33D); background:var(--amber-bg,#FBF4E4); padding:16px 18px; border-radius:0 10px 10px 0; }
+  .oip-a{ font-size:16px; line-height:1.55; color:var(--ink,#1C1E2E); margin:0; max-width:62ch; }
   .oip-a strong, .oip-lead strong{ font-weight:700; }
-  .oip-meta{ color:var(--muted, var(--oi-muted, #5B5F77)); font-size:13px; line-height:1.6; margin:22px 0; }
+  .oip-meta{ color:var(--muted,#5B5F77); font-size:13px; line-height:1.6; margin:22px 0; }
   .oip-actions{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-  .oip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    min-height:44px; padding:11px 22px; border-radius:10px; font-family:'Inter',sans-serif;
-    font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid transparent; }
-  .oip-btn-primary{ background:var(--oi-primary-btn, #3B5BD6); color:#FFFFFF; border-color:var(--oi-primary-btn, #3B5BD6); }
-  .oip-btn-primary:hover{ filter:brightness(1.07); }
-  .oip-btn-ghost{ background:transparent; color:var(--ink, var(--oi-ink, #1C1E2E));
-    border-color:var(--line, var(--oi-line, #E6E8F2)); }
-  .oip-btn-ghost:hover{ border-color:var(--ink, #1C1E2E); }
-  .oip-btn:focus-visible{ outline:3px solid var(--focus-ring, var(--oi-focus, #3B5BD6)); outline-offset:2px; }
-  @media (max-width:640px){ .oip{ padding:36px 18px; } .oip-lead{ font-size:17px; } }
+  .oip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:11px 22px; border-radius:10px; font-family:'Inter',sans-serif; font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid transparent; }
+  .oip-btn-primary{ background:#3B5BD6; color:#FFFFFF; border-color:#3B5BD6; } .oip-btn-primary:hover{ filter:brightness(1.07); }
+  .oip-btn-ghost{ background:transparent; color:var(--ink,#1C1E2E); border-color:var(--line,#E6E8F2); } .oip-btn-ghost:hover{ border-color:var(--ink,#1C1E2E); }
+  .oip-btn:focus-visible{ outline:3px solid var(--focus-ring,#3B5BD6); outline-offset:2px; }
+  @media (max-width:640px){ .oip{ padding:36px 18px; } }
 </style>
 </head>
 <body>
 <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px">Skip to content</a>
+
 <header class="oi-site-header">
   <div class="oi-brand">
     <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-brand-name">Ana Eslava-Graterol</a>
@@ -231,449 +191,398 @@
   </div>
   <div class="oi-ctrl-row">
     <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-ctrl-btn oi-back-btn" data-i18n="nav-back">Bootcamp</a>
+    <button id="lang-btn" class="oi-ctrl-btn">ES</button>
     <button id="oi-theme-btn" class="oi-ctrl-btn">Light</button>
   </div>
 </header>
-<div class="header">
-  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" data-i18n="breadcrumb">← Bootcamp Hub</a>
-  <div style="margin-top:16px;">
-    <span class="tag" data-i18n="tag">Virtual delivery</span>
-    <h1 data-i18n="page-h1">Live Facilitation &amp; Webinar Design</h1>
-    <p class="subtitle" data-i18n="page-sub">Design and deliver a 30-minute virtual session that becomes a public portfolio artefact.</p>
-    <div class="meta-row">
-      <span class="meta-pill" data-i18n="meta1">3 modules</span>
-      <span class="meta-pill" data-i18n="meta2">~50 min study</span>
-      <span class="meta-pill" data-i18n="meta3">1 recorded deliverable</span>
-      <span class="meta-pill" data-i18n="meta4">Gap confirmed 4× in job market</span>
-    </div>
+
+<div class="lesson-hero">
+  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="hero-breadcrumb" data-i18n="breadcrumb">← Bootcamp Hub</a>
+  <div class="hero-kicker" data-i18n="tag">Practise facilitation design</div>
+  <h1 data-i18n="page-h1">Live Facilitation <em>&amp; Webinar Design</em></h1>
+  <p class="hero-desc" data-i18n="page-sub">The judgments that separate a facilitated session from a read-aloud slide deck — the RSVP scaffold, facilitation vs presentation, engagement that works, and the rules — practised here with feedback until you can design one.</p>
+  <div class="meta-row">
+    <span class="meta-pill" data-i18n="meta1">4 practices with feedback</span>
+    <span class="meta-pill" data-i18n="meta2">~30 min</span>
+    <span class="meta-pill" data-i18n="meta3">Mastery gate</span>
+    <span class="meta-pill" data-i18n="meta4">EN / ES</span>
   </div>
 </div>
 
-<div class="main">
+<div class="progress-bar" role="status" aria-live="polite">
+  <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+  <span class="progress-label"><span data-i18n="prog-label">Mastery</span>: <b id="pcount">0</b>/4</span>
+</div>
 
-  <!-- Module navigation -->
-  <nav class="module-nav" aria-label="Modules">
-    <span class="module-btn active" data-i18n="mod1">Module 1 · Principles</span>
-    <span class="module-btn pending" data-i18n="mod2">Module 2 · Session Design (coming)</span>
-    <span class="module-btn pending" data-i18n="mod3">Module 3 · Record &amp; Publish (coming)</span>
-  </nav>
+<main id="main-content">
 
-  <!-- TLO -->
-  <div class="section" data-i18n-sec="sec-tlo">
-    <div class="section-label">Module 1 · Terminal Learning Objective</div>
-    <h2>From Slide Deck to Learning Experience</h2>
-    <div class="tlo-box">
-      Given a topic from your existing portfolio (MLLDE, accessibility, or change management),
-      design a 30-minute virtual session using the RSVP facilitation scaffold, apply at least
-      two active-learning techniques, and produce a session guide that can be recorded and
-      published — with zero gaps in the core facilitation sequence.
-    </div>
+  <!-- CONTEXT -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="ctx-kicker">Why this matters</p>
+    <h2 data-i18n="ctx-h2">The facilitation gap blocks applications</h2>
+    <p class="section-sub" data-i18n="ctx-sub">Four job postings in your records require live delivery or webinar facilitation. It's an evidence gap, not a skill gap — and one recorded 30-minute session closes it.</p>
     <div class="gap-row">
-      <span class="gap-pill">Live facilitation — confirmed 4× (Nexthink, Intact, Bacardi, Air Canada)</span>
-      <span class="gap-pill">Webinar delivery evidence — hard blocker for European corporate L&D</span>
-      <span class="gap-pill">Public-facing presence — now a hard blocker</span>
+      <span class="gap-pill" data-i18n="ctx-p1">Live facilitation — confirmed 4× (Nexthink, Intact, Bacardi, Air Canada)</span>
+      <span class="gap-pill" data-i18n="ctx-p2">Webinar evidence — hard blocker in European corporate L&amp;D</span>
+      <span class="gap-pill" data-i18n="ctx-p3">Public-facing presence — now a hard blocker</span>
     </div>
-  </div>
-
-  <!-- Why this gap matters -->
-  <div class="section" data-i18n-sec="sec-context">
-    <div class="section-label">Context — why this gap blocks applications</div>
-    <h2>The Facilitation Gap in L&D Job Postings</h2>
-    <p>Four separate job postings in your records cite live delivery or webinar facilitation as either required or strongly preferred:</p>
-    <ul style="margin:12px 0 12px 20px;">
-      <li><strong>Nexthink</strong> — cited "technical content production" in rejection; live demos and webinars are part of the SaaS learning architect role.</li>
-      <li><strong>Intact Financial</strong> — explicitly requires "facilitating corporate workshops"; your gap analysis flags needing one concrete example.</li>
-      <li><strong>Bacardi, Air Canada, Blackbaud</strong> — all expect L&D professionals to deliver vILT (virtual instructor-led training), not just build courses.</li>
-    </ul>
-    <div class="callout">
-      <strong>Key insight:</strong> This is an <em>evidence gap</em>, not a skill gap. You have the instructional knowledge. You have MLLDE as a compelling topic. The gap is that no recorded public session exists. One 30-minute webinar closes it permanently.
+    <div class="callout" style="margin-top:18px;">
+      <strong data-i18n="ctx-cl-l">Key insight:</strong> <span data-i18n="ctx-cl-t">You have the instructional knowledge and MLLDE as a compelling topic. What's missing is a public, recorded session — designed, not improvised. This training rehearses the design judgment; the recording is yours to produce.</span>
     </div>
-  </div>
+  </section>
 
-  <!-- Core concepts -->
-  <div class="section" data-i18n-sec="sec-concepts">
-    <div class="section-label">Core Concepts</div>
-    <h2>Facilitation vs. Presentation: the decisive difference</h2>
-    <p>A <strong>presentation</strong> moves information from the speaker to the audience. A <strong>facilitated session</strong> moves the audience through an experience that changes what they can <em>do</em>. The difference is not confidence or delivery style — it is design.</p>
-
-    <h3>The RSVP scaffold (four required segments)</h3>
-    <div class="time-block">
-      <div class="time-row">
-        <div class="time-badge">0:00–5:00</div>
-        <div>
-          <span class="activity-label act-open">R — Relate</span>
-          <span class="activity-name">Activate prior knowledge</span>
-          <div class="activity-note">Poll, question, or provocative statement. The learner connects this session to something they already know or care about. Never start with logistics.</div>
-        </div>
-      </div>
-      <div class="time-row">
-        <div class="time-badge">5:00–18:00</div>
-        <div>
-          <span class="activity-label act-teach">S — Show</span>
-          <span class="activity-name">The core concept (10–13 min max)</span>
-          <div class="activity-note">One idea, explained clearly. If you need more, break it into two segments with an Apply between them. Rule: no more than 10 consecutive minutes of exposition.</div>
-        </div>
-      </div>
-      <div class="time-row">
-        <div class="time-badge">18:00–25:00</div>
-        <div>
-          <span class="activity-label act-apply">V — Verify</span>
-          <span class="activity-name">Participants apply the concept</span>
-          <div class="activity-note">Chat storm, breakout room, quick case, annotate a slide. The facilitator falls silent. Learning happens here, not during the exposition.</div>
-        </div>
-      </div>
-      <div class="time-row">
-        <div class="time-badge">25:00–30:00</div>
-        <div>
-          <span class="activity-label act-close">P — Pull Forward</span>
-          <span class="activity-name">Transfer bridge + call to action</span>
-          <div class="activity-note">What will they do differently on Monday? Name it. Give one resource. The session ends with a decision, not a summary slide.</div>
-        </div>
+  <!-- LEARN: facilitation vs presentation + RSVP -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="rsvp-kicker">Core concept · the RSVP scaffold</p>
+    <h2 data-i18n="rsvp-h2">Facilitation vs presentation — by design</h2>
+    <p class="section-sub" data-i18n="rsvp-sub">A presentation moves information from speaker to audience. A facilitated session moves the audience through an experience that changes what they can do. The difference is design — four required segments.</p>
+    <div class="card">
+      <span class="phase-label teach" data-i18n="ph-learn1">Learn</span>
+      <ul class="rsvp">
+        <li><div class="tc">0:00–5:00</div><div><span class="seg" data-i18n="rsvp-r">R — Relate</span><div class="note" data-i18n="rsvp-rn">Activate prior knowledge — a poll or provocative question. Never start with logistics.</div></div></li>
+        <li><div class="tc">5:00–18:00</div><div><span class="seg" data-i18n="rsvp-s">S — Show</span><div class="note" data-i18n="rsvp-sn">One idea, explained clearly. No more than ~10 consecutive minutes of exposition.</div></div></li>
+        <li><div class="tc">18:00–25:00</div><div><span class="seg" data-i18n="rsvp-v">V — Verify</span><div class="note" data-i18n="rsvp-vn">Participants apply the concept — chat storm, breakout, annotate. The facilitator falls silent. Learning happens here.</div></div></li>
+        <li><div class="tc">25:00–30:00</div><div><span class="seg" data-i18n="rsvp-p">P — Pull Forward</span><div class="note" data-i18n="rsvp-pn">Transfer bridge + call to action. What will they do differently Monday? End with a decision, not a summary slide.</div></div></li>
+      </ul>
+      <div class="callout amber" style="margin-top:16px;">
+        <strong data-i18n="rsvp-cl-l">Bloom:</strong> <span data-i18n="rsvp-cl-t">RSVP targets B3 Apply (Verify) over B1 Remember / B2 Understand (Show). A session that only covers B1–B2 is a lecture — and it shows in a recording.</span>
       </div>
     </div>
 
-    <div class="callout" style="margin-top:20px;">
-      <strong>Bloom's level:</strong> RSVP targets B3 Apply (Verify segment) over B1 Remember and B2 Understand (Show segment). A session that only covers B1–B2 is a lecture, not facilitated learning — and it will show in a recording.
+    <div class="practice" id="p1">
+      <div class="practice-head"><span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do1">Do it</span><span class="practice-status" data-i18n="ps1">Not yet cleared</span></div>
+      <p class="practice-intro" data-i18n="p1-intro">Match each job to its RSVP segment. Wrong picks turn amber — read why, then retry. No penalty.</p>
+      <div class="q-host"></div>
     </div>
 
-    <h3>Engagement techniques for virtual delivery</h3>
-    <ul>
-      <li><strong>Chat storm:</strong> ask a question, give 60 seconds for everyone to type (not send yet), then say "send now." Creates simultaneous visible participation.</li>
-      <li><strong>Annotation:</strong> share a diagram and ask participants to circle the most surprising element. Works in Zoom Annotate and Teams Whiteboard.</li>
-      <li><strong>Breakout rooms (2-person, 4 min):</strong> the smallest possible group eliminates social loafing. Use for the Verify segment.</li>
-      <li><strong>Warm/cold call with choice:</strong> "Who wants to share?" then 3-second pause, then name someone specifically — but offer an exit ("or you can pass"). Maintains energy without humiliating.</li>
-      <li><strong>Running chat transcript as a whiteboard:</strong> paste key points into the chat as you teach; participants see, can scroll back, and reference it after.</li>
-    </ul>
-
-    <div class="callout warn">
-      <strong>Avoid:</strong> rhetorical questions ("doesn't that make sense?"), reading slides aloud, turning off camera to share screen, 15-minute Zoom polls with no debrief. Each of these signals you are presenting, not facilitating.
+    <div class="practice" id="p2">
+      <div class="practice-head"><span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do2">Do it</span><span class="practice-status" data-i18n="ps2">Not yet cleared</span></div>
+      <p class="practice-intro" data-i18n="p2-intro">For each move, decide: is it facilitation or presentation?</p>
+      <div class="q-host"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- Topic selection for the deliverable -->
-  <div class="section" data-i18n-sec="sec-topics">
-    <div class="section-label">Module 1 — Practical Exercise</div>
-    <h2>Choose your 30-minute webinar topic</h2>
-    <p>Three candidate topics from your portfolio — all have strong evidence, a clear B3+ outcome, and an audience that hiring managers will recognise:</p>
+  <!-- LEARN: techniques + avoid -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="tech-kicker">Engagement · virtual delivery</p>
+    <h2 data-i18n="tech-h2">Techniques that engage — and the tells that don't</h2>
+    <p class="section-sub" data-i18n="tech-sub">In the Verify segment the facilitator goes quiet and the participants work. These are the moves that make that happen — and the habits that quietly turn a session back into a lecture.</p>
+    <div class="card">
+      <span class="phase-label teach" data-i18n="ph-learn2">Learn</span>
+      <h4 data-i18n="tech-good-h">Engagement techniques</h4>
+      <ul style="font-size:14px;">
+        <li data-i18n="tech-g1"><strong>Chat storm:</strong> ask a question, give 60s for everyone to type (not send), then "send now" — simultaneous visible participation.</li>
+        <li data-i18n="tech-g2"><strong>Annotation:</strong> share a diagram, ask participants to circle the most surprising element.</li>
+        <li data-i18n="tech-g3"><strong>2-person breakout, 4 min:</strong> the smallest group kills social loafing — use it for Verify.</li>
+        <li data-i18n="tech-g4"><strong>Warm/cold call with an exit:</strong> "Who wants to share?", pause, then name someone — but offer "or you can pass".</li>
+      </ul>
+      <div class="callout amber" style="margin-top:14px;">
+        <strong data-i18n="tech-avoid-l">Avoid:</strong> <span data-i18n="tech-avoid-t">rhetorical questions ("doesn't that make sense?"), reading slides aloud, camera off to share screen, 15-minute polls with no debrief. Each one signals presenting, not facilitating.</span>
+      </div>
+    </div>
 
-    <div class="exercise-card">
-      <div class="exercise-title"> Topic A (Recommended): MLLDE — What "Measure, Not Decide" means for L&D teams</div>
-      <p class="muted" style="margin-bottom:10px; font-size:0.9rem;">
-        Audience: instructional designers and L&D managers. Outcome: given a client brief, participants can identify where CEFR measurement replaces subjective teacher judgment with an xAPI-traceable signal.
-      </p>
+    <div class="practice" id="p3">
+      <div class="practice-head"><span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do3">Do it</span><span class="practice-status" data-i18n="ps3">Not yet cleared</span></div>
+      <p class="practice-intro" data-i18n="p3-intro">Pick the real engagement technique in each set.</p>
+      <div class="q-host"></div>
+    </div>
+  </section>
+
+  <!-- LEARN: the rules -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="rules-kicker">The rules</p>
+    <h2 data-i18n="rules-h2">The non-negotiables of a facilitated session</h2>
+    <p class="section-sub" data-i18n="rules-sub">Four numbers and principles decide whether a recording reads as facilitation or as a talking-head slide deck.</p>
+    <div class="practice" id="p4">
+      <div class="practice-head"><span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do4">Do it</span><span class="practice-status" data-i18n="ps4">Not yet cleared</span></div>
+      <p class="practice-intro" data-i18n="p4-intro">Three decisions. Pick the one that matches the facilitation rule.</p>
+      <div class="q-host"></div>
+    </div>
+  </section>
+
+  <!-- MASTERY GATE -->
+  <section class="gate">
+    <div class="gate-panel" id="gatePanel">
+      <div class="gate-h" data-i18n="gate-h">Mastery gate</div>
+      <p class="gate-sub" data-i18n="gate-sub">Completing is not passing. This gate opens only when your facilitation judgment is right in all four practices. Retry as often as you need — no penalty.</p>
+      <div class="gate-checks" id="gateChecks"></div>
+      <button class="gate-btn" id="gateBtn" type="button" aria-disabled="true" disabled><span data-i18n="gate-btn-wait">Pass the four practices to unlock</span></button>
+      <p class="gate-attempts" data-i18n="gate-attempts">Attempts are logged but never counted against you.</p>
+      <div class="mastery-badge" id="masteryBadge" role="status" aria-live="polite">
+        <div class="mb-h" data-i18n="mb-h">✓ Mastery reached — you can design a facilitated session</div>
+        <p class="mb-p" data-i18n="mb-p">This proves Kirkpatrick Level 2 (learning): you can sequence RSVP, tell facilitation from presentation, choose engagement that works, and apply the rules. The recorded 30-minute session and its Session Guide — below — are the portfolio deliverable you produce and record in your own tools.</p>
+        <div class="gate-actions">
+          <button class="ghost-btn" id="exportBtn" type="button" data-i18n="mb-export">⭳ Download my results (JSON)</button>
+          <a class="ghost-btn" href="https://profeanaeslavaedtech.github.io/portofolio/" data-i18n="mb-portfolio">Portfolio →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFLINE DELIVERABLE -->
+  <section class="section" style="padding-top:34px;">
+    <p class="section-kicker" data-i18n="ext-kicker">Portfolio deliverable · off-screen</p>
+    <h2 data-i18n="ext-h2">Design, record and publish your 30-minute session</h2>
+    <p class="section-sub" data-i18n="ext-sub">A webpage can test your judgment; the artefact that closes the gap is a real recorded session. Produce the Session Guide, then record it in your own tools.</p>
+    <div class="ext-box">
+      <h4 data-i18n="ext-box-h">Session Guide — produce this, then record:</h4>
       <ul>
-        <li>Directly answers the "public-facing presence" hard blocker</li>
-        <li>Demonstrates agentic AI governance (AI Act alignment)</li>
-        <li>Differentiates Ana as the MLLDE author — no other applicant can run this session</li>
-        <li>MLLDE © Ana Eslava-Graterol. Copyright registration in progress.</li>
+        <li data-i18n="ext1"><strong>Title &amp; audience</strong> — one sentence: who, and what they'll be able to do.</li>
+        <li data-i18n="ext2"><strong>TLO (Mager ABCD)</strong> — given [condition], [observable verb] [task] [criterion]; B3 Apply minimum.</li>
+        <li data-i18n="ext3"><strong>RSVP sequence</strong> — four segments with timecodes, and the engagement technique + exact prompt for Verify.</li>
+        <li data-i18n="ext4"><strong>Transfer bridge</strong> — the one sentence that ends the session; 8–12 slides max; tech setup (Zoom/Teams/OBS, camera on).</li>
       </ul>
     </div>
-
-    <div class="exercise-card">
-      <div class="exercise-title"> Topic B: Accessibility in eLearning — WCAG 2.1 AA in 30 Minutes</div>
-      <p class="muted" style="margin-bottom:10px; font-size:0.9rem;">
-        Audience: instructional designers. Outcome: given a Storyline slide, participants can identify the three most common WCAG 2.1 AA failures and correct them.
-      </p>
-      <ul>
-        <li>Covers European Accessibility Act (EAA) mandate — immediately relevant to European corporate L&D</li>
-        <li>Topic that every hiring panel understands without prior context</li>
-        <li>Pairs directly with AWJ evidence</li>
-      </ul>
+    <h3 style="font-family:var(--font-display);color:var(--primary-deep);margin:22px 0 4px;font-size:1.05rem;" data-i18n="topics-h">Three topics ready to record</h3>
+    <div class="topic-card"><div class="tt" data-i18n="topicA-t">A (recommended) · MLLDE — what "Measure, Not Decide" means for L&amp;D</div><div class="tm" data-i18n="topicA-m">Audience: IDs and L&amp;D managers. Outcome: given a client brief, identify where CEFR measurement replaces subjective judgment with an xAPI-traceable signal. Differentiates you as the MLLDE author. MLLDE © Ana Eslava-Graterol; copyright registration in progress.</div></div>
+    <div class="topic-card"><div class="tt" data-i18n="topicB-t">B · Accessibility in eLearning — WCAG 2.1 AA in 30 minutes</div><div class="tm" data-i18n="topicB-m">Audience: IDs. Outcome: given a Storyline slide, identify the three most common WCAG 2.1 AA failures and correct them. Covers the European Accessibility Act; pairs with AWJ.</div></div>
+    <div class="topic-card"><div class="tt" data-i18n="topicC-t">C · xAPI beyond completion rates — what you can measure and why</div><div class="tm" data-i18n="topicC-m">Audience: L&amp;D managers and LMS admins. Outcome: design one L3 on-the-job xAPI statement for a process you own. Closes the "measurement beyond completion" gap.</div></div>
+    <div class="callout amber" style="margin-top:18px;">
+      <strong data-i18n="ext-honest-l">Why it's off-screen:</strong> <span data-i18n="ext-honest-t">A page can't run your live webinar or record you facilitating. The honest design verifies the judgment here; the recorded session — the thing hiring panels ask for — is produced and published by you.</span>
     </div>
+    <p class="section-sub" style="margin-top:16px;font-size:13.5px;" data-i18n="ext-note">A production &amp; recording walkthrough (slides in Ocean Ink, OBS/Zoom workflow) is planned as a follow-up and is not built yet.</p>
+  </section>
 
-    <div class="exercise-card">
-      <div class="exercise-title"> Topic C: xAPI Beyond Completion Rates — What You Can Measure and Why It Matters</div>
-      <p class="muted" style="margin-bottom:10px; font-size:0.9rem;">
-        Audience: L&D managers and LMS administrators. Outcome: participants can design one L3 on-the-job xAPI statement for a process they own.
-      </p>
-      <ul>
-        <li>Closes the "measurement beyond completion rates" gap (confirmed 4×)</li>
-        <li>Demonstrates LRS / xAPI Lab tool fluency</li>
-        <li>Short, concrete — appropriate for a 30-min slot</li>
-      </ul>
-    </div>
-  </div>
+</main>
 
-  <!-- Deliverable spec -->
-  <div class="section" data-i18n-sec="sec-deliverable">
-    <div class="section-label">Module 1 Output</div>
-    <h2>Session Guide — the artefact for Module 2</h2>
-    <p>Before you open your screen-recording software, you need one document. This is what Module 2 will build from.</p>
+<footer class="page-footer">
+  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="btn-nav" data-i18n="footer-back">← Bootcamp</a>
+  <a href="https://profeanaeslavaedtech.github.io/portofolio/" class="btn-nav filled" data-i18n="footer-portfolio">Portfolio →</a>
+</footer>
 
-    <div class="deliverable-box">
-      <h3> Session Guide — template</h3>
-      <ul class="checklist">
-        <li><strong>Title &amp; audience</strong> — one sentence: who is this for and what will they be able to do?</li>
-        <li><strong>TLO (Mager ABCD)</strong> — given [condition], [observable verb] [task] [criterion]</li>
-        <li><strong>Bloom level</strong> — B3 Apply minimum; explain why</li>
-        <li><strong>RSVP sequence</strong> — four segments with timecodes and what happens in each</li>
-        <li><strong>Engagement technique for Verify segment</strong> — name the technique and the exact prompt you will give participants</li>
-        <li><strong>Transfer bridge</strong> — the one sentence that ends the session</li>
-        <li><strong>Slide count estimate</strong> — target 8–12 slides maximum</li>
-        <li><strong>Tech setup</strong> — Zoom, Teams, or OBS; camera on; microphone check</li>
-      </ul>
-    </div>
-
-    <div class="callout success">
-      <strong>Next step — Module 2:</strong> You will take this Session Guide and build the slides using the Ocean Ink design system, then record using OBS or Zoom's built-in recorder. Module 2 covers the production checklist and the recording workflow.
-    </div>
-  </div>
-
-  <!-- Knowledge check -->
-  <div class="section" data-i18n-sec="sec-knowledge">
-    <div class="section-label">Knowledge Check</div>
-    <h2>Three questions before moving to Module 2</h2>
-    <ol style="line-height:2;">
-      <li>Name the four segments of the RSVP scaffold in order.</li>
-      <li>What is the maximum number of consecutive minutes of exposition before you need an Apply activity?</li>
-      <li>What is the difference between a rhetorical question and an engagement technique? Give one example of each.</li>
-    </ol>
-    <div class="callout" style="margin-top:16px;">
-      If you can answer all three without scrolling up, your B2 comprehension is solid. Module 2 moves to B3: you will apply the scaffold to your chosen topic.
-    </div>
-  </div>
-
-</div>
 <script>
 window.PAGE_I18N = {
   en: {
-    'brand-role': 'LXD · LQA · AI Governance',
-    'nav-back': 'Bootcamp',
-    'breadcrumb': '← Bootcamp Hub',
-    'tag': 'Virtual delivery',
-    'page-h1': 'Live Facilitation &amp; Webinar Design',
-    'page-sub': 'Design and deliver a 30-minute virtual session that becomes a public portfolio artefact.',
-    'meta1': '3 modules', 'meta2': '~50 min study',
-    'meta3': '1 recorded deliverable', 'meta4': 'Gap confirmed 4× in job market',
-    'mod1': 'Module 1 · Principles',
-    'mod2': 'Module 2 · Session Design (coming)',
-    'mod3': 'Module 3 · Record &amp; Publish (coming)'
+    'brand-role':'LXD · LQA · AI Governance','nav-back':'Bootcamp','breadcrumb':'← Bootcamp Hub',
+    'tag':'Practise facilitation design','page-h1':'Live Facilitation <em>&amp; Webinar Design</em>',
+    'page-sub':'The judgments that separate a facilitated session from a read-aloud slide deck — the RSVP scaffold, facilitation vs presentation, engagement that works, and the rules — practised here with feedback until you can design one.',
+    'meta1':'4 practices with feedback','meta2':'~30 min','meta3':'Mastery gate','meta4':'EN / ES','prog-label':'Mastery',
+    'ctx-kicker':'Why this matters','ctx-h2':'The facilitation gap blocks applications',
+    'ctx-sub':'Four job postings in your records require live delivery or webinar facilitation. It\'s an evidence gap, not a skill gap — and one recorded 30-minute session closes it.',
+    'ctx-p1':'Live facilitation — confirmed 4× (Nexthink, Intact, Bacardi, Air Canada)','ctx-p2':'Webinar evidence — hard blocker in European corporate L&D','ctx-p3':'Public-facing presence — now a hard blocker',
+    'ctx-cl-l':'Key insight:','ctx-cl-t':'You have the instructional knowledge and MLLDE as a compelling topic. What\'s missing is a public, recorded session — designed, not improvised. This training rehearses the design judgment; the recording is yours to produce.',
+    'rsvp-kicker':'Core concept · the RSVP scaffold','rsvp-h2':'Facilitation vs presentation — by design',
+    'rsvp-sub':'A presentation moves information from speaker to audience. A facilitated session moves the audience through an experience that changes what they can do. The difference is design — four required segments.',
+    'ph-learn1':'Learn','rsvp-r':'R — Relate','rsvp-rn':'Activate prior knowledge — a poll or provocative question. Never start with logistics.',
+    'rsvp-s':'S — Show','rsvp-sn':'One idea, explained clearly. No more than ~10 consecutive minutes of exposition.',
+    'rsvp-v':'V — Verify','rsvp-vn':'Participants apply the concept — chat storm, breakout, annotate. The facilitator falls silent. Learning happens here.',
+    'rsvp-p':'P — Pull Forward','rsvp-pn':'Transfer bridge + call to action. What will they do differently Monday? End with a decision, not a summary slide.',
+    'rsvp-cl-l':'Bloom:','rsvp-cl-t':'RSVP targets B3 Apply (Verify) over B1 Remember / B2 Understand (Show). A session that only covers B1–B2 is a lecture — and it shows in a recording.',
+    'ph-do1':'Do it','ps1':'Not yet cleared','p1-intro':'Match each job to its RSVP segment. Wrong picks turn amber — read why, then retry. No penalty.',
+    'ph-do2':'Do it','ps2':'Not yet cleared','p2-intro':'For each move, decide: is it facilitation or presentation?',
+    'tech-kicker':'Engagement · virtual delivery','tech-h2':'Techniques that engage — and the tells that don\'t',
+    'tech-sub':'In the Verify segment the facilitator goes quiet and the participants work. These are the moves that make that happen — and the habits that quietly turn a session back into a lecture.',
+    'ph-learn2':'Learn','tech-good-h':'Engagement techniques',
+    'tech-g1':'<strong>Chat storm:</strong> ask a question, give 60s for everyone to type (not send), then "send now" — simultaneous visible participation.',
+    'tech-g2':'<strong>Annotation:</strong> share a diagram, ask participants to circle the most surprising element.',
+    'tech-g3':'<strong>2-person breakout, 4 min:</strong> the smallest group kills social loafing — use it for Verify.',
+    'tech-g4':'<strong>Warm/cold call with an exit:</strong> "Who wants to share?", pause, then name someone — but offer "or you can pass".',
+    'tech-avoid-l':'Avoid:','tech-avoid-t':'rhetorical questions ("doesn\'t that make sense?"), reading slides aloud, camera off to share screen, 15-minute polls with no debrief. Each one signals presenting, not facilitating.',
+    'ph-do3':'Do it','ps3':'Not yet cleared','p3-intro':'Pick the real engagement technique in each set.',
+    'rules-kicker':'The rules','rules-h2':'The non-negotiables of a facilitated session','rules-sub':'Four numbers and principles decide whether a recording reads as facilitation or as a talking-head slide deck.',
+    'ph-do4':'Do it','ps4':'Not yet cleared','p4-intro':'Three decisions. Pick the one that matches the facilitation rule.',
+    'gate-h':'Mastery gate','gate-sub':'Completing is not passing. This gate opens only when your facilitation judgment is right in all four practices. Retry as often as you need — no penalty.',
+    'gate-btn-wait':'Pass the four practices to unlock','gate-attempts':'Attempts are logged but never counted against you.',
+    'mb-h':'✓ Mastery reached — you can design a facilitated session',
+    'mb-p':'This proves Kirkpatrick Level 2 (learning): you can sequence RSVP, tell facilitation from presentation, choose engagement that works, and apply the rules. The recorded 30-minute session and its Session Guide — below — are the portfolio deliverable you produce and record in your own tools.',
+    'mb-export':'⭳ Download my results (JSON)','mb-portfolio':'Portfolio →',
+    'ext-kicker':'Portfolio deliverable · off-screen','ext-h2':'Design, record and publish your 30-minute session',
+    'ext-sub':'A webpage can test your judgment; the artefact that closes the gap is a real recorded session. Produce the Session Guide, then record it in your own tools.',
+    'ext-box-h':'Session Guide — produce this, then record:',
+    'ext1':'<strong>Title &amp; audience</strong> — one sentence: who, and what they\'ll be able to do.',
+    'ext2':'<strong>TLO (Mager ABCD)</strong> — given [condition], [observable verb] [task] [criterion]; B3 Apply minimum.',
+    'ext3':'<strong>RSVP sequence</strong> — four segments with timecodes, and the engagement technique + exact prompt for Verify.',
+    'ext4':'<strong>Transfer bridge</strong> — the one sentence that ends the session; 8–12 slides max; tech setup (Zoom/Teams/OBS, camera on).',
+    'topics-h':'Three topics ready to record',
+    'topicA-t':'A (recommended) · MLLDE — what "Measure, Not Decide" means for L&D','topicA-m':'Audience: IDs and L&D managers. Outcome: given a client brief, identify where CEFR measurement replaces subjective judgment with an xAPI-traceable signal. Differentiates you as the MLLDE author. MLLDE © Ana Eslava-Graterol; copyright registration in progress.',
+    'topicB-t':'B · Accessibility in eLearning — WCAG 2.1 AA in 30 minutes','topicB-m':'Audience: IDs. Outcome: given a Storyline slide, identify the three most common WCAG 2.1 AA failures and correct them. Covers the European Accessibility Act; pairs with AWJ.',
+    'topicC-t':'C · xAPI beyond completion rates — what you can measure and why','topicC-m':'Audience: L&D managers and LMS admins. Outcome: design one L3 on-the-job xAPI statement for a process you own. Closes the "measurement beyond completion" gap.',
+    'ext-honest-l':'Why it\'s off-screen:','ext-honest-t':'A page can\'t run your live webinar or record you facilitating. The honest design verifies the judgment here; the recorded session — the thing hiring panels ask for — is produced and published by you.',
+    'ext-note':'A production & recording walkthrough (slides in Ocean Ink, OBS/Zoom workflow) is planned as a follow-up and is not built yet.',
+    'footer-back':'← Bootcamp','footer-portfolio':'Portfolio →'
   },
   es: {
-    'brand-role': 'LXD · LQA · Gobernanza de IA',
-    'nav-back': 'Bootcamp',
-    'breadcrumb': '← Centro del Bootcamp',
-    'tag': 'Entrega virtual',
-    'page-h1': 'Facilitación en Vivo y Diseño de Webinars',
-    'page-sub': 'Diseña y facilita una sesión virtual de 30 minutos que se convierte en un artefacto de portafolio público.',
-    'meta1': '3 módulos', 'meta2': '~50 min de estudio',
-    'meta3': '1 entregable grabado', 'meta4': 'Brecha confirmada 4× en el mercado',
-    'mod1': 'Módulo 1 · Principios',
-    'mod2': 'Módulo 2 · Diseño de sesión (próximamente)',
-    'mod3': 'Módulo 3 · Grabar y publicar (próximamente)'
+    'brand-role':'LXD · LQA · Gobernanza de IA','nav-back':'Bootcamp','breadcrumb':'← Centro del Bootcamp',
+    'tag':'Practica el diseño de facilitación','page-h1':'Facilitación en Vivo <em>y Diseño de Webinars</em>',
+    'page-sub':'Los criterios que separan una sesión facilitada de un PPT leído en voz alta — el esquema RSVP, facilitación vs presentación, participación que funciona, y las reglas — practicados aquí con feedback hasta que sepas diseñar una.',
+    'meta1':'4 prácticas con feedback','meta2':'~30 min','meta3':'Candado de dominio','meta4':'EN / ES','prog-label':'Dominio',
+    'ctx-kicker':'Por qué importa','ctx-h2':'La brecha de facilitación bloquea candidaturas',
+    'ctx-sub':'Cuatro ofertas en tus registros exigen entrega en vivo o facilitación de webinars. Es una brecha de evidencia, no de habilidad — y una sesión grabada de 30 minutos la cierra.',
+    'ctx-p1':'Facilitación en vivo — confirmado 4× (Nexthink, Intact, Bacardi, Air Canada)','ctx-p2':'Evidencia de webinars — bloqueante crítico en el D&F corporativo europeo','ctx-p3':'Presencia pública — ahora un bloqueante crítico',
+    'ctx-cl-l':'Insight clave:','ctx-cl-t':'Tienes el conocimiento instruccional y MLLDE como tema convincente. Lo que falta es una sesión pública grabada — diseñada, no improvisada. Este training ensaya el criterio de diseño; la grabación la produces tú.',
+    'rsvp-kicker':'Concepto central · el esquema RSVP','rsvp-h2':'Facilitación vs presentación — por diseño',
+    'rsvp-sub':'Una presentación mueve información del ponente al público. Una sesión facilitada guía al público por una experiencia que cambia lo que pueden hacer. La diferencia es diseño — cuatro segmentos obligatorios.',
+    'ph-learn1':'Aprende','rsvp-r':'R — Relacionar','rsvp-rn':'Activa el conocimiento previo — una encuesta o pregunta provocadora. Nunca empieces con la logística.',
+    'rsvp-s':'S — Mostrar','rsvp-sn':'Una idea, explicada con claridad. No más de ~10 minutos consecutivos de exposición.',
+    'rsvp-v':'V — Verificar','rsvp-vn':'Los participantes aplican el concepto — tormenta de chat, sala de grupo, anotación. El facilitador calla. El aprendizaje ocurre aquí.',
+    'rsvp-p':'P — Proyectar','rsvp-pn':'Puente de transferencia + llamada a la acción. ¿Qué harán distinto el lunes? Termina con una decisión, no con una diapositiva de resumen.',
+    'rsvp-cl-l':'Bloom:','rsvp-cl-t':'RSVP apunta a B3 Aplicar (Verificar) sobre B1 Recordar / B2 Comprender (Mostrar). Una sesión que solo cubre B1–B2 es una clase — y se nota en la grabación.',
+    'ph-do1':'Hazlo','ps1':'Aún sin superar','p1-intro':'Empareja cada función con su segmento RSVP. Las opciones erróneas se ponen ámbar — lee por qué y reintenta. Sin penalización.',
+    'ph-do2':'Hazlo','ps2':'Aún sin superar','p2-intro':'Para cada acción, decide: ¿es facilitación o presentación?',
+    'tech-kicker':'Participación · entrega virtual','tech-h2':'Técnicas que enganchan — y las señales que no',
+    'tech-sub':'En el segmento Verificar el facilitador calla y los participantes trabajan. Estas son las acciones que lo logran — y los hábitos que silenciosamente convierten la sesión de nuevo en una clase.',
+    'ph-learn2':'Aprende','tech-good-h':'Técnicas de participación',
+    'tech-g1':'<strong>Tormenta de chat:</strong> haz una pregunta, da 60s para que todos escriban (sin enviar), luego "enviad ahora" — participación simultánea y visible.',
+    'tech-g2':'<strong>Anotación:</strong> comparte un diagrama y pide que rodeen el elemento más sorprendente.',
+    'tech-g3':'<strong>Sala de 2 personas, 4 min:</strong> el grupo más pequeño elimina la holgazanería social — úsalo para Verificar.',
+    'tech-g4':'<strong>Llamada cálida/fría con salida:</strong> "¿Quién quiere compartir?", pausa, luego nombra a alguien — pero ofrece "o puedes pasar".',
+    'tech-avoid-l':'Evita:','tech-avoid-t':'preguntas retóricas ("¿no tiene sentido?"), leer diapositivas en voz alta, cámara apagada para compartir pantalla, encuestas de 15 minutos sin debate. Cada una señala que presentas, no que facilitas.',
+    'ph-do3':'Hazlo','ps3':'Aún sin superar','p3-intro':'Elige la técnica de participación real en cada conjunto.',
+    'rules-kicker':'Las reglas','rules-h2':'Los no-negociables de una sesión facilitada','rules-sub':'Cuatro números y principios deciden si una grabación se lee como facilitación o como un PPT con cabeza parlante.',
+    'ph-do4':'Hazlo','ps4':'Aún sin superar','p4-intro':'Tres decisiones. Elige la que cumple la regla de facilitación.',
+    'gate-h':'Candado de dominio','gate-sub':'Completar no es aprobar. Este candado abre solo cuando tu criterio de facilitación es correcto en las cuatro prácticas. Reintenta tantas veces como necesites — sin penalización.',
+    'gate-btn-wait':'Supera las cuatro prácticas para desbloquear','gate-attempts':'Los intentos se registran pero nunca cuentan en tu contra.',
+    'mb-h':'✓ Dominio alcanzado — sabes diseñar una sesión facilitada',
+    'mb-p':'Esto prueba el nivel 2 de Kirkpatrick (aprendizaje): sabes secuenciar RSVP, distinguir facilitación de presentación, elegir participación que funciona y aplicar las reglas. La sesión grabada de 30 minutos y su Guía de Sesión — abajo — son el entregable de portafolio que produces y grabas en tus propias herramientas.',
+    'mb-export':'⭳ Descargar mis resultados (JSON)','mb-portfolio':'Portafolio →',
+    'ext-kicker':'Entregable de portafolio · fuera de pantalla','ext-h2':'Diseña, graba y publica tu sesión de 30 minutos',
+    'ext-sub':'Una página web puede probar tu criterio; el artefacto que cierra la brecha es una sesión grabada real. Produce la Guía de Sesión y grábala en tus propias herramientas.',
+    'ext-box-h':'Guía de Sesión — produce esto y luego graba:',
+    'ext1':'<strong>Título y público</strong> — una frase: para quién y qué podrán hacer.',
+    'ext2':'<strong>OTA (Mager ABCD)</strong> — dado [condición], [verbo observable] [tarea] [criterio]; B3 Aplicar mínimo.',
+    'ext3':'<strong>Secuencia RSVP</strong> — cuatro segmentos con marcas de tiempo, y la técnica de participación + el prompt exacto para Verificar.',
+    'ext4':'<strong>Puente de transferencia</strong> — la frase que cierra la sesión; 8–12 diapositivas máx.; configuración técnica (Zoom/Teams/OBS, cámara encendida).',
+    'topics-h':'Tres temas listos para grabar',
+    'topicA-t':'A (recomendado) · MLLDE — qué significa "Measure, Not Decide" para D&F','topicA-m':'Público: diseñadores instruccionales y responsables de D&F. Resultado: dado un brief de cliente, identificar dónde la medición CEFR reemplaza el juicio subjetivo con una señal rastreable por xAPI. Te diferencia como autora de MLLDE. MLLDE © Ana Eslava-Graterol; registro de derechos en trámite.',
+    'topicB-t':'B · Accesibilidad en eLearning — WCAG 2.1 AA en 30 minutos','topicB-m':'Público: diseñadores instruccionales. Resultado: dada una diapositiva de Storyline, identificar los tres errores WCAG 2.1 AA más comunes y corregirlos. Cubre la Ley Europea de Accesibilidad; se combina con AWJ.',
+    'topicC-t':'C · xAPI más allá de las tasas de finalización — qué medir y por qué','topicC-m':'Público: responsables de D&F y administradores de LMS. Resultado: diseñar una sentencia xAPI L3 de trabajo real para un proceso propio. Cierra la brecha de "medición más allá de la finalización".',
+    'ext-honest-l':'Por qué va fuera de pantalla:','ext-honest-t':'Una página no puede correr tu webinar en vivo ni grabarte facilitando. El diseño honesto verifica el criterio aquí; la sesión grabada — lo que piden los paneles de selección — la produces y publicas tú.',
+    'ext-note':'Un recorrido de producción y grabación (diapositivas en Ocean Ink, flujo OBS/Zoom) está planificado como continuación y aún no está construido.',
+    'footer-back':'← Bootcamp','footer-portfolio':'Portafolio →'
   }
 };
-</script>
-<!-- Spanish section templates -->
-<template id="sec-tlo-es">
-  <div class="section-label">Módulo 1 · Objetivo Terminal de Aprendizaje</div>
-  <h2>De la Presentación a la Experiencia de Aprendizaje</h2>
-  <div class="tlo-box">
-    Dado un tema de tu portafolio existente (MLLDE, accesibilidad o gestión del cambio),
-    diseña una sesión virtual de 30 minutos usando el andamiaje de facilitación RSVP, aplica al menos
-    dos técnicas de aprendizaje activo y produce una guía de sesión que pueda grabarse y
-    publicarse — sin lagunas en la secuencia de facilitación.
-  </div>
-  <div class="gap-row">
-    <span class="gap-pill">Facilitación en vivo — confirmado 4× (Nexthink, Intact, Bacardi, Air Canada)</span>
-    <span class="gap-pill">Evidencia de entrega de webinars — bloqueante crítico en el D&F corporativo europeo</span>
-    <span class="gap-pill">Presencia pública — ahora un bloqueante crítico</span>
-  </div>
-</template>
-<template id="sec-context-es">
-  <div class="section-label">Contexto — por qué esta brecha bloquea solicitudes</div>
-  <h2>La Brecha de Facilitación en las Ofertas de D&F</h2>
-  <p>Cuatro ofertas de trabajo distintas en tus registros citan la entrega en vivo o la facilitación de webinars como requisito o preferencia:</p>
-  <ul style="margin:12px 0 12px 20px;">
-    <li><strong>Nexthink</strong> — citó "producción de contenido técnico" en el rechazo; las demos y webinars en vivo forman parte del rol de arquitecto de aprendizaje SaaS.</li>
-    <li><strong>Intact Financial</strong> — requiere explícitamente "facilitar talleres corporativos"; tu análisis de brechas señala la necesidad de un ejemplo concreto.</li>
-    <li><strong>Bacardi, Air Canada, Blackbaud</strong> — todos esperan que los profesionales de D&F impartan vILT (formación virtual con instructor), no solo construyan cursos.</li>
-  </ul>
-  <div class="callout">
-    <strong>Insight clave:</strong> Esta es una <em>brecha de evidencia</em>, no una brecha de habilidad. Tienes el conocimiento instruccional. Tienes MLLDE como tema convincente. La brecha está en que no existe ninguna sesión pública grabada. Un webinar de 30 minutos la cierra definitivamente.
-  </div>
-</template>
-<template id="sec-concepts-es">
-  <div class="section-label">Conceptos Clave</div>
-  <h2>Facilitación vs. Presentación: la diferencia decisiva</h2>
-  <p>Una <strong>presentación</strong> mueve información del ponente al público. Una <strong>sesión facilitada</strong> guía al público a través de una experiencia que cambia lo que pueden <em>hacer</em>. La diferencia no es confianza o estilo de entrega — es diseño.</p>
-  <h3>El andamiaje RSVP (cuatro segmentos obligatorios)</h3>
-  <div class="time-block">
-    <div class="time-row">
-      <div class="time-badge">0:00–5:00</div>
-      <div>
-        <span class="activity-label act-open">R — Relacionar</span>
-        <span class="activity-name">Activar conocimiento previo</span>
-        <div class="activity-note">Encuesta, pregunta o declaración provocadora. El aprendiz conecta esta sesión con algo que ya sabe o le importa. Nunca empieces con la logística.</div>
-      </div>
-    </div>
-    <div class="time-row">
-      <div class="time-badge">5:00–18:00</div>
-      <div>
-        <span class="activity-label act-teach">S — Mostrar</span>
-        <span class="activity-name">El concepto central (10–13 min máx.)</span>
-        <div class="activity-note">Una idea, explicada con claridad. Si necesitas más, divídela en dos segmentos con un Verificar entre ellos. Regla: no más de 10 minutos consecutivos de exposición.</div>
-      </div>
-    </div>
-    <div class="time-row">
-      <div class="time-badge">18:00–25:00</div>
-      <div>
-        <span class="activity-label act-apply">V — Verificar</span>
-        <span class="activity-name">Los participantes aplican el concepto</span>
-        <div class="activity-note">Tormenta de chat, sala de grupo, caso rápido, anotación de diapositiva. El facilitador guarda silencio. El aprendizaje ocurre aquí, no durante la exposición.</div>
-      </div>
-    </div>
-    <div class="time-row">
-      <div class="time-badge">25:00–30:00</div>
-      <div>
-        <span class="activity-label act-close">P — Proyectar</span>
-        <span class="activity-name">Puente de transferencia + llamada a la acción</span>
-        <div class="activity-note">¿Qué harán diferente el lunes? Nómbralo. Da un recurso. La sesión termina con una decisión, no con una diapositiva de resumen.</div>
-      </div>
-    </div>
-  </div>
-  <div class="callout" style="margin-top:20px;">
-    <strong>Nivel Bloom:</strong> RSVP apunta a B3 Aplicar (segmento Verificar) sobre B1 Recordar y B2 Comprender (segmento Mostrar). Una sesión que solo cubre B1–B2 es una clase, no aprendizaje facilitado — y se notará en la grabación.
-  </div>
-  <h3>Técnicas de participación para la entrega virtual</h3>
-  <ul>
-    <li><strong>Tormenta de chat:</strong> haz una pregunta, da 60 segundos para que todos escriban (sin enviar aún), luego di "enviad ahora". Crea participación simultánea y visible.</li>
-    <li><strong>Anotación:</strong> comparte un diagrama y pide a los participantes que rodeen el elemento más sorprendente. Funciona con Zoom Annotate y Teams Whiteboard.</li>
-    <li><strong>Salas de grupo (2 personas, 4 min):</strong> el grupo más pequeño posible elimina la holgazanería social. Úsalo para el segmento Verificar.</li>
-    <li><strong>Llamada cálida/fría con elección:</strong> "¿Quién quiere compartir?" luego pausa de 3 segundos, luego nombra a alguien específicamente — pero ofrece una salida ("o puedes pasar"). Mantiene la energía sin humillar.</li>
-    <li><strong>Transcripción del chat como pizarra:</strong> pega puntos clave en el chat mientras enseñas; los participantes los ven, pueden desplazarse atrás y consultarlos después.</li>
-  </ul>
-  <div class="callout warn">
-    <strong>Evita:</strong> preguntas retóricas ("¿no tiene sentido?"), leer diapositivas en voz alta, apagar la cámara para compartir pantalla, encuestas de Zoom de 15 minutos sin debate. Cada uno de estos señala que estás presentando, no facilitando.
-  </div>
-</template>
-<template id="sec-topics-es">
-  <div class="section-label">Módulo 1 — Ejercicio Práctico</div>
-  <h2>Elige el tema de tu webinar de 30 minutos</h2>
-  <p>Tres temas candidatos de tu portafolio — todos tienen evidencia sólida, un resultado B3+ claro y un público que los empleadores reconocerán:</p>
-  <div class="exercise-card">
-    <div class="exercise-title">Tema A (Recomendado): MLLDE — Qué significa "Measure, Not Decide" para los equipos de D&F</div>
-    <p class="muted" style="margin-bottom:10px; font-size:0.9rem;">
-      Público: diseñadores instruccionales y responsables de D&F. Resultado: dado un brief de cliente, los participantes pueden identificar dónde la medición CEFR reemplaza el juicio subjetivo del docente con una señal rastreable por xAPI.
-    </p>
-    <ul>
-      <li>Responde directamente al bloqueante crítico de "presencia pública"</li>
-      <li>Demuestra gobernanza de IA agéntica (alineación con la Ley de IA)</li>
-      <li>Diferencia a Ana como autora de MLLDE — ningún otro candidato puede impartir esta sesión</li>
-      <li>MLLDE © Ana Eslava-Graterol. Copyright registration in progress.</li>
-    </ul>
-  </div>
-  <div class="exercise-card">
-    <div class="exercise-title">Tema B: Accesibilidad en el eLearning — WCAG 2.1 AA en 30 minutos</div>
-    <p class="muted" style="margin-bottom:10px; font-size:0.9rem;">
-      Público: diseñadores instruccionales. Resultado: dada una diapositiva de Storyline, los participantes pueden identificar los tres errores más comunes de WCAG 2.1 AA y corregirlos.
-    </p>
-    <ul>
-      <li>Cubre el mandato de la Ley Europea de Accesibilidad (LEA) — inmediatamente relevante para el D&F corporativo europeo</li>
-      <li>Tema que todo panel de selección comprende sin contexto previo</li>
-      <li>Se combina directamente con la evidencia de AWJ</li>
-    </ul>
-  </div>
-  <div class="exercise-card">
-    <div class="exercise-title">Tema C: xAPI más allá de las tasas de finalización — qué puedes medir y por qué importa</div>
-    <p class="muted" style="margin-bottom:10px; font-size:0.9rem;">
-      Público: responsables de D&F y administradores de LMS. Resultado: los participantes pueden diseñar una sentencia xAPI L3 de trabajo real para un proceso que gestionan.
-    </p>
-    <ul>
-      <li>Cierra la brecha de "medición más allá de las tasas de finalización" (confirmado 4×)</li>
-      <li>Demuestra dominio de LRS / xAPI Lab</li>
-      <li>Breve y concreto — adecuado para un slot de 30 min</li>
-    </ul>
-  </div>
-</template>
-<template id="sec-deliverable-es">
-  <div class="section-label">Resultado del Módulo 1</div>
-  <h2>Guía de Sesión — el artefacto para el Módulo 2</h2>
-  <p>Antes de abrir el software de grabación de pantalla, necesitas un documento. Esto es desde lo que el Módulo 2 construirá.</p>
-  <div class="deliverable-box">
-    <h3>Guía de Sesión — plantilla</h3>
-    <ul class="checklist">
-      <li><strong>Título y público</strong> — una frase: ¿para quién es esto y qué podrán hacer?</li>
-      <li><strong>OTA (Mager ABCD)</strong> — dado [condición], [verbo observable] [tarea] [criterio]</li>
-      <li><strong>Nivel Bloom</strong> — B3 Aplicar mínimo; explica por qué</li>
-      <li><strong>Secuencia RSVP</strong> — cuatro segmentos con marcas de tiempo y qué ocurre en cada uno</li>
-      <li><strong>Técnica de participación para el segmento Verificar</strong> — nombra la técnica y el prompt exacto que darás</li>
-      <li><strong>Puente de transferencia</strong> — la frase que cierra la sesión</li>
-      <li><strong>Número estimado de diapositivas</strong> — objetivo: 8–12 diapositivas máximo</li>
-      <li><strong>Configuración técnica</strong> — Zoom, Teams u OBS; cámara encendida; prueba de micrófono</li>
-    </ul>
-  </div>
-  <div class="callout success">
-    <strong>Siguiente paso — Módulo 2:</strong> Tomarás esta Guía de Sesión y construirás las diapositivas usando el Ocean Ink design system, luego grabarás con OBS o el grabador integrado de Zoom. El Módulo 2 cubre la lista de verificación de producción y el flujo de grabación.
-  </div>
-</template>
-<template id="sec-knowledge-es">
-  <div class="section-label">Verificación de Conocimiento</div>
-  <h2>Tres preguntas antes de pasar al Módulo 2</h2>
-  <ol style="line-height:2;">
-    <li>Nombra los cuatro segmentos del andamiaje RSVP en orden.</li>
-    <li>¿Cuál es el número máximo de minutos consecutivos de exposición antes de necesitar una actividad de Aplicar?</li>
-    <li>¿Cuál es la diferencia entre una pregunta retórica y una técnica de participación? Da un ejemplo de cada una.</li>
-  </ol>
-  <div class="callout" style="margin-top:16px;">
-    Si puedes responder las tres sin desplazarte hacia arriba, tu comprensión B2 es sólida. El Módulo 2 pasa a B3: aplicarás el andamiaje a tu tema elegido.
-  </div>
-</template>
-<script>
-(function(){
-  var btn=document.getElementById('oi-theme-btn');
-  if(!btn)return;
-  var root=document.documentElement;
-  var cycle=['dark','light','system'];
-  var nextLabel={dark:'Light',light:'Auto',system:'Dark'};
-  var saved=localStorage.getItem('oi-theme')||'dark';
-  function apply(t){
-    if(t==='system') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme',t);
-    var ni=(cycle.indexOf(t)+1)%cycle.length;
-    btn.textContent=nextLabel[cycle[ni]];
-    localStorage.setItem('oi-theme',t);
-    saved=t;
-  }
-  apply(saved);
-  btn.addEventListener('click',function(){apply(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
-})();
 </script>
 
 <div id="brgCover" class="oip" role="region" aria-label="Why this training matters" data-pkey="facilitation">
   <div class="oip-inner">
-    <p class="oip-kicker"><span class="i18n-en">Motivation layer · Live Facilitation</span><span class="i18n-es">Capa de motivación · Facilitación en vivo</span></p>
-    <h1 class="oip-title"><span class="i18n-en">A live session is designed before it’s delivered.</span><span class="i18n-es">Una sesión en vivo se diseña antes de darla.</span></h1>
-    <p class="oip-lead"><span class="i18n-en"><strong>From</strong> a portfolio topic, <strong>you’ll learn to structure</strong> a 30-minute virtual session with the RSVP scaffold, <strong>to apply</strong> at least two engagement techniques, and <strong>to produce</strong> a Session Guide ready to record and publish.</span><span class="i18n-es"><strong>A partir de</strong> un tema de tu portafolio, <strong>aprenderás a estructurar</strong> una sesión virtual de 30 minutos con el esquema RSVP, <strong>a aplicar</strong> al menos dos técnicas de participación y <strong>a dejar</strong> una Guía de Sesión lista para grabar y publicar.</span></p>
+    <p class="oip-kicker"><span class="i18n-en">Practice layer · Live Facilitation</span><span class="i18n-es">Capa de práctica · Facilitación en vivo</span></p>
+    <h1 class="oip-title"><span class="i18n-en">A live session is designed before it's delivered.</span><span class="i18n-es">Una sesión en vivo se diseña antes de darla.</span></h1>
+    <p class="oip-lead"><span class="i18n-en">Here you <strong>practise the judgments</strong> that make a session facilitation and not a read-aloud deck — the RSVP scaffold, facilitation vs presentation, engagement that works — with amber feedback and retries, until a <strong>mastery gate</strong> confirms you can design one. The recorded session itself you produce in your own tools.</span><span class="i18n-es">Aquí <strong>practicas los criterios</strong> que hacen que una sesión sea facilitación y no un PPT leído — el esquema RSVP, facilitación vs presentación, participación que funciona — con feedback ámbar y reintentos, hasta que un <strong>candado de dominio</strong> confirma que sabes diseñar una. La sesión grabada la produces en tus propias herramientas.</span></p>
     <div class="oip-gate">
-      <p class="oip-a"><span class="i18n-en"><strong>This training is for you if</strong> you want a facilitation artefact you can show — a session you designed, not a deck you read. If now isn’t your moment, that’s fine.</span><span class="i18n-es"><strong>Este training es para ti si</strong> quieres un artefacto de facilitación que mostrar — una sesión que diseñaste, no un PPT que leíste. Si ahora no es tu momento, no pasa nada.</span></p>
+      <p class="oip-a"><span class="i18n-en"><strong>This training is for you if</strong> you want a facilitation artefact you can show — a session you designed, not a deck you read. If now isn't your moment, that's fine.</span><span class="i18n-es"><strong>Este training es para ti si</strong> quieres un artefacto de facilitación que mostrar — una sesión que diseñaste, no un PPT que leíste. Si ahora no es tu momento, no pasa nada.</span></p>
     </div>
-    <p class="oip-meta"><span class="i18n-en">Module 1 live · 2–3 coming · ~50 min · EN/ES</span><span class="i18n-es">Módulo 1 activo · 2–3 en camino · ~50 min · EN/ES</span></p>
+    <p class="oip-meta"><span class="i18n-en">4 practices · ~30 min · EN/ES · mastery gate</span><span class="i18n-es">4 prácticas · ~30 min · EN/ES · candado de dominio</span></p>
     <div class="oip-actions">
-      <button class="oip-btn oip-btn-primary" type="button" id="brgStart"><span class="i18n-en">Start the training →</span><span class="i18n-es">Empezar la formación →</span></button>
-      <a class="oip-btn oip-btn-ghost" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">I don’t need it</span><span class="i18n-es">No lo necesito</span></a>
+      <button class="oip-btn oip-btn-primary" type="button" id="brgStart"><span class="i18n-en">Start practising →</span><span class="i18n-es">Empezar a practicar →</span></button>
+      <a class="oip-btn oip-btn-ghost" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">I don't need it</span><span class="i18n-es">No lo necesito</span></a>
     </div>
   </div>
 </div>
+
 <script>
+/* theme toggle */
+(function(){
+  var tb=document.getElementById('oi-theme-btn'); if(!tb)return;
+  var root=document.documentElement, cycle=['dark','light','system'], nextLabel={dark:'Light',light:'Auto',system:'Dark'}, saved;
+  try{saved=localStorage.getItem('oi-theme')||'dark';}catch(e){saved='dark';}
+  function applyTheme(t){ if(t==='system')root.removeAttribute('data-theme'); else root.setAttribute('data-theme',t);
+    tb.textContent=nextLabel[cycle[(cycle.indexOf(t)+1)%cycle.length]]; try{localStorage.setItem('oi-theme',t);}catch(e){} saved=t; }
+  applyTheme(saved); tb.addEventListener('click',function(){applyTheme(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
+})();
+</script>
+<script>
+/* cover */
 (function(){
   var c=document.getElementById('brgCover'); if(!c) return;
   var key='portada-seen:'+(c.getAttribute('data-pkey')||location.pathname);
   try{ if(sessionStorage.getItem(key)==='1'){ c.setAttribute('hidden',''); return; } }catch(e){}
-  function go(){
-    c.setAttribute('hidden','');
-    try{ sessionStorage.setItem(key,'1'); }catch(e){}
-    window.scrollTo(0,0);
-    var h=document.querySelector('h1:not(.oip-title)');
-    if(h){ h.setAttribute('tabindex','-1'); h.focus(); }
-    document.removeEventListener('keydown', onKey);
-  }
+  function go(){ c.setAttribute('hidden',''); try{ sessionStorage.setItem(key,'1'); }catch(e){} window.scrollTo(0,0);
+    var h=document.querySelector('h1:not(.oip-title)'); if(h){ h.setAttribute('tabindex','-1'); h.focus(); } document.removeEventListener('keydown', onKey); }
   function onKey(e){ if(e.key==='Escape') go(); }
   var s=document.getElementById('brgStart');
   if(s){ s.addEventListener('click',go); setTimeout(function(){ try{ s.focus(); }catch(e){} },60); }
   document.addEventListener('keydown', onKey);
 })();
 </script>
+<script>
+/* practice engine */
+(function(){
+  var T={ fac:{en:'Facilitation',es:'Facilitación'}, pres:{en:'Presentation',es:'Presentación'},
+    done:{en:'Cleared ✓',es:'Superada ✓'}, pending:{en:'Not yet cleared',es:'Aún sin superar'},
+    good:{en:'Correct.',es:'Correcto.'}, review:{en:'Needs review.',es:'Revisa.'} };
+  function twin(o){ return '<span class="i18n-en">'+o.en+'</span><span class="i18n-es">'+o.es+'</span>'; }
+  var R={en:'R — Relate',es:'R — Relacionar'}, S={en:'S — Show',es:'S — Mostrar'}, V={en:'V — Verify',es:'V — Verificar'}, P={en:'P — Pull Forward',es:'P — Proyectar'};
 
+  var DATA={
+    p1:{ options:[R,S,V,P], items:[
+      { stem:{en:'Participants apply the concept; the facilitator falls silent. Learning happens here.',es:'Los participantes aplican el concepto; el facilitador calla. El aprendizaje ocurre aquí.'}, correct:2, why:{en:'That is Verify — the active-learning core of the session.',es:'Eso es Verificar — el núcleo de aprendizaje activo de la sesión.'} },
+      { stem:{en:'Activate prior knowledge; never start with logistics.',es:'Activar el conocimiento previo; nunca empezar con la logística.'}, correct:0, why:{en:'That is Relate — the opening that connects the topic to the learner.',es:'Eso es Relacionar — la apertura que conecta el tema con el aprendiz.'} },
+      { stem:{en:'One idea explained clearly — no more than ~10 consecutive minutes.',es:'Una idea explicada con claridad — no más de ~10 minutos consecutivos.'}, correct:1, why:{en:'That is Show — bounded exposition, not the whole session.',es:'Eso es Mostrar — exposición acotada, no toda la sesión.'} },
+      { stem:{en:'Transfer bridge + call to action. End with a decision, not a summary slide.',es:'Puente de transferencia + llamada a la acción. Termina con una decisión, no con una diapositiva de resumen.'}, correct:3, why:{en:'That is Pull Forward — the close that drives transfer.',es:'Eso es Proyectar — el cierre que impulsa la transferencia.'} }
+    ]},
+    p2:{ options:[T.fac,T.pres], items:[
+      { stem:{en:'You read your slides aloud, camera off, sharing your screen the whole time.',es:'Lees tus diapositivas en voz alta, cámara apagada, compartiendo pantalla todo el tiempo.'}, correct:1, why:{en:'Information flows one way — presentation.',es:'La información fluye en un solo sentido — presentación.'} },
+      { stem:{en:'You ask a question, give 60 seconds to type, then say "send now".',es:'Haces una pregunta, das 60 segundos para escribir, luego dices "enviad ahora".'}, correct:0, why:{en:'The audience acts — facilitation (chat storm).',es:'El público actúa — facilitación (tormenta de chat).'} },
+      { stem:{en:'You run a 2-person breakout for 4 minutes on a quick case.',es:'Haces una sala de 2 personas durante 4 minutos sobre un caso rápido.'}, correct:0, why:{en:'Participants apply the concept — facilitation.',es:'Los participantes aplican el concepto — facilitación.'} },
+      { stem:{en:'You show 12 slides of content, then ask "doesn\'t that make sense?"',es:'Muestras 12 diapositivas de contenido y luego preguntas "¿no tiene sentido?"'}, correct:1, why:{en:'A rhetorical question is not participation — presentation.',es:'Una pregunta retórica no es participación — presentación.'} }
+    ]},
+    p3:{ items:[
+      { stem:{en:'Which is a real engagement technique?',es:'¿Cuál es una técnica de participación real?'},
+        options:[{en:'"Doesn\'t that make sense?"',es:'"¿No tiene sentido?"'},{en:'Annotate the diagram: circle the most surprising element.',es:'Anotar el diagrama: rodear el elemento más sorprendente.'},{en:'Read the next slide aloud.',es:'Leer la siguiente diapositiva en voz alta.'}], correct:1, why:{en:'Annotation makes every participant act and reveals their thinking.',es:'La anotación hace que cada participante actúe y revela su pensamiento.'} },
+      { stem:{en:'Which is a real engagement technique?',es:'¿Cuál es una técnica de participación real?'},
+        options:[{en:'Paste key points in the chat as you teach, so they can scroll back.',es:'Pegar puntos clave en el chat mientras enseñas, para que puedan releer.'},{en:'A 15-minute poll with no debrief.',es:'Una encuesta de 15 minutos sin debate.'},{en:'Turn the camera off to present.',es:'Apagar la cámara para presentar.'}], correct:0, why:{en:'The running chat transcript gives participants a reference they control.',es:'La transcripción del chat da a los participantes una referencia que ellos controlan.'} },
+      { stem:{en:'Which is a real engagement technique?',es:'¿Cuál es una técnica de participación real?'},
+        options:[{en:'Warm/cold call with an exit ("or you can pass").',es:'Llamada cálida/fría con salida ("o puedes pasar").'},{en:'A rhetorical question.',es:'Una pregunta retórica.'},{en:'A summary slide at the end.',es:'Una diapositiva de resumen al final.'}], correct:0, why:{en:'It invites a real voice while protecting the learner from humiliation.',es:'Invita una voz real protegiendo al aprendiz de la humillación.'} }
+    ]},
+    p4:{ items:[
+      { stem:{en:'Maximum consecutive minutes of exposition before an Apply activity?',es:'¿Máximo de minutos consecutivos de exposición antes de una actividad de Aplicar?'},
+        options:[{en:'5 minutes',es:'5 minutos'},{en:'10 minutes',es:'10 minutos'},{en:'20 minutes',es:'20 minutos'}], correct:1, why:{en:'~10 minutes — past that, attention drops and it becomes a lecture.',es:'~10 minutos — pasado eso, la atención cae y se vuelve una clase.'} },
+      { stem:{en:'RSVP targets which Bloom level as the session\'s real outcome?',es:'¿A qué nivel Bloom apunta RSVP como resultado real de la sesión?'},
+        options:[{en:'B1 — Remember',es:'B1 — Recordar'},{en:'B2 — Understand',es:'B2 — Comprender'},{en:'B3 — Apply',es:'B3 — Aplicar'}], correct:2, why:{en:'B3 Apply, reached in Verify. B1–B2 alone is a lecture.',es:'B3 Aplicar, alcanzado en Verificar. Solo B1–B2 es una clase.'} },
+      { stem:{en:'How should a facilitated session end?',es:'¿Cómo debe terminar una sesión facilitada?'},
+        options:[{en:'With a summary slide.',es:'Con una diapositiva de resumen.'},{en:'With a decision / call to action.',es:'Con una decisión / llamada a la acción.'},{en:'With a Q&A only.',es:'Solo con preguntas y respuestas.'}], correct:1, why:{en:'Pull Forward ends on what they will do differently — a decision.',es:'Proyectar cierra con lo que harán distinto — una decisión.'} }
+    ]}
+  };
+
+  var state={p1:[],p2:[],p3:[],p4:[]}, attempts=0, PR=['p1','p2','p3','p4'];
+  function buildItem(pid,idx,item,options){
+    var q=document.createElement('div'); q.className='q';
+    var stem=document.createElement('div'); stem.className='q-stem'; stem.innerHTML=twin(item.stem); q.appendChild(stem);
+    var opts=document.createElement('div'); opts.className='q-opts';
+    var fb=document.createElement('div'); fb.className='q-fb';
+    options.forEach(function(opt,oi){
+      var b=document.createElement('button'); b.type='button'; b.className='q-opt';
+      b.innerHTML='<span class="mk" aria-hidden="true"></span><span>'+twin(opt)+'</span>';
+      b.addEventListener('click',function(){
+        if(b.classList.contains('correct')) return; attempts++;
+        if(oi===item.correct){ b.classList.add('correct'); b.querySelector('.mk').textContent='✓';
+          Array.prototype.forEach.call(opts.children,function(x){ x.disabled=true; });
+          fb.className='q-fb show ok'; fb.innerHTML='<span class="fbk">'+twin(T.good)+'</span> '+twin(item.why);
+          state[pid][idx]=true; refresh();
+        } else { b.classList.add('wrong'); b.disabled=true; b.querySelector('.mk').textContent='–';
+          fb.className='q-fb show review'; fb.innerHTML='<span class="fbk">'+twin(T.review)+'</span> '+twin(item.why); }
+      });
+      opts.appendChild(b);
+    });
+    q.appendChild(opts); q.appendChild(fb); return q;
+  }
+  PR.forEach(function(pid){ var d=DATA[pid], host=document.querySelector('#'+pid+' .q-host'); if(!host)return;
+    d.items.forEach(function(item,idx){ state[pid][idx]=false; host.appendChild(buildItem(pid,idx,item,d.options?d.options:item.options)); }); });
+
+  var checksHost=document.getElementById('gateChecks');
+  var CL={ p1:{en:'RSVP scaffold',es:'Esquema RSVP'}, p2:{en:'Facilitation vs presentation',es:'Facilitación vs presentación'}, p3:{en:'Engagement techniques',es:'Técnicas de participación'}, p4:{en:'Facilitation rules',es:'Reglas de facilitación'} };
+  PR.forEach(function(pid){ var row=document.createElement('div'); row.className='gate-check'; row.id='gc-'+pid; row.innerHTML='<span class="dot" aria-hidden="true"></span>'+twin(CL[pid]); checksHost.appendChild(row); });
+
+  var gateBtn=document.getElementById('gateBtn'), gatePanel=document.getElementById('gatePanel'), badge=document.getElementById('masteryBadge'), pfill=document.getElementById('pfill'), pcount=document.getElementById('pcount');
+  function cleared(pid){ return state[pid].length>0 && state[pid].every(Boolean); }
+  function refresh(){ var n=0;
+    PR.forEach(function(pid){ var c=cleared(pid); if(c)n++;
+      var st=document.querySelector('#'+pid+' .practice-status'); if(st){ st.classList.toggle('done',c); st.innerHTML=c?twin(T.done):twin(T.pending); }
+      var gc=document.getElementById('gc-'+pid); if(gc) gc.classList.toggle('on',c); });
+    pcount.textContent=n; pfill.style.width=(n/4*100)+'%';
+    if(n===4){ gateBtn.classList.add('ready'); gateBtn.disabled=false; gateBtn.setAttribute('aria-disabled','false'); gateBtn.querySelector('span').innerHTML=twin({en:'Mark training complete',es:'Marcar training como completo'}); }
+  }
+  gateBtn.addEventListener('click',function(){ if(gateBtn.disabled)return; gatePanel.classList.add('open'); badge.classList.add('show');
+    gateBtn.querySelector('span').innerHTML=twin({en:'✓ Completed',es:'✓ Completado'}); badge.setAttribute('tabindex','-1'); try{badge.focus();}catch(e){} });
+  var exportBtn=document.getElementById('exportBtn');
+  if(exportBtn) exportBtn.addEventListener('click',function(){
+    var res={ activity:'live-facilitation', generated:new Date().toISOString(), level:'Kirkpatrick L2 (learning)',
+      practices:PR.map(function(pid){ return {id:pid, items:state[pid].length, cleared:state[pid].filter(Boolean).length}; }), totalAttempts:attempts, mastery:PR.every(cleared) };
+    var blob=new Blob([JSON.stringify(res,null,2)],{type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='facilitation-results.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+  refresh();
+})();
+</script>
 </body>
 </html>
