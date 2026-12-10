@@ -559,6 +559,45 @@ footer a:hover { text-decoration: underline; }
 .mc-when strong { color: var(--ink); display: block; margin-bottom: 2px; font-size: 11px;
   text-transform: uppercase; letter-spacing: 0.08em; font-family: 'IBM Plex Mono', monospace; }
 .mc-when + .mc-when { margin-top: 10px; border-top: none; padding-top: 0; }
+
+/* ── Training cards (model-aware, bilingual) — AE Dec 2026 ── */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:15px;margin:18px 0 10px}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.tcard-in{padding:16px 18px 16px;display:flex;flex-direction:column;flex:1}
+.tcard-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.tcard-level{font:700 9px var(--fb,'Inter');letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--primary);border-radius:6px;padding:3px 8px}
+:root[data-theme="dark"] .tcard-level{color:#0C0E1C}
+.tcard-status{font:700 9px var(--fb,'Inter');letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);border:1px solid var(--line);border-radius:999px;padding:3px 9px;margin-left:auto}
+.tcard .sim{position:relative;background:var(--sim-bg,#0E1430);border-bottom:1px solid var(--line)}
+.tcard .sim svg{display:block;width:100%;height:112px}
+.tcard .sim .ai{position:absolute;left:8px;bottom:7px;font:600 8.5px var(--fb,'Inter');letter-spacing:.04em;color:#DCE4FB;background:rgba(10,14,30,.72);border:1px solid rgba(220,228,251,.3);border-radius:5px;padding:2px 6px}
+.tcard .sim .tag3d{position:absolute;right:8px;top:7px;font:800 8.5px var(--fb,'Inter');letter-spacing:.08em;color:#0C0E1C;background:var(--accent);border-radius:5px;padding:2px 6px}
+.tcard h3{font-family:var(--fd,'Fraunces');font-weight:700;font-size:16.5px;color:var(--primary-deep);line-height:1.15;margin:0 0 8px}
+.tcard .tcard-lead{font-size:12.5px;color:var(--ink);line-height:1.5;padding-bottom:12px;margin:0 0 10px;border-bottom:1px solid var(--line)}
+.tcard .model{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:2px}
+.tcard .model .ml{font:700 9px var(--fb,'Inter');letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tcard .model .mm{font:700 12px var(--fb,'Inter');color:var(--primary)}
+.tcard .model .mg{font:600 10.5px var(--fb,'Inter');color:var(--muted)}
+.tcard .rows-h{font:700 9px var(--fb,'Inter');letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 7px}
+.tcard .rows{list-style:none;margin:0;padding:0}
+.tcard .rows li{display:flex;gap:9px;font-size:11.5px;color:var(--ink);padding:5px 0;border-bottom:1px dashed var(--line);line-height:1.38}
+.tcard .rows li:last-child{border-bottom:0}
+.tcard .rows .k{flex:0 0 auto;min-width:40px;padding:1px 6px;border-radius:5px;color:#fff;font:800 8.5px/16px var(--fb,'Inter');text-align:center;letter-spacing:.03em;text-transform:uppercase}
+.tcard .rows .k.d{background:var(--primary)}
+.tcard .rows .k.e{background:var(--berry)}
+:root[data-theme="dark"] .tcard .rows .k{color:#0C0E1C}
+.tcard .honest{font-size:10.5px;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:8px 10px;margin:12px 0 0;line-height:1.5}
+.tcard .meta{margin:13px 0 13px}
+.tcard .meta .mlabel{font:700 9px var(--fb,'Inter');letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.tcard .meta .chips{display:flex;flex-wrap:wrap;gap:10px 14px}
+.tcard .meta .chip{font:600 11px var(--fb,'Inter');color:var(--muted)}
+.tcard .meta .chip b{color:var(--ink);font-weight:700}
+.tcard .tcard-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font:700 13px var(--fb,'Inter');color:#fff;background:var(--primary);border-radius:999px;padding:10px 18px;text-decoration:none;min-height:44px;margin-top:auto}
+:root[data-theme="dark"] .tcard .tcard-cta{color:#0C0E1C}
+.tcard .tcard-cta:hover{filter:brightness(1.06)}
+.tcard .tcard-cta:focus-visible{outline:3px solid var(--focus-ring,var(--accent));outline-offset:3px}
+.tcard .tcard-dev{align-self:flex-start;margin-top:auto;font:600 11.5px var(--fb,'Inter');color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:8px 14px}
+
 </style>
 </head>
 <body>
@@ -605,8 +644,8 @@ footer a:hover { text-decoration: underline; }
   <!-- ── ID MODEL CARDS ── -->
   <div class="model-intro">
     <div class="model-intro-label">Instructional Design</div>
-    <h2>Choose your design model</h2>
-    <p>Every track in this bootcamp is built on one of three proven frameworks. Tap a card to see the steps, context, and when each model fits best.</p>
+    <h2 data-en="Choose your design model" data-es="Elige tu modelo de diseño">Choose your design model</h2>
+    <p data-en="Every training in this bootcamp is built on a proven instructional-design model. Each card below names the model it uses and shows that model’s own steps — sequenced with Gagné or Merrill, and ARCS where motivation is the driver." data-es="Cada formación de este bootcamp se construye sobre un modelo de diseño instruccional probado. Cada tarjeta nombra el modelo que usa y muestra los pasos de ese modelo — secuenciados con Gagné o Merrill, y ARCS cuando la motivación es el motor.">Every training in this bootcamp is built on a proven instructional-design model. Each card below names the model it uses and shows that model’s own steps — sequenced with Gagné or Merrill, and ARCS where motivation is the driver.</p>
   </div>
   <div class="model-grid" style="margin-bottom: 48px;">
 
@@ -683,581 +722,571 @@ footer a:hover { text-decoration: underline; }
 
   </div><!-- /model-grid -->
 
-  <!-- ── LEVEL 0 ── -->
-  <div class="sector-block">
-    <div class="sector-header">
-      <div class="sector-header-left">
-        <span class="sector-badge">L0</span>
-        <h2 class="sector-name" data-i18n="ln0-name">Start · Needs analysis</h2>
-        <p class="sector-context" data-i18n="ln0-ctx">Training needs analysis (TNA) · where every design begins</p>
-      </div>
-      <p class="sector-desc" data-i18n="ln0-desc">Before anything is built, the gap is diagnosed: audience, constraints, and whether training is even the right fix.</p>
-    </div>
-    <div class="card-row card-row-2">
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c18-tag">Search intelligence</span>
-            <h3 data-i18n="c18-title">Job Search Intelligence</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c18-desc">Five modules on reading the L&amp;D job market like a strategist — posting decoding, compensation research, networking through evidence, application timing, and a live job-search audit checklist.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c18-meta">5 modules · ~45 min</span>
-          <a href="./0-inicio/needs-analysis/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-    </div>
-  </div>
+<section class="sector-block" aria-labelledby="lh-L0">
+<div class="sector-header"><span class="sector-badge">L0</span>
+<h2 class="sector-name" id="lh-L0" data-en="Start · Needs analysis" data-es="Inicio · Análisis de necesidades">Start · Needs analysis</h2>
+<p class="sector-context" data-en="Training needs analysis (TNA) · where every design begins" data-es="Análisis de necesidades de formación (TNA) · donde empieza todo diseño">Training needs analysis (TNA) · where every design begins</p>
+<p class="sector-desc" data-en="Before anything is built, the gap is diagnosed: audience, constraints, and whether training is even the right fix." data-es="Antes de construir nada se diagnostica la brecha: audiencia, restricciones y si la formación es siquiera la solución correcta.">Before anything is built, the gap is diagnosed: audience, constraints, and whether training is even the right fix.</p></div>
+<div class="tgrid"><article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L0</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Training needs analysis" data-es="Análisis de necesidades de formación">Training needs analysis</h3>
+<p class="tcard-lead" data-en="Decide whether a performance gap is a training problem, and which fix it deserves." data-es="Decidir si una brecha de desempeño es un problema de formación y qué solución merece.">Decide whether a performance gap is a training problem, and which fix it deserves.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="Dick &amp; Carey" data-es="Dick &amp; Carey">Dick &amp; Carey</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — Dick &amp; Carey phases" data-es="Diseño — fases Dick &amp; Carey">Design — Dick &amp; Carey phases</div>
+<ul class="rows"><li><span class="k d" data-en="Analyse" data-es="Análisis">Analyse</span><span data-en="Diagnose the gap: who, doing what, against which standard, with what consequence." data-es="Diagnosticar la brecha: quién, haciendo qué, contra qué estándar y con qué consecuencia.">Diagnose the gap: who, doing what, against which standard, with what consequence.</span></li><li><span class="k d" data-en="Strategy" data-es="Estrategia">Strategy</span><span data-en="A worked case + analysis template; classify the cause from evidence." data-es="Un caso resuelto + plantilla de análisis; clasificar la causa a partir de evidencia.">A worked case + analysis template; classify the cause from evidence.</span></li><li><span class="k d" data-en="Evaluate" data-es="Evaluación">Evaluate</span><span data-en="Rubric on a new case; decide training-or-not and justify." data-es="Rúbrica sobre un caso nuevo; decidir formar-o-no y justificar.">Rubric on a new case; decide training-or-not and justify.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="A second case with data, an analysis template and a rubric (cause classified with two evidence items; training decision justified). Day 14: a new case." data-es="Un segundo caso con datos, una plantilla de análisis y una rúbrica (la causa clasificada con dos evidencias; la decisión de formar justificada). Día 14: un caso nuevo.">A second case with data, an analysis template and a rubric (cause classified with two evidence items; training decision justified). Day 14: a new case.</span></li><li><span class="k e">L3</span><span data-en="Day 30: your next project&#x27;s analysis record, scored on the same rubric" data-es="Día 30: el registro de análisis de tu siguiente proyecto, puntuado con la misma rúbrica.">Day 30: your next project&#x27;s analysis record, scored on the same rubric</span></li><li><span class="k e">L4</span><span data-en="Projects start from a documented cause. Indicator: share of projects with an analysis record. Baseline: your last three projects" data-es="Los proyectos parten de una causa documentada. Indicador: proporción de proyectos con registro de análisis. Línea base: tus últimos tres proyectos.">Projects start from a documented cause. Indicator: share of projects with an analysis record. Baseline: your last three projects</span></li></ul>
 
-  <!-- ── LEVEL 1 ── -->
-  <div class="sector-block">
-    <div class="sector-header">
-      <div class="sector-header-left">
-        <span class="sector-badge">L1</span>
-        <h2 class="sector-name" data-i18n="ln1-name">Instructional Designer</h2>
-        <p class="sector-context" data-i18n="ln1-ctx">Build and publish a course</p>
-      </div>
-      <p class="sector-desc" data-i18n="ln1-desc">The foundation: author content and produce it in the real tools, with hands-on projects, Articulate 360 and AI-assisted production.</p>
-    </div>
-    <div class="card-row card-row-4">
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c2-tag">Real artifacts</span>
-            <h3 data-i18n="c2-title">SaaS Hands-On Track</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c2-desc">Fourteen scoped mini-projects covering the full Learning Architect role. Each one produces something real you can open and show: a storyboard, a published Rise lesson, a certification blueprint.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c2-meta">14 projects · 20–60 min each</span>
-          <a href="./1-instructional-designer/handson/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c3-tag">Tool mastery</span>
-            <h3 data-i18n="c3-title">Articulate 360</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c3-desc">Fourteen projects across Rise 360 and Storyline 360 — from building your first block-based course to publishing SCORM packages, adding branching logic, and designing interactive assessments.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c3-meta">14 projects · Rise + Storyline</span>
-          <a href="./1-instructional-designer/articulate360/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c8-tag">AI fluency</span>
-            <h3 data-i18n="c8-title">AI Literacy for IDs</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c8-desc">How RLHF works, why models hallucinate, and how instruction following succeeds or breaks — then translating it into safer prompt patterns and smarter AI-assisted design in Articulate 360.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c8-meta">12 steps · ~45 min · Curious → Strategist</span>
-          <a href="./1-instructional-designer/ai-literacy/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c9-tag">AI system design</span>
-            <h3 data-i18n="c9-title">AI Skills System Architect</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c9-desc">Five modules on designing, auditing and governing custom Claude skills for L&amp;D production — one-role-one-skill principle, trigger design, engine + pack, boundary declarations, and a live skills audit.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c9-meta">5 modules · governance · Claude</span>
-          <a href="./1-instructional-designer/ai-skills-architect/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c10-tag">Skill build</span>
-            <h3 data-i18n="c10-title">Tooling Sprint</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c10-desc">Five hands-on modules to build fluency with the tools Learning Architects actually use — from AI-powered prototyping workflows to production-ready artifact templates and version control habits.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c10-meta">5 modules · hands-on</span>
-          <a href="./1-instructional-designer/tooling-sprint/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-    </div>
-  </div>
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Decision</b>" data-es="Tipo: <b>Decisión</b>">Type: <b>Decision</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: yes" data-es="Revisión: sí">Reviewer: yes</span>
+</div></div>
+<a class="tcard-cta" href="./0-inicio/needs-analysis/index.html" aria-label="Open training: Training needs analysis" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: Training needs analysis" data-aria-es="Abrir la formación: Análisis de necesidades de formación">Open training →</a>
+</div></article></div>
+</section>
+<section class="sector-block" aria-labelledby="lh-L1">
+<div class="sector-header"><span class="sector-badge">L1</span>
+<h2 class="sector-name" id="lh-L1" data-en="Instructional Designer" data-es="Diseñador Instruccional">Instructional Designer</h2>
+<p class="sector-context" data-en="Build and publish a course" data-es="Construir y publicar un curso">Build and publish a course</p>
+<p class="sector-desc" data-en="The foundation: author content and produce it in the real tools, with hands-on projects, Articulate 360 and AI-assisted production." data-es="La base: crear contenido y producirlo en las herramientas reales, con proyectos prácticos, Articulate 360 y producción asistida por IA.">The foundation: author content and produce it in the real tools, with hands-on projects, Articulate 360 and AI-assisted production.</p></div>
+<div class="tgrid"><article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L1</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="SaaS Hands-On Track" data-es="Itinerario práctico SaaS">SaaS Hands-On Track</h3>
+<p class="tcard-lead" data-en="Portfolio evidence of job-ready artifacts." data-es="Evidencia de portafolio: artefactos listos para el puesto.">Portfolio evidence of job-ready artifacts.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="SAM" data-es="SAM">SAM</span><span class="mg" data-en="· Merrill&#x27;s First Principles" data-es="· Primeros Principios de Merrill">· Merrill&#x27;s First Principles</span></div>
+<div class="rows-h" data-en="Design — SAM phases" data-es="Diseño — fases SAM">Design — SAM phases</div>
+<ul class="rows"><li><span class="k d" data-en="Prep" data-es="Prep.">Prep</span><span data-en="Fix the artifact types the target postings request; gather brief, standard, starter file and exemplar." data-es="Fijar los tipos de artefacto que piden las ofertas objetivo; reunir brief, estándar, archivo base y ejemplo.">Fix the artifact types the target postings request; gather brief, standard, starter file and exemplar.</span></li><li><span class="k d" data-en="Design" data-es="Diseño">Design</span><span data-en="Prototype one artifact against the rubric; review and loop." data-es="Prototipar un artefacto contra la rúbrica; revisar e iterar.">Prototype one artifact against the rubric; review and loop.</span></li><li><span class="k d" data-en="Develop" data-es="Desarrollo">Develop</span><span data-en="Build all artifacts; submission page with paste or upload; a parallel brief for day 14." data-es="Construir todos los artefactos; página de entrega con pegar o subir; un brief paralelo para el día 14.">Build all artifacts; submission page with paste or upload; a parallel brief for day 14.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Rubric per artifact, starter file and exemplar, a submission page with paste or upload, and a parallel brief for day 14." data-es="Rúbrica por artefacto, archivo base y ejemplo, una página de entrega con pegar o subir, y un brief paralelo para el día 14.">Rubric per artifact, starter file and exemplar, a submission page with paste or upload, and a parallel brief for day 14.</span></li><li><span class="k e">L3</span><span data-en="Day 30: an artifact used in a real application or task" data-es="Día 30: un artefacto usado en una solicitud o tarea real.">Day 30: an artifact used in a real application or task</span></li><li><span class="k e">L4</span><span data-en="Evidence in the portfolio. Indicator: reviewed artifacts per portfolio, then interview invitations per application. Baseline: past applications" data-es="Evidencia en el portafolio. Indicador: artefactos revisados por portafolio y luego invitaciones a entrevista por solicitud. Línea base: solicitudes anteriores.">Evidence in the portfolio. Indicator: reviewed artifacts per portfolio, then interview invitations per application. Baseline: past applications</span></li></ul>
 
-  <!-- ── LEVEL 2 ── -->
-  <div class="sector-block">
-    <div class="sector-header">
-      <div class="sector-header-left">
-        <span class="sector-badge">L2</span>
-        <h2 class="sector-name" data-i18n="ln2-name">Learning Designer</h2>
-        <p class="sector-context" data-i18n="ln2-ctx">Design against a brief</p>
-      </div>
-      <p class="sector-desc" data-i18n="ln2-desc">Turn stated needs into a defensible design: duties mapped to evidence, design documents and language-designer work.</p>
-    </div>
-    <div class="card-row card-row-4">
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c6-tag">Duty-by-duty drill</span>
-            <h3 data-i18n="c6-title">Learning Designer Practice Lab</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c6-desc">Ten real cases mapped one-to-one to an actual qualifications list — storyboard a decision frame, audit an accessibility slide, diagnose misleading performance data, and build in Articulate Rise.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c6-meta">10 modules · ~3h</span>
-          <a href="./2-learning-designer/learning-designer-duties/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c7-tag">Bloom's progression</span>
-            <h3 data-i18n="c7-title">Dual-Track: Designer vs. LXA</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c7-desc">Switch between the execution track (Learning Designer) and the strategy track (Learning Experience Architect). Every module is tagged Remember through Create — two full HLD-from-scratch exercises included.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c7-meta">10 + 8 modules · ~4h</span>
-          <a href="./2-learning-designer/design-document/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c16-tag">Gap module</span>
-            <h3 data-i18n="c16-title">WIDA &amp; US K-12 ELL</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c16-desc">Five targeted modules closing the US K-12 knowledge gap — WIDA standards, ELL proficiency levels, BICS vs. CALP, IEP/504 intersections, and applying federal policy in instructional design.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c16-meta">5 modules · ~1.5h</span>
-          <a href="./2-learning-designer/language-learning-designer/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c17-tag">Application craft</span>
-            <h3 data-i18n="c17-title">UNICEF Application Strategy</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c17-desc">Five modules on turning a UNICEF posting into a winning application — cover letter architecture, competency framing, ToR decoding, digital skills vocabulary, and a complete submission checklist.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c17-meta">5 modules · ~1h</span>
-          <a href="./2-learning-designer/requirements-to-evidence/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-    </div>
-  </div>
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Skill</b>" data-es="Tipo: <b>Habilidad</b>">Type: <b>Skill</b></span>
+<span class="chip" data-en="Effort: <b>L</b>" data-es="Esfuerzo: <b>L</b>">Effort: <b>L</b></span>
+<span class="chip" data-en="Reviewer: yes" data-es="Revisión: sí">Reviewer: yes</span>
+</div></div>
+<a class="tcard-cta" href="./1-instructional-designer/handson/index.html" aria-label="Open training: SaaS Hands-On Track" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: SaaS Hands-On Track" data-aria-es="Abrir la formación: Itinerario práctico SaaS">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L1</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Articulate 360" data-es="Articulate 360">Articulate 360</h3>
+<p class="tcard-lead" data-en="Build and publish a working course." data-es="Construir y publicar un curso que funcione.">Build and publish a working course.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="SAM" data-es="SAM">SAM</span><span class="mg" data-en="· Gagné event sequencing (events 4–7)" data-es="· secuenciación de eventos de Gagné (4–7)">· Gagné event sequencing (events 4–7)</span></div>
+<div class="rows-h" data-en="Design — SAM phases" data-es="Diseño — fases SAM">Design — SAM phases</div>
+<ul class="rows"><li><span class="k d" data-en="Prep" data-es="Prep.">Prep</span><span data-en="Scope the build steps, the settings that fail most often, and the publish targets employers use." data-es="Delimitar los pasos de construcción, los ajustes que más fallan y los destinos de publicación que usan los empleadores.">Scope the build steps, the settings that fail most often, and the publish targets employers use.</span></li><li><span class="k d" data-en="Design" data-es="Diseño">Design</span><span data-en="Prototype one build-along screencast + starter file; review against the rubric; loop." data-es="Prototipar un screencast guiado + archivo base; revisar contra la rúbrica; iterar.">Prototype one build-along screencast + starter file; review against the rubric; loop.</span></li><li><span class="k d" data-en="Develop" data-es="Desarrollo">Develop</span><span data-en="Alpha → Beta → Gold builds; a deliberately broken project to fix; day-14 rebuild from a blank file." data-es="Builds Alfa → Beta → Gold; un proyecto roto a propósito para arreglar; reconstrucción el día 14 desde un archivo en blanco.">Alpha → Beta → Gold builds; a deliberately broken project to fix; day-14 rebuild from a blank file.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Checker for the published output (triggers fire, variables set, publish target), a broken-project fix task, and a day-14 rebuild of one element from a blank file." data-es="Verificador de la salida publicada (los triggers se disparan, las variables se fijan, el destino de publicación), una tarea de arreglar un proyecto roto y una reconstrucción el día 14 de un elemento desde un archivo en blanco.">Checker for the published output (triggers fire, variables set, publish target), a broken-project fix task, and a day-14 rebuild of one element from a blank file.</span></li><li><span class="k e">L3</span><span data-en="Day 30: a course published to a review link for a real project" data-es="Día 30: un curso publicado en un enlace de revisión para un proyecto real.">Day 30: a course published to a review link for a real project</span></li><li><span class="k e">L4</span><span data-en="A reviewed course in the portfolio. Indicator: learners with a published, reviewed course, and time to first publish" data-es="Un curso revisado en el portafolio. Indicador: aprendices con un curso publicado y revisado, y tiempo hasta la primera publicación.">A reviewed course in the portfolio. Indicator: learners with a published, reviewed course, and time to first publish</span></li></ul>
 
-  <!-- ── LEVEL 3 ── -->
-  <div class="sector-block">
-    <div class="sector-header">
-      <div class="sector-header-left">
-        <span class="sector-badge">L3</span>
-        <h2 class="sector-name" data-i18n="ln3-name">Learning Experience Designer</h2>
-        <p class="sector-context" data-i18n="ln3-ctx">Shape the whole experience</p>
-      </div>
-      <p class="sector-desc" data-i18n="ln3-desc">Own interaction, facilitation and the learner journey, from user-experience design to live delivery.</p>
-    </div>
-    <div class="card-row card-row-4">
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c12-tag">Language design</span>
-            <h3 data-i18n="c12-title">Language Learning Experience Designer</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c12-desc">Six modules from the MLLDE engine to the investor pack — CEFR anchoring, Avatar-as-Input lesson flow, AI tutor architecture, evidence metrics, and a full Language Passport destination design challenge.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c12-meta">6 modules · pedagogy to proof</span>
-          <a href="./3-learning-experience-designer/language-lxd/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c20-tag">Virtual delivery</span>
-            <h3 data-i18n="c20-title">Live Facilitation &amp; Webinar Design</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c20-desc">Design and deliver a 30-minute virtual session from scratch — facilitation principles, slide-to-workshop conversion, Zoom/Teams engagement techniques. Deliverable: a recorded webinar on MLLDE or accessibility (portfolio-ready).</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c20-meta">3 modules · ~50 min</span>
-          <a href="./3-learning-experience-designer/facilitation/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c21-tag">Design evidence</span>
-            <h3 data-i18n="c21-title">UX/UI Design for Learning</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c21-desc">Evidence-led UX/UI: wireframes, usability testing (AWJ 10/10), interface design (Ocean Ink system), and the learner-experience layer of TK CoachAI for Talketika. Converts existing work into public portfolio evidence.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c21-meta">4 modules · ~45 min</span>
-          <a href="./3-learning-experience-designer/ux-ui/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="le-tag">Learner experience</span>
-            <h3 data-i18n="le-title">Learner Experience Lab</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="le-desc">Common template, in preparation: a measurable objective, authentic practice, an output artefact and a rubric with a mastery gate. What is missing stays a clear to-do, with no invented content.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="le-meta">Common template</span>
-          <span class="nav-card-cta" data-i18n="cta-soon" aria-disabled="true" style="opacity:.6;cursor:default">In preparation</span>
-        </div>
-      </article>
-    </div>
-  </div>
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Skill</b>" data-es="Tipo: <b>Habilidad</b>">Type: <b>Skill</b></span>
+<span class="chip" data-en="Effort: <b>L</b>" data-es="Esfuerzo: <b>L</b>">Effort: <b>L</b></span>
+<span class="chip" data-en="Reviewer: yes" data-es="Revisión: sí">Reviewer: yes</span>
+</div></div>
+<a class="tcard-cta" href="./1-instructional-designer/articulate360/index.html" aria-label="Open training: Articulate 360" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: Articulate 360" data-aria-es="Abrir la formación: Articulate 360">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L1</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="AI Literacy for IDs" data-es="Alfabetización en IA para DI">AI Literacy for IDs</h3>
+<p class="tcard-lead" data-en="Use AI in design work and judge its output." data-es="Usar IA en el diseño y juzgar lo que produce.">Use AI in design work and judge its output.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="Backward Design" data-es="Diseño inverso">Backward Design</span><span class="mg" data-en="· Merrill&#x27;s First Principles (scenario-first)" data-es="· Primeros Principios de Merrill (escenario primero)">· Merrill&#x27;s First Principles (scenario-first)</span></div>
+<div class="rows-h" data-en="Design — Backward Design stages" data-es="Diseño — etapas del diseño inverso">Design — Backward Design stages</div>
+<ul class="rows"><li><span class="k d" data-en="Results" data-es="Resultados">Results</span><span data-en="Judge AI output and use it without introducing invented facts." data-es="Juzgar lo que produce la IA y usarla sin introducir datos inventados.">Judge AI output and use it without introducing invented facts.</span></li><li><span class="k d" data-en="Evidence" data-es="Evidencia">Evidence</span><span data-en="A gate with five seeded errors and one invented citation, scored by key." data-es="Una prueba con cinco errores sembrados y una cita inventada, puntuada por clave.">A gate with five seeded errors and one invented citation, scored by key.</span></li><li><span class="k d" data-en="Plan" data-es="Plan">Plan</span><span data-en="Scenario first, then microlearning on how models work and where they fail." data-es="Primero el escenario, luego microlearning sobre cómo funcionan los modelos y dónde fallan.">Scenario first, then microlearning on how models work and where they fail.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Gate with five seeded errors and one invented citation, plus three parallel items for day 14. Scored by key. Specified in the redesign doc." data-es="Prueba con cinco errores sembrados y una cita inventada, más tres ítems paralelos para el día 14. Puntuada por clave.">Gate with five seeded errors and one invented citation, plus three parallel items for day 14. Scored by key. Specified in the redesign doc.</span></li><li><span class="k e">L3</span><span data-en="Day 30: an AI-use log with a source check for each claim, plus one real AI-assisted draft reviewed with the two-step checklist. Only when a real task exists." data-es="Día 30: un registro de uso de IA con verificación de fuente por afirmación, más un borrador real asistido por IA revisado con la lista de dos pasos.">Day 30: an AI-use log with a source check for each claim, plus one real AI-assisted draft reviewed with the two-step checklist. Only when a real task exists.</span></li><li><span class="k e">L4</span><span data-en="AI-assisted content reaches learners without invented facts. Indicator: share of AI-drafted items found with an unverified claim at review. Baseline: a review sample before launch." data-es="El contenido asistido por IA llega a los aprendices sin datos inventados. Indicador: proporción de ítems redactados con IA con una afirmación no verificada en la revisión. Línea base: una muestra de revisión antes del lanzamiento.">AI-assisted content reaches learners without invented facts. Indicator: share of AI-drafted items found with an unverified claim at review. Baseline: a review sample before launch.</span></li></ul>
 
-  <!-- ── LEVEL 4 ── -->
-  <div class="sector-block">
-    <div class="sector-header">
-      <div class="sector-header-left">
-        <span class="sector-badge">L4</span>
-        <h2 class="sector-name" data-i18n="ln4-name">Learning Architect</h2>
-        <p class="sector-context" data-i18n="ln4-ctx">From pedagogy to proof</p>
-      </div>
-      <p class="sector-desc" data-i18n="ln4-desc">Design the data and the systems: learning data (xAPI and the Learning Record Store, LRS), competency frameworks, measurement, technical simulators and deployment.</p>
-    </div>
-    <div class="card-row card-row-4">
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c4-tag">Architecture</span>
-            <h3 data-i18n="c4-title">LRS Architecture</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c4-desc">Hybrid B2C + B2B platform design — multi-tenancy, xAPI statement forwarding, permission scopes, cmi5 dynamic launch, and a full annotated code walkthrough of the two-scenario architecture.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c4-meta">15 steps · ~45 min</span>
-          <a href="./4-learning-architect/learning-data/lrs/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c5-tag">Developer track</span>
-            <h3 data-i18n="c5-title">xAPI Scripting in Articulate 360</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c5-desc">Write JavaScript that connects your Storyline 360 and Rise 360 courses to an LRS. Custom statements, Execute JavaScript triggers, cmi5 launch params, GetVar() patterns, and a debugging workflow.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c5-meta">13 steps · ~50 min</span>
-          <a href="./4-learning-architect/learning-data/scripting/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c30-tag">MedTech · Class III</span>
-            <h3 data-i18n="c30-title">Zero-Error Suturing Simulator</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c30-desc">Open portfolio example — three brand-neutral per-valve simulators for the manual suturing of a Class III transcatheter valve. ADDIE Development deliverable; TWI Job Instruction with a zero-error gate; xAPI/cmi5 + SCORM.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c30-meta">3 valves · ADDIE Development · TWI</span>
-          <a href="./acceso/" class="nav-card-cta" data-i18n="cta-request">View demos →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c13-tag">Measurement arm</span>
-            <h3 data-i18n="c13-title">CEFR Learning Metrics Architect</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c13-desc">Five modules on designing defensible language learning metrics — the four evidence families, task gates, self-scaling rubrics, xAPI statement architecture, IRI registry discipline, and D1–D4 client deliverables.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c13-meta">5 modules · evidence · xAPI</span>
-          <a href="./4-learning-architect/cefr-metrics/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c14-tag">Framework fluency</span>
-            <h3 data-i18n="c14-title">EU Frameworks</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c14-desc">Micro-course on the five EU digital competency frameworks — DigComp 2.2, DigCompEdu, e-CF, SFIA and ENISA ECSF. Test-Teach-Test structure with XP, quizzes and consulting scenarios.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c14-meta">~45 min · Newcomer → Pioneer</span>
-          <a href="./4-learning-architect/competency-frameworks/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c23-tag">SCORM · LMS</span>
-            <h3 data-i18n="c23-title">GitHub → SCORM → LMS Guide</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c23-desc">Step-by-step guide to turning any bootcamp page into a SCORM 1.2 package — install Git and Python, clone the repo, run the packaging script, test in SCORM Cloud, upload to Chamilo or Cornerstone. With terminal mockups for every command.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c23-meta">5 phases · 13 steps · reference</span>
-          <a href="./4-learning-architect/deploy-guides/scorm-guide/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-    </div>
-  </div>
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Knowledge, then a decision</b>" data-es="Tipo: <b>Conocimiento → decisión</b>">Type: <b>Knowledge, then a decision</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: L3 only" data-es="Revisión: solo N3">Reviewer: L3 only</span>
+</div></div>
+<a class="tcard-cta" href="./1-instructional-designer/ai-literacy/index.html" aria-label="Open training: AI Literacy for IDs" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: AI Literacy for IDs" data-aria-es="Abrir la formación: Alfabetización en IA para DI">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L1</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="AI Skills System Architect" data-es="Arquitecto de Sistemas de Skills de IA">AI Skills System Architect</h3>
+<p class="tcard-lead" data-en="Design a governed skill with a clear trigger and boundary." data-es="Diseñar una skill gobernada con un disparador y un límite claros.">Design a governed skill with a clear trigger and boundary.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="Backward Design" data-es="Diseño inverso">Backward Design</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — Backward Design stages" data-es="Diseño — etapas del diseño inverso">Design — Backward Design stages</div>
+<ul class="rows"><li><span class="k d" data-en="Results" data-es="Resultados">Results</span><span data-en="A skill that fires on the right trigger and stays within its boundary." data-es="Una skill que se activa con el disparador correcto y se mantiene dentro de su límite.">A skill that fires on the right trigger and stays within its boundary.</span></li><li><span class="k d" data-en="Evidence" data-es="Evidencia">Evidence</span><span data-en="Skill tester on the rewritten triggers; audit a broken set." data-es="Probador de skills sobre los disparadores reescritos; auditar un conjunto roto.">Skill tester on the rewritten triggers; audit a broken set.</span></li><li><span class="k d" data-en="Plan" data-es="Plan">Plan</span><span data-en="Audit method — read a skill against governance criteria, then rebuild." data-es="Método de auditoría: leer una skill contra criterios de gobernanza y reconstruir.">Audit method — read a skill against governance criteria, then rebuild.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Run the skill tester on the learner&#x27;s rewritten triggers (automatic). Day 14: audit a new broken set." data-es="Ejecutar el probador de skills sobre los disparadores reescritos (automático). Día 14: auditar un nuevo conjunto roto.">Run the skill tester on the learner&#x27;s rewritten triggers (automatic). Day 14: audit a new broken set.</span></li><li><span class="k e">L3</span><span data-en="Day 30: a skills set used in real work and reviewed" data-es="Día 30: un conjunto de skills usado en trabajo real y revisado.">Day 30: a skills set used in real work and reviewed</span></li><li><span class="k e">L4</span><span data-en="Governed AI skills in use. Indicator: share of skills with a tested trigger and boundary. Baseline: your current set" data-es="Skills de IA gobernadas en uso. Indicador: proporción de skills con disparador y límite probados. Línea base: tu conjunto actual.">Governed AI skills in use. Indicator: share of skills with a tested trigger and boundary. Baseline: your current set</span></li></ul>
 
-  <!-- ── LEVEL 5 ── -->
-  <div class="sector-block">
-    <div class="sector-header">
-      <div class="sector-header-left">
-        <span class="sector-badge">L5</span>
-        <h2 class="sector-name" data-i18n="ln5-name">Senior Instructional Designer</h2>
-        <p class="sector-context" data-i18n="ln5-ctx">Lead the programme</p>
-      </div>
-      <p class="sector-desc" data-i18n="ln5-desc">Choose the model, run programme delivery, manage change and prove results.</p>
-    </div>
-    <div class="card-row card-row-4">
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c15-tag">UN consultancy</span>
-            <h3 data-i18n="c15-title">UNICEF Digital Learning Consultant</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c15-desc">Ten modules built from the real UNICEF Supply Division ToR — Agora LMS, multilingual Rise workflows, vendor governance, and a full panel simulation for the ToR TMC0004741 brief.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c15-meta">10 modules · ~3h</span>
-          <a href="./5-senior-id/programme-delivery/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c19-tag">ADKAR · Change</span>
-            <h3 data-i18n="c19-title">Change Management for L&amp;D</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c19-desc">Prosci ADKAR model applied to learning initiatives — stakeholder mapping, resistance diagnosis, adoption metrics, and a change-impact analysis artefact. Anchored to real enterprise postings (Bacardi, Air Canada, Blackbaud).</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c19-meta">4 modules · ~40 min</span>
-          <a href="./5-senior-id/change-management/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="ms-tag">Model selection</span>
-            <h3 data-i18n="ms-title">Model Selection</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="ms-desc">Common template, in preparation: choosing ADDIE, SAM or TWI for a given programme, with a measurable objective, authentic practice, an output artefact and a mastery-gate rubric.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="ms-meta">Common template</span>
-          <span class="nav-card-cta" data-i18n="cta-soon" aria-disabled="true" style="opacity:.6;cursor:default">In preparation</span>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="me-tag">Measurement</span>
-            <h3 data-i18n="me-title">Measurement</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="me-desc">Common template, in preparation: Kirkpatrick levels and mastery gates for a programme, with a measurable objective, authentic practice, an output artefact and a rubric.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="me-meta">Common template</span>
-          <span class="nav-card-cta" data-i18n="cta-soon" aria-disabled="true" style="opacity:.6;cursor:default">In preparation</span>
-        </div>
-      </article>
-    </div>
-  </div>
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Skill with governance judgment</b>" data-es="Tipo: <b>Habilidad + gobernanza</b>">Type: <b>Skill with governance judgment</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: L3 only" data-es="Revisión: solo N3">Reviewer: L3 only</span>
+</div></div>
+<a class="tcard-cta" href="./1-instructional-designer/ai-skills-architect/index.html" aria-label="Open training: AI Skills System Architect" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: AI Skills System Architect" data-aria-es="Abrir la formación: Arquitecto de Sistemas de Skills de IA">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L1</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Tooling Sprint" data-es="Sprint de Herramientas">Tooling Sprint</h3>
+<p class="tcard-lead" data-en="Four artifacts from four tools inside a timebox." data-es="Cuatro artefactos de cuatro herramientas dentro de un tiempo límite.">Four artifacts from four tools inside a timebox.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="SAM" data-es="SAM">SAM</span><span class="mg" data-en="· Gagné event sequencing (events 5–7)" data-es="· secuenciación de eventos de Gagné (5–7)">· Gagné event sequencing (events 5–7)</span></div>
+<div class="rows-h" data-en="Design — SAM phases" data-es="Diseño — fases SAM">Design — SAM phases</div>
+<ul class="rows"><li><span class="k d" data-en="Prep" data-es="Prep.">Prep</span><span data-en="Pick four tools; set a timebox and an acceptance checklist per artifact." data-es="Elegir cuatro herramientas; fijar un tiempo límite y una lista de aceptación por artefacto.">Pick four tools; set a timebox and an acceptance checklist per artifact.</span></li><li><span class="k d" data-en="Design" data-es="Diseño">Design</span><span data-en="Rapid prototype in each tool; keep to the checklist." data-es="Prototipado rápido en cada herramienta; ceñirse a la lista.">Rapid prototype in each tool; keep to the checklist.</span></li><li><span class="k d" data-en="Develop" data-es="Desarrollo">Develop</span><span data-en="Deliver four artifacts in the timebox; repeat one tool task on day 14." data-es="Entregar cuatro artefactos en el tiempo límite; repetir una tarea de herramienta el día 14.">Deliver four artifacts in the timebox; repeat one tool task on day 14.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Acceptance checklist per artifact for each of the four tools, with a timebox timer. Day 14: repeat one tool task." data-es="Lista de aceptación por artefacto para cada una de las cuatro herramientas, con un temporizador de tiempo límite. Día 14: repetir una tarea de herramienta.">Acceptance checklist per artifact for each of the four tools, with a timebox timer. Day 14: repeat one tool task.</span></li><li><span class="k e">L3</span><span data-en="Day 30: the tool used on a real task" data-es="Día 30: la herramienta usada en una tarea real.">Day 30: the tool used on a real task</span></li><li><span class="k e">L4</span><span data-en="Fluent tool use. Indicator: artifacts delivered inside the timebox. Baseline: your first sprint" data-es="Uso fluido de las herramientas. Indicador: artefactos entregados dentro del tiempo límite. Línea base: tu primer sprint.">Fluent tool use. Indicator: artifacts delivered inside the timebox. Baseline: your first sprint</span></li></ul>
 
-  <!-- ── LEVEL 6 ── -->
-  <div class="sector-block">
-    <div class="sector-header">
-      <div class="sector-header-left">
-        <span class="sector-badge">L6</span>
-        <h2 class="sector-name" data-i18n="ln6-name">Project Manager</h2>
-        <p class="sector-context" data-i18n="ln6-ctx">Own the whole project</p>
-      </div>
-      <p class="sector-desc" data-i18n="ln6-desc">Plan, coordinate and ship a full learning project end to end.</p>
-    </div>
-    <div class="card-row card-row-2">
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="pm-tag">Capstone</span>
-            <h3 data-i18n="pm-title">Project Management Capstone</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="pm-desc">Common template, in preparation: plan and ship a full learning project, with a measurable objective, authentic practice, an output artefact and a mastery-gate rubric.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="pm-meta">Common template</span>
-          <span class="nav-card-cta" data-i18n="cta-soon" aria-disabled="true" style="opacity:.6;cursor:default">In preparation</span>
-        </div>
-      </article>
-    </div>
-  </div>
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Skill</b>" data-es="Tipo: <b>Habilidad</b>">Type: <b>Skill</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: L3 only" data-es="Revisión: solo N3">Reviewer: L3 only</span>
+</div></div>
+<a class="tcard-cta" href="./1-instructional-designer/tooling-sprint/index.html" aria-label="Open training: Tooling Sprint" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: Tooling Sprint" data-aria-es="Abrir la formación: Sprint de Herramientas">Open training →</a>
+</div></article></div>
+</section>
+<section class="sector-block" aria-labelledby="lh-L2">
+<div class="sector-header"><span class="sector-badge">L2</span>
+<h2 class="sector-name" id="lh-L2" data-en="Learning Designer" data-es="Diseñador de Aprendizaje">Learning Designer</h2>
+<p class="sector-context" data-en="Design against a brief" data-es="Diseñar a partir de un brief">Design against a brief</p>
+<p class="sector-desc" data-en="From content to design decisions: duties, Bloom progression, framework fit and application craft against a real brief." data-es="Del contenido a las decisiones de diseño: funciones, progresión de Bloom, ajuste a marcos y oficio aplicado frente a un brief real.">From content to design decisions: duties, Bloom progression, framework fit and application craft against a real brief.</p></div>
+<div class="tgrid"><article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L2</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Learning Designer Practice Lab" data-es="Laboratorio de Práctica de Diseño">Learning Designer Practice Lab</h3>
+<p class="tcard-lead" data-en="Make design decisions under stakeholder constraints." data-es="Tomar decisiones de diseño bajo restricciones de los stakeholders.">Make design decisions under stakeholder constraints.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="Backward Design" data-es="Diseño inverso">Backward Design</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — Backward Design stages" data-es="Diseño — etapas del diseño inverso">Design — Backward Design stages</div>
+<ul class="rows"><li><span class="k d" data-en="Results" data-es="Resultados">Results</span><span data-en="Make a defensible design decision under real stakeholder constraints." data-es="Tomar una decisión de diseño defendible bajo restricciones reales de stakeholders.">Make a defensible design decision under real stakeholder constraints.</span></li><li><span class="k d" data-en="Evidence" data-es="Evidencia">Evidence</span><span data-en="Branching scenarios with consequence feedback as the evidence." data-es="Escenarios ramificados con feedback de consecuencias como evidencia.">Branching scenarios with consequence feedback as the evidence.</span></li><li><span class="k d" data-en="Plan" data-es="Plan">Plan</span><span data-en="Debrief each branch against the duty it tests." data-es="Repasar cada rama contra la función que evalúa.">Debrief each branch against the duty it tests.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Answer key for first-try choices and a rubric for the written tasks. Day 14: a new case." data-es="Answer key for first-try choices and a rubric for the written tasks. Day 14: a new case.">Answer key for first-try choices and a rubric for the written tasks. Day 14: a new case.</span></li><li><span class="k e">L3</span><span data-en="Day 30: a design decision documented in a real project and reviewed" data-es="Day 30: a design decision documented in a real project and reviewed">Day 30: a design decision documented in a real project and reviewed</span></li><li><span class="k e">L4</span><span data-en="Defensible designs. Indicator: design documents with a stated reason for each decision. Baseline: past documents" data-es="Defensible designs. Indicator: design documents with a stated reason for each decision. Baseline: past documents">Defensible designs. Indicator: design documents with a stated reason for each decision. Baseline: past documents</span></li></ul>
 
-  <!-- ── TOOLKIT ── -->
-  <div class="sector-block">
-    <div class="sector-header">
-      <div class="sector-header-left">
-        <span class="sector-badge">TK</span>
-        <h2 class="sector-name" data-i18n="lntk-name">Toolkit</h2>
-        <p class="sector-context" data-i18n="lntk-ctx">Cross-cutting · off-ladder</p>
-      </div>
-      <p class="sector-desc" data-i18n="lntk-desc">Tools that serve every level: interview rehearsal, the CUXedTech plugin and the accessibility audit guide.</p>
-    </div>
-    <div class="card-row card-row-4">
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c1-tag">Knowledge &amp; rehearsal</span>
-            <h3 data-i18n="c1-title">SaaS Training Bootcamp</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c1-desc">Ten gamified levels covering SCORM vs. xAPI, Rise vs. Storyline, LMS telemetry thinking, adult-learner gamification, and a full mock-panel rehearsal — timed, structured, no second takes.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c1-meta">10 levels · ~3h</span>
-          <a href="./toolkit/interview-rehearsal/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c11-tag">AI plugin · UX design</span>
-            <h3 data-i18n="c11-title">CUXedTech Plugin</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c11-desc">Claude plugin built after attending Antonio Estévez Funes's (BBVA) masterclass on UX Writing at the UPV. Five skills: UX Writing, Ocean Ink design system, integrated UX quality framework, AI disclosure, and routing. Learning by doing.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c11-meta">5 skills · v0.1.8 · downloadable</span>
-          <a href="./cuxedtech.html" class="nav-card-cta" data-i18n="cta-explore">Explore →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c22-tag">Applied design</span>
-            <h3 data-i18n="c22-title">CUXedTech in body</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c22-desc">Learning looks good. Ocean Ink applied to real learning interfaces, UX Writing in live microcopy, and 12 quality dimensions made visible in a deployable Claude plugin.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c22-meta">5 skills · v0.1.8 · interactive</span>
-          <a href="./cuxedtech.html" class="nav-card-cta" data-i18n="cta-explore">Explore →</a>
-        </div>
-      </article>
-      <article class="nav-card" data-open="false">
-        <div class="nav-card-head">
-          <div class="nav-card-head-text">
-            <span class="nav-card-tag" data-i18n="c24-tag">Accessibility · WCAG</span>
-            <h3 data-i18n="c24-title">WCAG 2.2 AA Audit Guide</h3>
-          </div>
-          <span class="nav-card-chevron" aria-hidden="true">▾</span>
-        </div>
-        <div class="nav-card-body">
-          <p data-i18n="c24-desc">Step-by-step guide to auditing web accessibility against WCAG 2.2 AA — 6-step process, keyboard testing, screen reader basics, contrast checks, most common fixes with before/after code, and a reusable report structure.</p>
-        </div>
-        <div class="nav-card-meta">
-          <span data-i18n="c24-meta">6 steps · 9 sections · ~90 min · reference</span>
-          <a href="./resources/index.html" class="nav-card-cta" data-i18n="cta-enter">Enter →</a>
-        </div>
-      </article>
-    </div>
-  </div>
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Decision</b>" data-es="Tipo: <b>Decisión</b>">Type: <b>Decision</b></span>
+<span class="chip" data-en="Effort: <b>L</b>" data-es="Esfuerzo: <b>L</b>">Effort: <b>L</b></span>
+<span class="chip" data-en="Reviewer: yes" data-es="Revisión: sí">Reviewer: yes</span>
+</div></div>
+<a class="tcard-cta" href="./2-learning-designer/learning-designer-duties/index.html" aria-label="Open training: Learning Designer Practice Lab" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: Learning Designer Practice Lab" data-aria-es="Abrir la formación: Laboratorio de Práctica de Diseño">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L2</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Dual-Track: Designer vs. LXA" data-es="Doble pista: Diseñador vs. LXA">Dual-Track: Designer vs. LXA</h3>
+<p class="tcard-lead" data-en="Move from designing a unit to designing an experience across stakeholders." data-es="Pasar de diseñar una unidad a diseñar una experiencia entre stakeholders.">Move from designing a unit to designing an experience across stakeholders.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="4C/ID" data-es="4C/ID">4C/ID</span><span class="mg" data-en="· Gagné event sequencing (events 6–8)" data-es="· secuenciación de eventos de Gagné (6–8)">· Gagné event sequencing (events 6–8)</span></div>
+<div class="rows-h" data-en="Design — 4C/ID phases" data-es="Diseño — fases 4C/ID">Design — 4C/ID phases</div>
+<ul class="rows"><li><span class="k d" data-en="Tasks" data-es="Tareas">Tasks</span><span data-en="Whole learning tasks: design a unit, then an experience across stakeholders." data-es="Tareas de aprendizaje completas: diseñar una unidad y luego una experiencia entre stakeholders.">Whole learning tasks: design a unit, then an experience across stakeholders.</span></li><li><span class="k d" data-en="Support" data-es="Apoyo">Support</span><span data-en="Supportive + procedural information for each track." data-es="Información de apoyo + procedimental para cada pista.">Supportive + procedural information for each track.</span></li><li><span class="k d" data-en="Practice" data-es="Práctica">Practice</span><span data-en="Part-task practice; compare Designer and LXA decisions." data-es="Práctica por partes; comparar decisiones de Diseñador y de LXA.">Part-task practice; compare Designer and LXA decisions.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Rubric by criterion, scored twice (before and after revision) so the gain is visible. Day 14: critique of a new brief." data-es="Rubric by criterion, scored twice (before and after revision) so the gain is visible. Day 14: critique of a new brief.">Rubric by criterion, scored twice (before and after revision) so the gain is visible. Day 14: critique of a new brief.</span></li><li><span class="k e">L3</span><span data-en="Day 30: stakeholder behaviours observed in a live design review" data-es="Day 30: stakeholder behaviours observed in a live design review">Day 30: stakeholder behaviours observed in a live design review</span></li><li><span class="k e">L4</span><span data-en="Experience-level designs. Indicator: designs accepted at first review. Baseline: your last three reviews" data-es="Experience-level designs. Indicator: designs accepted at first review. Baseline: your last three reviews">Experience-level designs. Indicator: designs accepted at first review. Baseline: your last three reviews</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Decision and design skill</b>" data-es="Tipo: <b>Decisión + diseño</b>">Type: <b>Decision and design skill</b></span>
+<span class="chip" data-en="Effort: <b>L</b>" data-es="Esfuerzo: <b>L</b>">Effort: <b>L</b></span>
+<span class="chip" data-en="Reviewer: yes" data-es="Revisión: sí">Reviewer: yes</span>
+</div></div>
+<a class="tcard-cta" href="./2-learning-designer/design-document/index.html" aria-label="Open training: Dual-Track: Designer vs. LXA" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: Dual-Track: Designer vs. LXA" data-aria-es="Abrir la formación: Doble pista: Diseñador vs. LXA">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L2</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="WIDA &amp; US K-12 ELL" data-es="WIDA y ELL K-12 de EE. UU.">WIDA &amp; US K-12 ELL</h3>
+<p class="tcard-lead" data-en="Use one framework&#x27;s terms in one market." data-es="Usar los términos de un marco en un mercado.">Use one framework&#x27;s terms in one market.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="ADDIE" data-es="ADDIE">ADDIE</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — ADDIE phases" data-es="Diseño — fases ADDIE">Design — ADDIE phases</div>
+<ul class="rows"><li><span class="k d" data-en="A" data-es="A">A</span><span data-en="Analyse one market&#x27;s framework terms and where they apply." data-es="Analizar los términos del marco de un mercado y dónde se aplican.">Analyse one market&#x27;s framework terms and where they apply.</span></li><li><span class="k d" data-en="D" data-es="D">D</span><span data-en="Design microlearning objectives per term." data-es="Diseñar objetivos de microlearning por término.">Design microlearning objectives per term.</span></li><li><span class="k d" data-en="D" data-es="D">D</span><span data-en="Develop the units; spaced review." data-es="Desarrollar las unidades; repaso espaciado.">Develop the units; spaced review.</span></li><li><span class="k d" data-en="I" data-es="I">I</span><span data-en="Place them in a sample plan." data-es="Ubicarlas en un plan de muestra.">Place them in a sample plan.</span></li><li><span class="k d" data-en="E" data-es="E">E</span><span data-en="Check recall against the framework." data-es="Comprobar el recuerdo contra el marco.">Check recall against the framework.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Item bank of recall and matching items, each tied to one objective. Day-14 retest with parallel items. Delivered as a mobile reminder at day 14." data-es="Item bank of recall and matching items, each tied to one objective. Day-14 retest with parallel items. Delivered as a mobile reminder at day 14.">Item bank of recall and matching items, each tied to one objective. Day-14 retest with parallel items. Delivered as a mobile reminder at day 14.</span></li><li><span class="k e">L3</span><span data-en="Not applicable: knowledge only" data-es="Not applicable: knowledge only">Not applicable: knowledge only</span></li><li><span class="k e">L4</span><span data-en="Not claimed. First check that US K-12 roles are in your target market" data-es="Not claimed. First check that US K-12 roles are in your target market">Not claimed. First check that US K-12 roles are in your target market</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Knowledge</b>" data-es="Tipo: <b>Conocimiento</b>">Type: <b>Knowledge</b></span>
+<span class="chip" data-en="Effort: <b>S</b>" data-es="Esfuerzo: <b>S</b>">Effort: <b>S</b></span>
+<span class="chip" data-en="Reviewer: no" data-es="Revisión: no">Reviewer: no</span>
+</div></div>
+<a class="tcard-cta" href="./2-learning-designer/language-learning-designer/index.html" aria-label="Open training: WIDA &amp; US K-12 ELL" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: WIDA &amp; US K-12 ELL" data-aria-es="Abrir la formación: WIDA y ELL K-12 de EE. UU.">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L2</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="UNICEF Application Strategy" data-es="Estrategia de Candidatura UNICEF">UNICEF Application Strategy</h3>
+<p class="tcard-lead" data-en="Show evidence against any terms of reference." data-es="Mostrar evidencia frente a cualquier términos de referencia.">Show evidence against any terms of reference.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="SAM" data-es="SAM">SAM</span><span class="mg" data-en="· Merrill&#x27;s First Principles" data-es="· Primeros Principios de Merrill">· Merrill&#x27;s First Principles</span></div>
+<div class="rows-h" data-en="Design — SAM phases" data-es="Diseño — fases SAM">Design — SAM phases</div>
+<ul class="rows"><li><span class="k d" data-en="Prep" data-es="Prep.">Prep</span><span data-en="Read terms of reference; map your evidence to each requirement." data-es="Leer los términos de referencia; mapear tu evidencia a cada requisito.">Read terms of reference; map your evidence to each requirement.</span></li><li><span class="k d" data-en="Design" data-es="Diseño">Design</span><span data-en="Draft the response against an exemplar; review and loop." data-es="Redactar la respuesta contra un ejemplo; revisar e iterar.">Draft the response against an exemplar; review and loop.</span></li><li><span class="k d" data-en="Develop" data-es="Desarrollo">Develop</span><span data-en="Produce the application pack; parallel brief for day 14." data-es="Producir el dosier de candidatura; brief paralelo para el día 14.">Produce the application pack; parallel brief for day 14.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Rubric on the evidence map and a new posting for day 14." data-es="Rubric on the evidence map and a new posting for day 14.">Rubric on the evidence map and a new posting for day 14.</span></li><li><span class="k e">L3</span><span data-en="Day 30: the map used in a real application" data-es="Day 30: the map used in a real application">Day 30: the map used in a real application</span></li><li><span class="k e">L4</span><span data-en="Applications that answer the requirements. Indicator: interview invitations per application. Baseline: past applications" data-es="Applications that answer the requirements. Indicator: interview invitations per application. Baseline: past applications">Applications that answer the requirements. Indicator: interview invitations per application. Baseline: past applications</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Skill: writing with evidence</b>" data-es="Tipo: <b>Habilidad: redactar con evidencia</b>">Type: <b>Skill: writing with evidence</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: yes" data-es="Revisión: sí">Reviewer: yes</span>
+</div></div>
+<a class="tcard-cta" href="./2-learning-designer/requirements-to-evidence/index.html" aria-label="Open training: UNICEF Application Strategy" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: UNICEF Application Strategy" data-aria-es="Abrir la formación: Estrategia de Candidatura UNICEF">Open training →</a>
+</div></article></div>
+</section>
+<section class="sector-block" aria-labelledby="lh-L3">
+<div class="sector-header"><span class="sector-badge">L3</span>
+<h2 class="sector-name" id="lh-L3" data-en="Learning Experience Designer" data-es="Diseñador de Experiencia de Aprendizaje">Learning Experience Designer</h2>
+<p class="sector-context" data-en="Shape the whole experience" data-es="Dar forma a toda la experiencia">Shape the whole experience</p>
+<p class="sector-desc" data-en="Beyond a single unit: language design, live delivery, UX/UI and learner research that shape the whole experience." data-es="Más allá de una unidad: diseño de lengua, impartición en vivo, UX/UI e investigación con el aprendiz que dan forma a toda la experiencia.">Beyond a single unit: language design, live delivery, UX/UI and learner research that shape the whole experience.</p></div>
+<div class="tgrid"><article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L3</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Language Learning Experience Designer" data-es="Diseñador de Experiencia de Aprendizaje de Lenguas">Language Learning Experience Designer</h3>
+<p class="tcard-lead" data-en="Align descriptor, task and assessment." data-es="Alinear descriptor, tarea y evaluación.">Align descriptor, task and assessment.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="Backward Design" data-es="Diseño inverso">Backward Design</span><span class="mg" data-en="· Merrill&#x27;s First Principles" data-es="· Primeros Principios de Merrill">· Merrill&#x27;s First Principles</span></div>
+<div class="rows-h" data-en="Design — Backward Design stages" data-es="Diseño — etapas del diseño inverso">Design — Backward Design stages</div>
+<ul class="rows"><li><span class="k d" data-en="Results" data-es="Resultados">Results</span><span data-en="Start from the CEFR descriptor as the desired result." data-es="Partir del descriptor MCER como resultado deseado.">Start from the CEFR descriptor as the desired result.</span></li><li><span class="k d" data-en="Evidence" data-es="Evidencia">Evidence</span><span data-en="The task is the evidence; assessment mirrors the descriptor." data-es="La tarea es la evidencia; la evaluación refleja el descriptor.">The task is the evidence; assessment mirrors the descriptor.</span></li><li><span class="k d" data-en="Plan" data-es="Plan">Plan</span><span data-en="Guided construction builds up to it." data-es="La construcción guiada lleva hasta ahí.">Guided construction builds up to it.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Alignment checker that scores each task against its descriptor. Day 14: align a new task." data-es="Alignment checker that scores each task against its descriptor. Day 14: align a new task.">Alignment checker that scores each task against its descriptor. Day 14: align a new task.</span></li><li><span class="k e">L3</span><span data-en="Day 30: a client or tutor review of a real task" data-es="Day 30: a client or tutor review of a real task">Day 30: a client or tutor review of a real task</span></li><li><span class="k e">L4</span><span data-en="Aligned language designs. Indicator: share of tasks that pass an alignment review. Baseline: past designs" data-es="Aligned language designs. Indicator: share of tasks that pass an alignment review. Baseline: past designs">Aligned language designs. Indicator: share of tasks that pass an alignment review. Baseline: past designs</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Design skill and decisions</b>" data-es="Tipo: <b>Diseño + decisiones</b>">Type: <b>Design skill and decisions</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: L3 only" data-es="Revisión: solo N3">Reviewer: L3 only</span>
+</div></div>
+<a class="tcard-cta" href="./3-learning-experience-designer/language-lxd/index.html" aria-label="Open training: Language Learning Experience Designer" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: Language Learning Experience Designer" data-aria-es="Abrir la formación: Diseñador de Experiencia de Aprendizaje de Lenguas">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L3</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Live Facilitation &amp; Webinar Design" data-es="Facilitación en Vivo y Diseño de Webinar">Live Facilitation &amp; Webinar Design</h3>
+<p class="tcard-lead" data-en="Run a live session that holds attention and reaches its objective." data-es="Impartir una sesión en vivo que sostiene la atención y alcanza su objetivo.">Run a live session that holds attention and reaches its objective.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="SAM" data-es="SAM">SAM</span><span class="mg" data-en="· ARCS for motivation" data-es="· ARCS para la motivación">· ARCS for motivation</span></div>
+<div class="rows-h" data-en="Design — SAM phases" data-es="Diseño — fases SAM">Design — SAM phases</div>
+<ul class="rows"><li><span class="k d" data-en="Prep" data-es="Prep.">Prep</span><span data-en="Plan for attention and relevance (ARCS); set the live objective." data-es="Planificar atención y relevancia (ARCS); fijar el objetivo en vivo.">Plan for attention and relevance (ARCS); set the live objective.</span></li><li><span class="k d" data-en="Design" data-es="Diseño">Design</span><span data-en="Prototype the run sheet and engagement beats; dry-run." data-es="Prototipar el guion y los momentos de participación; ensayo.">Prototype the run sheet and engagement beats; dry-run.</span></li><li><span class="k d" data-en="Develop" data-es="Desarrollo">Develop</span><span data-en="Deliver; record a 30-min webinar; review with feedback." data-es="Impartir; grabar un webinar de 30 min; revisar con feedback.">Deliver; record a 30-min webinar; review with feedback.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Observer checklist applied to a recorded or live practice session. A quiz cannot prove this skill. Day 14: a second session on a new topic." data-es="Observer checklist applied to a recorded or live practice session. A quiz cannot prove this skill. Day 14: a second session on a new topic.">Observer checklist applied to a recorded or live practice session. A quiz cannot prove this skill. Day 14: a second session on a new topic.</span></li><li><span class="k e">L3</span><span data-en="Day 30: an observed live session at work, same checklist" data-es="Day 30: an observed live session at work, same checklist">Day 30: an observed live session at work, same checklist</span></li><li><span class="k e">L4</span><span data-en="Sessions that reach their objective. Indicator: sessions that meet the checklist criterion. Baseline: your first session" data-es="Sessions that reach their objective. Indicator: sessions that meet the checklist criterion. Baseline: your first session">Sessions that reach their objective. Indicator: sessions that meet the checklist criterion. Baseline: your first session</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Soft skill</b>" data-es="Tipo: <b>Habilidad blanda</b>">Type: <b>Soft skill</b></span>
+<span class="chip" data-en="Effort: <b>L</b>" data-es="Esfuerzo: <b>L</b>">Effort: <b>L</b></span>
+<span class="chip" data-en="Reviewer: yes" data-es="Revisión: sí">Reviewer: yes</span>
+</div></div>
+<a class="tcard-cta" href="./3-learning-experience-designer/facilitation/index.html" aria-label="Open training: Live Facilitation &amp; Webinar Design" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: Live Facilitation &amp; Webinar Design" data-aria-es="Abrir la formación: Facilitación en Vivo y Diseño de Webinar">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L3</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="UX/UI Design for Learning" data-es="Diseño UX/UI para el Aprendizaje">UX/UI Design for Learning</h3>
+<p class="tcard-lead" data-en="An annotated wireframe for each of three interaction types." data-es="Un wireframe anotado para cada uno de tres tipos de interacción.">An annotated wireframe for each of three interaction types.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="SAM" data-es="SAM">SAM</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — SAM phases" data-es="Diseño — fases SAM">Design — SAM phases</div>
+<ul class="rows"><li><span class="k d" data-en="Prep" data-es="Prep.">Prep</span><span data-en="Before-and-after of three interaction types; scope the task." data-es="Antes-y-después de tres tipos de interacción; delimitar la tarea.">Before-and-after of three interaction types; scope the task.</span></li><li><span class="k d" data-en="Design" data-es="Diseño">Design</span><span data-en="Prototype each annotated wireframe; review against heuristics." data-es="Prototipar cada wireframe anotado; revisar contra heurísticas.">Prototype each annotated wireframe; review against heuristics.</span></li><li><span class="k d" data-en="Develop" data-es="Desarrollo">Develop</span><span data-en="Produce the three wireframes as portfolio evidence." data-es="Producir los tres wireframes como evidencia de portafolio.">Produce the three wireframes as portfolio evidence.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Wireframe rubric and a new objective for day 14." data-es="Wireframe rubric and a new objective for day 14.">Wireframe rubric and a new objective for day 14.</span></li><li><span class="k e">L3</span><span data-en="Day 30: a wireframe used in a real project and tested" data-es="Day 30: a wireframe used in a real project and tested">Day 30: a wireframe used in a real project and tested</span></li><li><span class="k e">L4</span><span data-en="Interactions that fit objectives. Indicator: wireframes accepted after a usability check" data-es="Interactions that fit objectives. Indicator: wireframes accepted after a usability check">Interactions that fit objectives. Indicator: wireframes accepted after a usability check</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Skill</b>" data-es="Tipo: <b>Habilidad</b>">Type: <b>Skill</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: yes" data-es="Revisión: sí">Reviewer: yes</span>
+</div></div>
+<a class="tcard-cta" href="./3-learning-experience-designer/ux-ui/index.html" aria-label="Open training: UX/UI Design for Learning" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: UX/UI Design for Learning" data-aria-es="Abrir la formación: Diseño UX/UI para el Aprendizaje">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L3</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Learner Experience Lab" data-es="Laboratorio de Experiencia del Aprendiz">Learner Experience Lab</h3>
+<p class="tcard-lead" data-en="Research and test a design with the learner." data-es="Investigar y probar un diseño con el aprendiz.">Research and test a design with the learner.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="SAM" data-es="SAM">SAM</span><span class="mg" data-en="· Merrill&#x27;s First Principles" data-es="· Primeros Principios de Merrill">· Merrill&#x27;s First Principles</span></div>
+<div class="rows-h" data-en="Design — SAM phases" data-es="Diseño — fases SAM">Design — SAM phases</div>
+<ul class="rows"><li><span class="k d" data-en="Prep" data-es="Prep.">Prep</span><span data-en="Frame a research question about a real design." data-es="Plantear una pregunta de investigación sobre un diseño real.">Frame a research question about a real design.</span></li><li><span class="k d" data-en="Design" data-es="Diseño">Design</span><span data-en="Prototype the test; run it with learners." data-es="Prototipar la prueba; ejecutarla con aprendices.">Prototype the test; run it with learners.</span></li><li><span class="k d" data-en="Develop" data-es="Desarrollo">Develop</span><span data-en="Revise the design from what you observed." data-es="Revisar el diseño a partir de lo observado.">Revise the design from what you observed.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Test plan and findings scored on a rubric. Day 14: plan a second test. Training format is still to be decided." data-es="Test plan and findings scored on a rubric. Day 14: plan a second test. Training format is still to be decided.">Test plan and findings scored on a rubric. Day 14: plan a second test. Training format is still to be decided.</span></li><li><span class="k e">L3</span><span data-en="Day 30: a test run on a real project" data-es="Day 30: a test run on a real project">Day 30: a test run on a real project</span></li><li><span class="k e">L4</span><span data-en="Designs revised from evidence. Indicator: share of designs revised after a test" data-es="Designs revised from evidence. Indicator: share of designs revised after a test">Designs revised from evidence. Indicator: share of designs revised after a test</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Skill</b>" data-es="Tipo: <b>Habilidad</b>">Type: <b>Skill</b></span>
+<span class="chip" data-en="Effort: <b>L</b>" data-es="Esfuerzo: <b>L</b>">Effort: <b>L</b></span>
+<span class="chip" data-en="Reviewer: yes" data-es="Revisión: sí">Reviewer: yes</span>
+</div></div>
+<span class="tcard-dev" data-en="In development — not yet published" data-es="En desarrollo — aún no publicado">In development — not yet published</span>
+</div></article></div>
+</section>
+<section class="sector-block" aria-labelledby="lh-L4">
+<div class="sector-header"><span class="sector-badge">L4</span>
+<h2 class="sector-name" id="lh-L4" data-en="Learning Architect" data-es="Arquitecto de Aprendizaje">Learning Architect</h2>
+<p class="sector-context" data-en="From pedagogy to proof" data-es="De la pedagogía a la evidencia">From pedagogy to proof</p>
+<p class="sector-desc" data-en="The technical arm: learning-data architecture, developer track, MedTech simulators, measurement, frameworks and SCORM/LMS delivery." data-es="El brazo técnico: arquitectura de datos de aprendizaje, pista de desarrollo, simuladores MedTech, medición, marcos y despliegue SCORM/LMS.">The technical arm: learning-data architecture, developer track, MedTech simulators, measurement, frameworks and SCORM/LMS delivery.</p></div>
+<div class="tgrid"><article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L4</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="LRS Architecture" data-es="Arquitectura de LRS">LRS Architecture</h3>
+<p class="tcard-lead" data-en="Send correct data to the learning record store." data-es="Enviar los datos correctos al learning record store (LRS).">Send correct data to the learning record store.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="SAM" data-es="SAM">SAM</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — SAM phases" data-es="Diseño — fases SAM">Design — SAM phases</div>
+<ul class="rows"><li><span class="k d" data-en="Prep" data-es="Prep.">Prep</span><span data-en="Predict what the store must receive; agree the statement schema." data-es="Predecir qué debe recibir el store; acordar el esquema de statements.">Predict what the store must receive; agree the statement schema.</span></li><li><span class="k d" data-en="Design" data-es="Diseño">Design</span><span data-en="Build a test page that fires the full set; run it." data-es="Construir una página de prueba que dispara el conjunto completo; ejecutarla.">Build a test page that fires the full set; run it.</span></li><li><span class="k d" data-en="Develop" data-es="Desarrollo">Develop</span><span data-en="Verify statements landed; rebuild the actor–verb–object trio on day 14." data-es="Verificar que los statements llegaron; reconstruir la tríada actor–verbo–objeto el día 14.">Verify statements landed; rebuild the actor–verb–object trio on day 14.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Learner predicts what the store will hold, then the real statements are compared with the prediction. Day 14: debug a broken statement." data-es="Learner predicts what the store will hold, then the real statements are compared with the prediction. Day 14: debug a broken statement.">Learner predicts what the store will hold, then the real statements are compared with the prediction. Day 14: debug a broken statement.</span></li><li><span class="k e">L3</span><span data-en="Day 30: a tracking design built into a real course" data-es="Day 30: a tracking design built into a real course">Day 30: a tracking design built into a real course</span></li><li><span class="k e">L4</span><span data-en="Trustworthy learning data. Indicator: share of statements that pass validation in the store. Baseline: a test course" data-es="Trustworthy learning data. Indicator: share of statements that pass validation in the store. Baseline: a test course">Trustworthy learning data. Indicator: share of statements that pass validation in the store. Baseline: a test course</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Skill: architecture and code</b>" data-es="Tipo: <b>Habilidad: arquitectura y código</b>">Type: <b>Skill: architecture and code</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: L3 only" data-es="Revisión: solo N3">Reviewer: L3 only</span>
+</div></div>
+<a class="tcard-cta" href="./4-learning-architect/learning-data/lrs/index.html" aria-label="Open training: LRS Architecture" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: LRS Architecture" data-aria-es="Abrir la formación: Arquitectura de LRS">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L4</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="xAPI Scripting in Articulate 360" data-es="Scripting xAPI en Articulate 360">xAPI Scripting in Articulate 360</h3>
+<p class="tcard-lead" data-en="Make a published course send the statements the design promised." data-es="Hacer que un curso publicado envíe los statements que el diseño prometió.">Make a published course send the statements the design promised.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="SAM" data-es="SAM">SAM</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — SAM phases" data-es="Diseño — fases SAM">Design — SAM phases</div>
+<ul class="rows"><li><span class="k d" data-en="Prep" data-es="Prep.">Prep</span><span data-en="Predict the statements the design promised; map triggers." data-es="Predecir los statements que el diseño prometió; mapear triggers.">Predict the statements the design promised; map triggers.</span></li><li><span class="k d" data-en="Design" data-es="Diseño">Design</span><span data-en="Build a reusable statement sender in the course; run it." data-es="Construir un emisor de statements reutilizable en el curso; ejecutarlo.">Build a reusable statement sender in the course; run it.</span></li><li><span class="k d" data-en="Develop" data-es="Desarrollo">Develop</span><span data-en="Verify the data in the LRS; fix and re-run." data-es="Verificar los datos en el LRS; corregir y reejecutar.">Verify the data in the LRS; fix and re-run.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Automatic check that the learner&#x27;s pseudonymous actor appears in the test store with the expected statement. Day 14: fix a new broken trigger." data-es="Automatic check that the learner&#x27;s pseudonymous actor appears in the test store with the expected statement. Day 14: fix a new broken trigger.">Automatic check that the learner&#x27;s pseudonymous actor appears in the test store with the expected statement. Day 14: fix a new broken trigger.</span></li><li><span class="k e">L3</span><span data-en="Day 30: triggers verified in a published course" data-es="Day 30: triggers verified in a published course">Day 30: triggers verified in a published course</span></li><li><span class="k e">L4</span><span data-en="Courses that report what they promised. Indicator: promised statements received per course" data-es="Courses that report what they promised. Indicator: promised statements received per course">Courses that report what they promised. Indicator: promised statements received per course</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Skill: code</b>" data-es="Tipo: <b>Habilidad: código</b>">Type: <b>Skill: code</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: L3 only" data-es="Revisión: solo N3">Reviewer: L3 only</span>
+</div></div>
+<a class="tcard-cta" href="./4-learning-architect/learning-data/scripting/index.html" aria-label="Open training: xAPI Scripting in Articulate 360" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: xAPI Scripting in Articulate 360" data-aria-es="Abrir la formación: Scripting xAPI en Articulate 360">Open training →</a>
+</div></article>
+<article class="tcard"><div class="sim"><span class="tag3d">4D</span><span class="ai" data-en="AI-generated preview" data-es="Vista previa generada por IA">AI-generated preview</span><svg viewBox="0 0 440 116" role="img" aria-label="Suturing simulator preview: two tissue edges joined by a gold running stitch">
+<defs><linearGradient id="skinZero-ErrorSuturingSimulator" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3b4a"/><stop offset="1" stop-color="#3a2029"/></linearGradient></defs>
+<path d="M30,20 C120,8 320,8 410,20 L410,52 C320,42 120,42 30,52 Z" fill="url(#skinZero-ErrorSuturingSimulator" opacity=".9"/>
+<path d="M30,96 C120,108 320,108 410,96 L410,64 C320,74 120,74 30,64 Z" fill="url(#skinZero-ErrorSuturingSimulator" opacity=".9"/>
+<line x1="30" y1="58" x2="410" y2="58" stroke="#E8A33C" stroke-width="1" opacity=".35" stroke-dasharray="3 5"/>
+<path d="M60,58 L92,34 L124,58 L156,34 L188,58 L220,34 L252,58 L284,34 L316,58 L348,34 L380,58" fill="none" stroke="#F3B861" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="620" stroke-dashoffset="620"><animate attributeName="stroke-dashoffset" from="620" to="0" dur="2.4s" fill="freeze"/></path>
+<g fill="#F3B861"><circle cx="60" cy="58" r="2.6"/><circle cx="124" cy="58" r="2.6"/><circle cx="188" cy="58" r="2.6"/><circle cx="252" cy="58" r="2.6"/><circle cx="316" cy="58" r="2.6"/><circle cx="380" cy="58" r="2.6"/></g>
+</svg></div><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L4</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Zero-Error Suturing Simulator" data-es="Simulador de Surcido de Cero Errores">Zero-Error Suturing Simulator</h3>
+<p class="tcard-lead" data-en="Recognise single against double layer and perform the critical step to mastery." data-es="Reconocer capa simple frente a doble y ejecutar el paso crítico con un estándar de cero errores.">Recognise single against double layer and perform the critical step to mastery.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="ADDIE" data-es="ADDIE">ADDIE</span><span class="mg" data-en="· TWI Job Instruction (JI) at the bench" data-es="· TWI Job Instruction (JI) en el banco">· TWI Job Instruction (JI) at the bench</span></div>
+<div class="rows-h" data-en="Design — ADDIE phases" data-es="Diseño — fases ADDIE">Design — ADDIE phases</div>
+<ul class="rows"><li><span class="k d" data-en="A" data-es="A">A</span><span data-en="Job/task analysis of the suture; isolate the critical step and the single-vs-double-layer decision (DIF)." data-es="Análisis de tarea del surcido; aislar el paso crítico y la decisión capa simple/doble (DIF).">Job/task analysis of the suture; isolate the critical step and the single-vs-double-layer decision (DIF).</span></li><li><span class="k d" data-en="D" data-es="D">D</span><span data-en="Zero-error objective on the critical step; TWI Job Instruction as the method; mastery gate." data-es="Objetivo de cero errores en el paso crítico; TWI Job Instruction como método; gate de maestría.">Zero-error objective on the critical step; TWI Job Instruction as the method; mastery gate.</span></li><li><span class="k d" data-en="D" data-es="D">D</span><span data-en="Build the 3D/4D simulator scene; SCORM wrapper + xAPI; capture each failed critical step." data-es="Construir la escena del simulador 3D/4D; envoltorio SCORM + xAPI; capturar cada paso crítico fallado.">Build the 3D/4D simulator scene; SCORM wrapper + xAPI; capture each failed critical step.</span></li><li><span class="k d" data-en="I" data-es="I">I</span><span data-en="Unlimited attempts; TWI JI at the bench — prepare, present, try-out, follow-up." data-es="Intentos ilimitados; TWI JI en el banco: preparar, presentar, probar, seguir.">Unlimited attempts; TWI JI at the bench — prepare, present, try-out, follow-up.</span></li><li><span class="k d" data-en="E" data-es="E">E</span><span data-en="Zero-error gate; completion never counts as passing; L3 on-the-line checklist." data-es="Gate de cero errores; completar nunca cuenta como aprobar; checklist N3 en línea.">Zero-error gate; completion never counts as passing; L3 on-the-line checklist.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Keep the zero-error gate. Add xAPI beside the SCORM wrapper that already loads, and record each failed critical step. Day 14: a second run." data-es="Mantener el gate de cero errores. Añadir xAPI junto al envoltorio SCORM y registrar cada paso crítico fallado. Día 14: una segunda ejecución.">Keep the zero-error gate. Add xAPI beside the SCORM wrapper that already loads, and record each failed critical step. Day 14: a second run.</span></li><li><span class="k e">L3</span><span data-en="When possible: an on-the-line observation checklist" data-es="Cuando sea posible: un checklist de observación en la línea.">When possible: an on-the-line observation checklist</span></li><li><span class="k e">L4</span><span data-en="Fewer errors on the critical step. Indicator: error or rework rate on that step, from the plant&#x27;s own data. Baseline: before launch" data-es="Menos errores en el paso crítico. Indicador: tasa de error o retrabajo en ese paso, con los datos de la propia planta. Línea base: antes del lanzamiento.">Fewer errors on the critical step. Indicator: error or rework rate on that step, from the plant&#x27;s own data. Baseline: before launch</span></li></ul>
+<div class="honest" data-en="Honest level: the simulator verifies the layer decision and the step sequence (L2). The motor skill itself is verified at L3, supervised on the line. AI-assisted, human-approved · EU AI Act Art. 50." data-es="Nivel honesto: el simulador verifica la decisión de capa y la secuencia de pasos (N2). La destreza motora se verifica en N3, supervisada en la línea. Asistido por IA, aprobado por humano · Ley de IA de la UE, Art. 50.">Honest level: the simulator verifies the layer decision and the step sequence (L2). The motor skill itself is verified at L3, supervised on the line. AI-assisted, human-approved · EU AI Act Art. 50.</div>
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Understanding first, skill second</b>" data-es="Tipo: <b>Comprensión → destreza</b>">Type: <b>Understanding first, skill second</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: L3 only" data-es="Revisión: solo N3">Reviewer: L3 only</span>
+</div></div>
+<a class="tcard-cta" href="./4-learning-architect/suturing-simulators/simulador-4d/index.html" aria-label="Open the 4D simulator: Zero-Error Suturing" data-en="Open the 4D simulator →" data-es="Abrir el simulador 4D →" data-aria-en="Open the 4D simulator: Zero-Error Suturing" data-aria-es="Abrir el simulador 4D: Surcido de Cero Errores">Open the 4D simulator →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L4</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="CEFR Learning Metrics Architect" data-es="Arquitecto de Métricas de Aprendizaje MCER">CEFR Learning Metrics Architect</h3>
+<p class="tcard-lead" data-en="A metrics brief that evidences learning." data-es="Un brief de métricas que evidencia el aprendizaje.">A metrics brief that evidences learning.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="Backward Design" data-es="Diseño inverso">Backward Design</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — Backward Design stages" data-es="Diseño — etapas del diseño inverso">Design — Backward Design stages</div>
+<ul class="rows"><li><span class="k d" data-en="Results" data-es="Resultados">Results</span><span data-en="Start from what must be evidenced; define the metric." data-es="Partir de lo que hay que evidenciar; definir la métrica.">Start from what must be evidenced; define the metric.</span></li><li><span class="k d" data-en="Evidence" data-es="Evidencia">Evidence</span><span data-en="Diagnose the current data; design the statements that prove it." data-es="Diagnosticar los datos actuales; diseñar los statements que lo prueban.">Diagnose the current data; design the statements that prove it.</span></li><li><span class="k d" data-en="Plan" data-es="Plan">Plan</span><span data-en="Build the metrics brief; validate against a sample." data-es="Construir el brief de métricas; validar contra una muestra.">Build the metrics brief; validate against a sample.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Checker scores the learner&#x27;s evidence plan against the descriptor set. Day 14: diagnose a new dashboard." data-es="Checker scores the learner&#x27;s evidence plan against the descriptor set. Day 14: diagnose a new dashboard.">Checker scores the learner&#x27;s evidence plan against the descriptor set. Day 14: diagnose a new dashboard.</span></li><li><span class="k e">L3</span><span data-en="Day 30: an evidence plan used in a real project" data-es="Day 30: an evidence plan used in a real project">Day 30: an evidence plan used in a real project</span></li><li><span class="k e">L4</span><span data-en="Honest reporting. Indicator: reports whose claims match their evidence level, judged by a reviewer" data-es="Honest reporting. Indicator: reports whose claims match their evidence level, judged by a reviewer">Honest reporting. Indicator: reports whose claims match their evidence level, judged by a reviewer</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Decision and design skill</b>" data-es="Tipo: <b>Decisión + diseño</b>">Type: <b>Decision and design skill</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: L3 only" data-es="Revisión: solo N3">Reviewer: L3 only</span>
+</div></div>
+<a class="tcard-cta" href="./4-learning-architect/cefr-metrics/index.html" aria-label="Open training: CEFR Learning Metrics Architect" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: CEFR Learning Metrics Architect" data-aria-es="Abrir la formación: Arquitecto de Métricas de Aprendizaje MCER">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L4</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="EU Frameworks" data-es="Marcos de la UE">EU Frameworks</h3>
+<p class="tcard-lead" data-en="Map job tasks to competences." data-es="Mapear tareas del puesto a competencias.">Map job tasks to competences.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="ADDIE" data-es="ADDIE">ADDIE</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — ADDIE phases" data-es="Diseño — fases ADDIE">Design — ADDIE phases</div>
+<ul class="rows"><li><span class="k d" data-en="A" data-es="A">A</span><span data-en="Analyse the job tasks and the target framework." data-es="Analizar las tareas del puesto y el marco objetivo.">Analyse the job tasks and the target framework.</span></li><li><span class="k d" data-en="D" data-es="D">D</span><span data-en="Design microlearning that maps task → competence." data-es="Diseñar microlearning que mapea tarea → competencia.">Design microlearning that maps task → competence.</span></li><li><span class="k d" data-en="D" data-es="D">D</span><span data-en="Develop the units." data-es="Desarrollar las unidades.">Develop the units.</span></li><li><span class="k d" data-en="I" data-es="I">I</span><span data-en="Place them against the framework." data-es="Ubicarlas frente al marco.">Place them against the framework.</span></li><li><span class="k d" data-en="E" data-es="E">E</span><span data-en="Check recall and the mapping." data-es="Comprobar el recuerdo y el mapeo.">Check recall and the mapping.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Item bank of recall and matching items, each tied to one objective. Day-14 retest with parallel items. Delivered as a mobile reminder at day 14." data-es="Item bank of recall and matching items, each tied to one objective. Day-14 retest with parallel items. Delivered as a mobile reminder at day 14.">Item bank of recall and matching items, each tied to one objective. Day-14 retest with parallel items. Delivered as a mobile reminder at day 14.</span></li><li><span class="k e">L3</span><span data-en="Not applicable: knowledge only" data-es="Not applicable: knowledge only">Not applicable: knowledge only</span></li><li><span class="k e">L4</span><span data-en="Not claimed. First check that target employers use these frameworks" data-es="Not claimed. First check that target employers use these frameworks">Not claimed. First check that target employers use these frameworks</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Knowledge</b>" data-es="Tipo: <b>Conocimiento</b>">Type: <b>Knowledge</b></span>
+<span class="chip" data-en="Effort: <b>S</b>" data-es="Esfuerzo: <b>S</b>">Effort: <b>S</b></span>
+<span class="chip" data-en="Reviewer: no" data-es="Revisión: no">Reviewer: no</span>
+</div></div>
+<a class="tcard-cta" href="./4-learning-architect/competency-frameworks/index.html" aria-label="Open training: EU Frameworks" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: EU Frameworks" data-aria-es="Abrir la formación: Marcos de la UE">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L4</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="GitHub → SCORM → LMS Guide" data-es="Guía GitHub → SCORM → LMS">GitHub → SCORM → LMS Guide</h3>
+<p class="tcard-lead" data-en="Publish a package that works in the learning management system." data-es="Publicar un paquete que funciona en el learning management system.">Publish a package that works in the learning management system.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="SAM" data-es="SAM">SAM</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — SAM phases" data-es="Diseño — fases SAM">Design — SAM phases</div>
+<ul class="rows"><li><span class="k d" data-en="Prep" data-es="Prep.">Prep</span><span data-en="Scope the packaging steps and the target LMS." data-es="Delimitar los pasos de empaquetado y el LMS objetivo.">Scope the packaging steps and the target LMS.</span></li><li><span class="k d" data-en="Design" data-es="Diseño">Design</span><span data-en="Screencast + job aid per command; dry-run on SCORM Cloud." data-es="Screencast + ayuda de trabajo por comando; ensayo en SCORM Cloud.">Screencast + job aid per command; dry-run on SCORM Cloud.</span></li><li><span class="k d" data-en="Develop" data-es="Desarrollo">Develop</span><span data-en="Publish a working package; verify the upload." data-es="Publicar un paquete que funciona; verificar la carga.">Publish a working package; verify the upload.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Learner uploads the package to a test LMS and the launch result is recorded. Day 14: publish from scratch." data-es="Learner uploads the package to a test LMS and the launch result is recorded. Day 14: publish from scratch.">Learner uploads the package to a test LMS and the launch result is recorded. Day 14: publish from scratch.</span></li><li><span class="k e">L3</span><span data-en="Day 30: packages published in real work" data-es="Day 30: packages published in real work">Day 30: packages published in real work</span></li><li><span class="k e">L4</span><span data-en="Packages that work first time. Indicator: first-attempt pass rate in the learning system. Baseline: your last releases" data-es="Packages that work first time. Indicator: first-attempt pass rate in the learning system. Baseline: your last releases">Packages that work first time. Indicator: first-attempt pass rate in the learning system. Baseline: your last releases</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Procedure</b>" data-es="Tipo: <b>Procedimiento</b>">Type: <b>Procedure</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: L3 only" data-es="Revisión: solo N3">Reviewer: L3 only</span>
+</div></div>
+<a class="tcard-cta" href="./4-learning-architect/deploy-guides/scorm-guide/index.html" aria-label="Open training: GitHub → SCORM → LMS Guide" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: GitHub → SCORM → LMS Guide" data-aria-es="Abrir la formación: Guía GitHub → SCORM → LMS">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L4</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Pandemic Protocol" data-es="Protocolo de Pandemia">Pandemic Protocol</h3>
+<p class="tcard-lead" data-en="" data-es="Ejecutar los pasos críticos del protocolo en el orden correcto, sin errores."></p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="TWI — Job Instruction (JI)" data-es="TWI — Job Instruction (JI)">TWI — Job Instruction (JI)</span><span class="mg" data-en="· Gagné event sequencing · zero-error gate" data-es="· secuenciación de eventos de Gagné · gate de cero errores">· Gagné event sequencing · zero-error gate</span></div>
+<div class="rows-h" data-en="Design — TWI — Job Instruction (JI) steps" data-es="Diseño — pasos TWI — Job Instruction (JI)">Design — TWI — Job Instruction (JI) steps</div>
+<ul class="rows"><li><span class="k d" data-en="Prepare" data-es="Preparar">Prepare</span><span data-en="Prepare: the protocol steps and when to isolate or report." data-es="Preparar: los pasos del protocolo y cuándo aislar o reportar.">Prepare: the protocol steps and when to isolate or report.</span></li><li><span class="k d" data-en="Present" data-es="Presentar">Present</span><span data-en="Present the correct order with the critical steps marked." data-es="Presentar el orden correcto con los pasos críticos marcados.">Present the correct order with the critical steps marked.</span></li><li><span class="k d" data-en="Try-out" data-es="Probar">Try-out</span><span data-en="Try-out in a scenario; zero errors on critical steps." data-es="Probar en un escenario; cero errores en los pasos críticos.">Try-out in a scenario; zero errors on critical steps.</span></li><li><span class="k d" data-en="Follow-up" data-es="Seguir">Follow-up</span><span data-en="Follow-up: a new scenario on day 14." data-es="Seguir: un escenario nuevo el día 14.">Follow-up: a new scenario on day 14.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Scenario with the protocol&#x27;s critical steps (for example the order of protective steps and when to isolate or report), scored against a key. Zero errors on critical steps, 80% on the rest. Day 14: a new scenario." data-es="Escenario con los pasos críticos del protocolo (por ejemplo, el orden de los pasos de protección y cuándo aislar o reportar), puntuado contra una clave. Cero errores en los pasos críticos, 80% en el resto. Día 14: un escenario nuevo.">Scenario with the protocol&#x27;s critical steps (for example the order of protective steps and when to isolate or report), scored against a key. Zero errors on critical steps, 80% on the rest. Day 14: a new scenario.</span></li><li><span class="k e">L3</span><span data-en="Day 30: an on-the-job observation checklist completed by a supervisor" data-es="Día 30: un checklist de observación en el puesto completado por un supervisor.">Day 30: an on-the-job observation checklist completed by a supervisor</span></li><li><span class="k e">L4</span><span data-en="Fewer protocol breaches. Indicator: breaches or near-misses reported per period, from the employer&#x27;s own records. Baseline: the period before launch" data-es="Menos incumplimientos del protocolo. Indicador: incumplimientos o cuasi-incidentes reportados por período, con los registros del propio empleador. Línea base: el período anterior al lanzamiento.">Fewer protocol breaches. Indicator: breaches or near-misses reported per period, from the employer&#x27;s own records. Baseline: the period before launch</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Procedure and decision, safety-critical</b>" data-es="Tipo: <b>Procedimiento y decisión, crítico para la seguridad</b>">Type: <b>Procedure and decision, safety-critical</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: L3 only" data-es="Revisión: solo N3">Reviewer: L3 only</span>
+</div></div>
+<span class="tcard-dev" data-en="In development — not yet published" data-es="En desarrollo — aún no publicado">In development — not yet published</span>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L4</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Environmental Health and Safety" data-es="Salud y Seguridad Ambiental (EHS)">Environmental Health and Safety</h3>
+<p class="tcard-lead" data-en="" data-es="Conocer y decidir sobre los peligros, y seguir el procedimiento sin errores en lo crítico."></p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="ADDIE" data-es="ADDIE">ADDIE</span><span class="mg" data-en="· Gagné event sequencing · compliance" data-es="· secuenciación de eventos de Gagné · cumplimiento">· Gagné event sequencing · compliance</span></div>
+<div class="rows-h" data-en="Design — ADDIE phases" data-es="Diseño — fases ADDIE">Design — ADDIE phases</div>
+<ul class="rows"><li><span class="k d" data-en="A" data-es="A">A</span><span data-en="Analyse hazards and the regulations for the jurisdiction." data-es="Analizar los peligros y la normativa de la jurisdicción.">Analyse hazards and the regulations for the jurisdiction.</span></li><li><span class="k d" data-en="D" data-es="D">D</span><span data-en="Design knowledge items per objective + hazard scenarios." data-es="Diseñar ítems de conocimiento por objetivo + escenarios de peligro.">Design knowledge items per objective + hazard scenarios.</span></li><li><span class="k d" data-en="D" data-es="D">D</span><span data-en="Develop the units; gate safety-critical steps at zero errors." data-es="Desarrollar las unidades; bloquear los pasos críticos a cero errores.">Develop the units; gate safety-critical steps at zero errors.</span></li><li><span class="k d" data-en="I" data-es="I">I</span><span data-en="Implement with traceability to task and objective." data-es="Implementar con trazabilidad a tarea y objetivo.">Implement with traceability to task and objective.</span></li><li><span class="k d" data-en="E" data-es="E">E</span><span data-en="Evaluate: parallel items and a new scenario on day 14." data-es="Evaluar: ítems paralelos y un escenario nuevo el día 14.">Evaluate: parallel items and a new scenario on day 14.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Knowledge items per objective plus scenarios for the hazard decisions. Safety-critical steps gated at zero errors, general knowledge at 80%. Day 14: parallel items and a new scenario." data-es="Ítems de conocimiento por objetivo más escenarios para las decisiones de peligro. Pasos críticos de seguridad bloqueados a cero errores, conocimiento general al 80%. Día 14: ítems paralelos y un escenario nuevo.">Knowledge items per objective plus scenarios for the hazard decisions. Safety-critical steps gated at zero errors, general knowledge at 80%. Day 14: parallel items and a new scenario.</span></li><li><span class="k e">L3</span><span data-en="Day 30: a workplace observation checklist by a supervisor, same items as the scenarios" data-es="Día 30: un checklist de observación en el puesto por un supervisor, los mismos ítems que los escenarios.">Day 30: a workplace observation checklist by a supervisor, same items as the scenarios</span></li><li><span class="k e">L4</span><span data-en="Fewer incidents and safer behaviour. Indicator: incident and near-miss rate, from the employer&#x27;s own records. Baseline: the period before launch" data-es="Menos incidentes y conducta más segura. Indicador: tasa de incidentes y cuasi-incidentes, con los registros del propio empleador. Línea base: el período anterior al lanzamiento.">Fewer incidents and safer behaviour. Indicator: incident and near-miss rate, from the employer&#x27;s own records. Baseline: the period before launch</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Knowledge, procedure and decision, compliance</b>" data-es="Tipo: <b>Conocimiento, procedimiento y decisión, cumplimiento</b>">Type: <b>Knowledge, procedure and decision, compliance</b></span>
+<span class="chip" data-en="Effort: <b>L</b>" data-es="Esfuerzo: <b>L</b>">Effort: <b>L</b></span>
+<span class="chip" data-en="Reviewer: L3 only" data-es="Revisión: solo N3">Reviewer: L3 only</span>
+</div></div>
+<span class="tcard-dev" data-en="In development — not yet published" data-es="En desarrollo — aún no publicado">In development — not yet published</span>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L4</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Lean Six Sigma for Learning Design" data-es="Lean Six Sigma para el Diseño de Aprendizaje">Lean Six Sigma for Learning Design</h3>
+<p class="tcard-lead" data-en="" data-es="Tomar decisiones de diseño basadas en el análisis, al estilo DMAIC."></p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="Backward Design" data-es="Diseño inverso">Backward Design</span><span class="mg" data-en="· Gagné event sequencing · DMAIC" data-es="· secuenciación de eventos de Gagné · DMAIC">· Gagné event sequencing · DMAIC</span></div>
+<div class="rows-h" data-en="Design — Backward Design stages" data-es="Diseño — etapas del diseño inverso">Design — Backward Design stages</div>
+<ul class="rows"><li><span class="k d" data-en="Results" data-es="Resultados">Results</span><span data-en="Start from the result the process must reach." data-es="Partir del resultado que el proceso debe alcanzar.">Start from the result the process must reach.</span></li><li><span class="k d" data-en="Evidence" data-es="Evidencia">Evidence</span><span data-en="Evidence through DMAIC: define, measure, analyse, improve, control." data-es="Evidencia por DMAIC: definir, medir, analizar, mejorar, controlar.">Evidence through DMAIC: define, measure, analyse, improve, control.</span></li><li><span class="k d" data-en="Plan" data-es="Plan">Plan</span><span data-en="Plan the design decision from the analysis." data-es="Planificar la decisión de diseño desde el análisis.">Plan the design decision from the analysis.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Six situations for choosing the loop and one data case with an answer key (Pareto and run chart), gated at 80%. Day 14: three new situations." data-es="Six situations for choosing the loop and one data case with an answer key (Pareto and run chart), gated at 80%. Day 14: three new situations.">Six situations for choosing the loop and one data case with an answer key (Pareto and run chart), gated at 80%. Day 14: three new situations.</span></li><li><span class="k e">L3</span><span data-en="Day 30: an improvement record on the learner&#x27;s own course, with the loop chosen, a baseline and a result" data-es="Day 30: an improvement record on the learner&#x27;s own course, with the loop chosen, a baseline and a result">Day 30: an improvement record on the learner&#x27;s own course, with the loop chosen, a baseline and a result</span></li><li><span class="k e">L4</span><span data-en="Courses improve and stay improved. Indicator: share of changes with a baseline and a follow-up result. Baseline: your last five changes" data-es="Courses improve and stay improved. Indicator: share of changes with a baseline and a follow-up result. Baseline: your last five changes">Courses improve and stay improved. Indicator: share of changes with a baseline and a follow-up result. Baseline: your last five changes</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Decision and analysis skill</b>" data-es="Tipo: <b>Decisión y análisis</b>">Type: <b>Decision and analysis skill</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: L3 only" data-es="Revisión: solo N3">Reviewer: L3 only</span>
+</div></div>
+<span class="tcard-dev" data-en="In development — not yet published" data-es="En desarrollo — aún no publicado">In development — not yet published</span>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L4</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Standardized Work (TWI)" data-es="Trabajo Estandarizado (TWI)">Standardized Work (TWI)</h3>
+<p class="tcard-lead" data-en="" data-es="Escribir y comprobar un estándar, con takt y tiempo de ciclo."></p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="TWI — Job Methods (JM)" data-es="TWI — Job Methods (JM)">TWI — Job Methods (JM)</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — TWI — Job Methods (JM) steps" data-es="Diseño — pasos TWI — Job Methods (JM)">Design — TWI — Job Methods (JM) steps</div>
+<ul class="rows"><li><span class="k d" data-en="Break down" data-es="Desglosar">Break down</span><span data-en="Break down the process into its steps and details." data-es="Desglosar el proceso en sus pasos y detalles.">Break down the process into its steps and details.</span></li><li><span class="k d" data-en="Question" data-es="Cuestionar">Question</span><span data-en="Question every detail; takt and cycle time." data-es="Cuestionar cada detalle; takt y tiempo de ciclo.">Question every detail; takt and cycle time.</span></li><li><span class="k d" data-en="Develop" data-es="Desarrollar">Develop</span><span data-en="Develop the standard with the six questions." data-es="Desarrollar el estándar con las seis preguntas.">Develop the standard with the six questions.</span></li><li><span class="k d" data-en="Apply" data-es="Aplicar">Apply</span><span data-en="Apply it and check it on a real process." data-es="Aplicarlo y comprobarlo en un proceso real.">Apply it and check it on a real process.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Five workplace statements, one takt and cycle time calculation, two standard checks and three programme matches, gated at 80%. Day 14: a new process." data-es="Cinco enunciados de taller, un cálculo de takt y tiempo de ciclo, dos comprobaciones de estándar y tres emparejamientos de programa, con gate al 80%. Día 14: un proceso nuevo.">Five workplace statements, one takt and cycle time calculation, two standard checks and three programme matches, gated at 80%. Day 14: a new process.</span></li><li><span class="k e">L3</span><span data-en="Day 30: a standard written and checked on the learner&#x27;s own process, with the six questions and the programme chosen" data-es="Día 30: un estándar escrito y comprobado sobre el propio proceso del aprendiz, con las seis preguntas y el programa elegido.">Day 30: a standard written and checked on the learner&#x27;s own process, with the six questions and the programme chosen</span></li><li><span class="k e">L4</span><span data-en="Work is done the same way each time. Indicator: variation in the output of the process standardised. Baseline: the same measure before the standard" data-es="El trabajo se hace igual cada vez. Indicador: variación en la salida del proceso estandarizado. Línea base: la misma medida antes del estándar.">Work is done the same way each time. Indicator: variation in the output of the process standardised. Baseline: the same measure before the standard</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Decision and calculation skill</b>" data-es="Tipo: <b>Decisión y cálculo</b>">Type: <b>Decision and calculation skill</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: L3 only" data-es="Revisión: solo N3">Reviewer: L3 only</span>
+</div></div>
+<a class="tcard-cta" href="./4-learning-architect/technical-training-twi/index.html" aria-label="Open training: Standardized Work (TWI)" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: Standardized Work (TWI)" data-aria-es="Abrir la formación: Trabajo Estandarizado (TWI)">Open training →</a>
+</div></article></div>
+</section>
+<section class="sector-block" aria-labelledby="lh-L5">
+<div class="sector-header"><span class="sector-badge">L5</span>
+<h2 class="sector-name" id="lh-L5" data-en="Senior Instructional Designer" data-es="Diseñador Instruccional Sénior">Senior Instructional Designer</h2>
+<p class="sector-context" data-en="Lead the programme" data-es="Liderar el programa">Lead the programme</p>
+<p class="sector-desc" data-en="Senior judgement: consultancy, change management, model selection and proving results across a programme." data-es="Criterio sénior: consultoría, gestión del cambio, selección de modelo y demostración de resultados en todo un programa.">Senior judgement: consultancy, change management, model selection and proving results across a programme.</p></div>
+<div class="tgrid"><article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L5</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="UNICEF Digital Learning Consultant" data-es="Consultor de Aprendizaje Digital UNICEF">UNICEF Digital Learning Consultant</h3>
+<p class="tcard-lead" data-en="Win and run an engagement with stakeholders." data-es="Ganar y dirigir un encargo con stakeholders.">Win and run an engagement with stakeholders.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="Backward Design" data-es="Diseño inverso">Backward Design</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — Backward Design stages" data-es="Diseño — etapas del diseño inverso">Design — Backward Design stages</div>
+<ul class="rows"><li><span class="k d" data-en="Results" data-es="Resultados">Results</span><span data-en="Define what winning and running the engagement looks like." data-es="Definir qué es ganar y dirigir el encargo.">Define what winning and running the engagement looks like.</span></li><li><span class="k d" data-en="Evidence" data-es="Evidencia">Evidence</span><span data-en="Scenario evidence: stakeholder decisions under pressure." data-es="Evidencia por escenario: decisiones con stakeholders bajo presión.">Scenario evidence: stakeholder decisions under pressure.</span></li><li><span class="k d" data-en="Plan" data-es="Plan">Plan</span><span data-en="Plan the engagement from kick-off to hand-off." data-es="Planificar el encargo del arranque a la entrega.">Plan the engagement from kick-off to hand-off.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Rubric on the written brief response, then a mock panel scored by a reviewer. Day 14: a new brief." data-es="Rubric on the written brief response, then a mock panel scored by a reviewer. Day 14: a new brief.">Rubric on the written brief response, then a mock panel scored by a reviewer. Day 14: a new brief.</span></li><li><span class="k e">L3</span><span data-en="Day 30: a real panel or stakeholder meeting, observed" data-es="Day 30: a real panel or stakeholder meeting, observed">Day 30: a real panel or stakeholder meeting, observed</span></li><li><span class="k e">L4</span><span data-en="Engagements won. Indicator: panel or interview progress per application. Baseline: past applications" data-es="Engagements won. Indicator: panel or interview progress per application. Baseline: past applications">Engagements won. Indicator: panel or interview progress per application. Baseline: past applications</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Soft skill and decisions</b>" data-es="Tipo: <b>Habilidad blanda + decisiones</b>">Type: <b>Soft skill and decisions</b></span>
+<span class="chip" data-en="Effort: <b>L</b>" data-es="Esfuerzo: <b>L</b>">Effort: <b>L</b></span>
+<span class="chip" data-en="Reviewer: yes" data-es="Revisión: sí">Reviewer: yes</span>
+</div></div>
+<a class="tcard-cta" href="./5-senior-id/programme-delivery/index.html" aria-label="Open training: UNICEF Digital Learning Consultant" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: UNICEF Digital Learning Consultant" data-aria-es="Abrir la formación: Consultor de Aprendizaje Digital UNICEF">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L5</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Change Management for L&amp;D" data-es="Gestión del Cambio para L&amp;D">Change Management for L&amp;D</h3>
+<p class="tcard-lead" data-en="Handle stakeholder resistance." data-es="Manejar la resistencia de los stakeholders.">Handle stakeholder resistance.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="Backward Design" data-es="Diseño inverso">Backward Design</span><span class="mg" data-en="· ARCS for motivation · ADKAR" data-es="· ARCS para la motivación · ADKAR">· ARCS for motivation · ADKAR</span></div>
+<div class="rows-h" data-en="Design — Backward Design stages" data-es="Diseño — etapas del diseño inverso">Design — Backward Design stages</div>
+<ul class="rows"><li><span class="k d" data-en="Results" data-es="Resultados">Results</span><span data-en="Define the change outcome; map resistance with ADKAR." data-es="Definir el resultado del cambio; mapear la resistencia con ADKAR.">Define the change outcome; map resistance with ADKAR.</span></li><li><span class="k d" data-en="Evidence" data-es="Evidencia">Evidence</span><span data-en="Branching scenario: relevance and confidence (ARCS) as evidence." data-es="Escenario ramificado: relevancia y confianza (ARCS) como evidencia.">Branching scenario: relevance and confidence (ARCS) as evidence.</span></li><li><span class="k d" data-en="Plan" data-es="Plan">Plan</span><span data-en="Plan the conversations that move each stakeholder." data-es="Planificar las conversaciones que mueven a cada stakeholder.">Plan the conversations that move each stakeholder.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Branching scenario scored by consequence key. Day 14: a new scenario. Format is still to be decided." data-es="Branching scenario scored by consequence key. Day 14: a new scenario. Format is still to be decided.">Branching scenario scored by consequence key. Day 14: a new scenario. Format is still to be decided.</span></li><li><span class="k e">L3</span><span data-en="Day 30: stakeholder behaviours observed" data-es="Day 30: stakeholder behaviours observed">Day 30: stakeholder behaviours observed</span></li><li><span class="k e">L4</span><span data-en="Changes adopted. Indicator: adoption rate of a change you lead, from the employer" data-es="Changes adopted. Indicator: adoption rate of a change you lead, from the employer">Changes adopted. Indicator: adoption rate of a change you lead, from the employer</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Soft skill</b>" data-es="Tipo: <b>Habilidad blanda</b>">Type: <b>Soft skill</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: L3 only" data-es="Revisión: solo N3">Reviewer: L3 only</span>
+</div></div>
+<a class="tcard-cta" href="./5-senior-id/change-management/index.html" aria-label="Open training: Change Management for L&amp;D" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: Change Management for L&amp;D" data-aria-es="Abrir la formación: Gestión del Cambio para L&amp;D">Open training →</a>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L5</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Model Selection" data-es="Selección de Modelo">Model Selection</h3>
+<p class="tcard-lead" data-en="Choose and justify the design model for each need." data-es="Elegir y justificar el modelo de diseño para cada necesidad.">Choose and justify the design model for each need.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="Backward Design" data-es="Diseño inverso">Backward Design</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — Backward Design stages" data-es="Diseño — etapas del diseño inverso">Design — Backward Design stages</div>
+<ul class="rows"><li><span class="k d" data-en="Results" data-es="Resultados">Results</span><span data-en="Start from the need; name the right model to prove." data-es="Partir de la necesidad; nombrar el modelo correcto a demostrar.">Start from the need; name the right model to prove.</span></li><li><span class="k d" data-en="Evidence" data-es="Evidencia">Evidence</span><span data-en="A scenario set: pick ADDIE / SAM / Dick &amp; Carey / TWI / 4C-ID / Backward Design and justify." data-es="Un conjunto de escenarios: elegir ADDIE / SAM / Dick &amp; Carey / TWI / 4C-ID / Diseño inverso y justificar.">A scenario set: pick ADDIE / SAM / Dick &amp; Carey / TWI / 4C-ID / Backward Design and justify.</span></li><li><span class="k d" data-en="Plan" data-es="Plan">Plan</span><span data-en="Defend the choice against the constraints." data-es="Defender la elección frente a las restricciones.">Defend the choice against the constraints.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Rubric on the justification and a new case for day 14." data-es="Rubric on the justification and a new case for day 14.">Rubric on the justification and a new case for day 14.</span></li><li><span class="k e">L3</span><span data-en="Day 30: a justification in a real design document" data-es="Day 30: a justification in a real design document">Day 30: a justification in a real design document</span></li><li><span class="k e">L4</span><span data-en="Models chosen by need. Indicator: design documents that justify the model. Baseline: past documents" data-es="Models chosen by need. Indicator: design documents that justify the model. Baseline: past documents">Models chosen by need. Indicator: design documents that justify the model. Baseline: past documents</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Decision</b>" data-es="Tipo: <b>Decisión</b>">Type: <b>Decision</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: yes" data-es="Revisión: sí">Reviewer: yes</span>
+</div></div>
+<span class="tcard-dev" data-en="In development — not yet published" data-es="En desarrollo — aún no publicado">In development — not yet published</span>
+</div></article>
+<article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L5</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Measurement" data-es="Medición">Measurement</h3>
+<p class="tcard-lead" data-en="Prove results and return on investment." data-es="Demostrar resultados y retorno de la inversión.">Prove results and return on investment.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="Backward Design" data-es="Diseño inverso">Backward Design</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — Backward Design stages" data-es="Diseño — etapas del diseño inverso">Design — Backward Design stages</div>
+<ul class="rows"><li><span class="k d" data-en="Results" data-es="Resultados">Results</span><span data-en="Start from the result and ROI to prove." data-es="Partir del resultado y el ROI a demostrar.">Start from the result and ROI to prove.</span></li><li><span class="k d" data-en="Evidence" data-es="Evidencia">Evidence</span><span data-en="An evidence-plan project: Kirkpatrick L1–L4 with honest framing." data-es="Un proyecto de plan de evidencia: Kirkpatrick N1–N4 con marco honesto.">An evidence-plan project: Kirkpatrick L1–L4 with honest framing.</span></li><li><span class="k d" data-en="Plan" data-es="Plan">Plan</span><span data-en="Plan the data and the baseline." data-es="Planificar los datos y la línea base.">Plan the data and the baseline.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Plan score by rubric. Day 14: critique a flawed plan with seeded faults." data-es="Plan score by rubric. Day 14: critique a flawed plan with seeded faults.">Plan score by rubric. Day 14: critique a flawed plan with seeded faults.</span></li><li><span class="k e">L3</span><span data-en="Day 30: an evidence plan agreed with a client" data-es="Day 30: an evidence plan agreed with a client">Day 30: an evidence plan agreed with a client</span></li><li><span class="k e">L4</span><span data-en="Results that are proven. Indicator: projects with an evaluation plan agreed before launch" data-es="Results that are proven. Indicator: projects with an evaluation plan agreed before launch">Results that are proven. Indicator: projects with an evaluation plan agreed before launch</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Decision and skill</b>" data-es="Tipo: <b>Decisión + habilidad</b>">Type: <b>Decision and skill</b></span>
+<span class="chip" data-en="Effort: <b>M</b>" data-es="Esfuerzo: <b>M</b>">Effort: <b>M</b></span>
+<span class="chip" data-en="Reviewer: yes" data-es="Revisión: sí">Reviewer: yes</span>
+</div></div>
+<span class="tcard-dev" data-en="In development — not yet published" data-es="En desarrollo — aún no publicado">In development — not yet published</span>
+</div></article></div>
+</section>
+<section class="sector-block" aria-labelledby="lh-L6">
+<div class="sector-header"><span class="sector-badge">L6</span>
+<h2 class="sector-name" id="lh-L6" data-en="Project Manager" data-es="Gestor de Proyectos">Project Manager</h2>
+<p class="sector-context" data-en="Own the whole project" data-es="Ser dueño de todo el proyecto">Own the whole project</p>
+<p class="sector-desc" data-en="End-to-end delivery: lead one real training project from brief to hand-off." data-es="Entrega de principio a fin: liderar un proyecto de formación real del brief a la entrega.">End-to-end delivery: lead one real training project from brief to hand-off.</p></div>
+<div class="tgrid"><article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">L6</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="Project Management Capstone" data-es="Capstone de Gestión de Proyectos">Project Management Capstone</h3>
+<p class="tcard-lead" data-en="Lead delivery of one training project." data-es="Liderar la entrega de un proyecto de formación.">Lead delivery of one training project.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="4C/ID" data-es="4C/ID">4C/ID</span><span class="mg" data-en="· Gagné event sequencing" data-es="· secuenciación de eventos de Gagné">· Gagné event sequencing</span></div>
+<div class="rows-h" data-en="Design — 4C/ID phases" data-es="Diseño — fases 4C/ID">Design — 4C/ID phases</div>
+<ul class="rows"><li><span class="k d" data-en="Tasks" data-es="Tareas">Tasks</span><span data-en="Whole-project task: lead one real delivery end to end." data-es="Tarea de proyecto completo: liderar una entrega real de principio a fin.">Whole-project task: lead one real delivery end to end.</span></li><li><span class="k d" data-en="Support" data-es="Apoyo">Support</span><span data-en="Supportive + procedural info: plan, RACI, hand-offs." data-es="Información de apoyo + procedimental: plan, RACI, entregas.">Supportive + procedural info: plan, RACI, hand-offs.</span></li><li><span class="k d" data-en="Practice" data-es="Práctica">Practice</span><span data-en="Project simulation as part-task practice." data-es="Simulación de proyecto como práctica por partes.">Project simulation as part-task practice.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Gate and sign-off by a reviewer, with the project register as the evidence. Day 30: a real project delivered with the register." data-es="Gate and sign-off by a reviewer, with the project register as the evidence. Day 30: a real project delivered with the register.">Gate and sign-off by a reviewer, with the project register as the evidence. Day 30: a real project delivered with the register.</span></li><li><span class="k e">L3</span><span data-en="Day 30: a real project delivered with the register" data-es="Day 30: a real project delivered with the register">Day 30: a real project delivered with the register</span></li><li><span class="k e">L4</span><span data-en="Projects delivered as agreed. Indicator: on-time, in-scope delivery rate. Baseline: past projects" data-es="Projects delivered as agreed. Indicator: on-time, in-scope delivery rate. Baseline: past projects">Projects delivered as agreed. Indicator: on-time, in-scope delivery rate. Baseline: past projects</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Soft skill and project skill</b>" data-es="Tipo: <b>Habilidad blanda + proyecto</b>">Type: <b>Soft skill and project skill</b></span>
+<span class="chip" data-en="Effort: <b>L</b>" data-es="Esfuerzo: <b>L</b>">Effort: <b>L</b></span>
+<span class="chip" data-en="Reviewer: yes" data-es="Revisión: sí">Reviewer: yes</span>
+</div></div>
+<span class="tcard-dev" data-en="In development — not yet published" data-es="En desarrollo — aún no publicado">In development — not yet published</span>
+</div></article></div>
+</section>
+<section class="sector-block" aria-labelledby="lh-TK">
+<div class="sector-header"><span class="sector-badge">TK</span>
+<h2 class="sector-name" id="lh-TK" data-en="Toolkit" data-es="Toolkit">Toolkit</h2>
+<p class="sector-context" data-en="Cross-cutting · off-ladder" data-es="Transversal · fuera de la escalera">Cross-cutting · off-ladder</p>
+<p class="sector-desc" data-en="Cross-cutting rehearsal and reference that support every level." data-es="Ensayo y referencia transversales que apoyan todos los niveles.">Cross-cutting rehearsal and reference that support every level.</p></div>
+<div class="tgrid"><article class="tcard"><div class="tcard-in">
+<div class="tcard-top"><span class="tcard-level">TK</span><span class="tcard-status" data-en="To do" data-es="Pendiente">To do</span></div>
+<h3 data-en="SaaS Training Bootcamp" data-es="Bootcamp de Entrevista SaaS">SaaS Training Bootcamp</h3>
+<p class="tcard-lead" data-en="Answer an interview question under pressure." data-es="Responder a una pregunta de entrevista bajo presión.">Answer an interview question under pressure.</p>
+<div class="model"><span class="ml" data-en="Designed with" data-es="Diseñado con">Designed with</span><span class="mm" data-en="SAM" data-es="SAM">SAM</span><span class="mg" data-en="· ARCS for motivation" data-es="· ARCS para la motivación">· ARCS for motivation</span></div>
+<div class="rows-h" data-en="Design — SAM phases" data-es="Diseño — fases SAM">Design — SAM phases</div>
+<ul class="rows"><li><span class="k d" data-en="Prep" data-es="Prep.">Prep</span><span data-en="Target confidence under pressure (ARCS); scope the question bank." data-es="Apuntar a la confianza bajo presión (ARCS); delimitar el banco de preguntas.">Target confidence under pressure (ARCS); scope the question bank.</span></li><li><span class="k d" data-en="Design" data-es="Diseño">Design</span><span data-en="Prototype the rehearsal loop with feedback." data-es="Prototipar el bucle de ensayo con feedback.">Prototype the rehearsal loop with feedback.</span></li><li><span class="k d" data-en="Develop" data-es="Desarrollo">Develop</span><span data-en="Rehearse to a standard; retry to improve." data-es="Ensayar hasta un estándar; reintentar para mejorar.">Rehearse to a standard; retry to improve.</span></li></ul>
+<div class="rows-h" data-en="How it is evaluated — from the tracker" data-es="Cómo se evalúa — del tracker">How it is evaluated — from the tracker</div>
+<ul class="rows"><li><span class="k e">L2</span><span data-en="Spoken-answer rubric. Day 14: a new question. Day 30: the learner&#x27;s own report of a real interview." data-es="Spoken-answer rubric. Day 14: a new question. Day 30: the learner&#x27;s own report of a real interview.">Spoken-answer rubric. Day 14: a new question. Day 30: the learner&#x27;s own report of a real interview.</span></li><li><span class="k e">L3</span><span data-en="Day 30: your own report of a real interview" data-es="Day 30: your own report of a real interview">Day 30: your own report of a real interview</span></li><li><span class="k e">L4</span><span data-en="Interviews that progress. Indicator: share of interviews that reach a second round. Baseline: past interviews" data-es="Interviews that progress. Indicator: share of interviews that reach a second round. Baseline: past interviews">Interviews that progress. Indicator: share of interviews that reach a second round. Baseline: past interviews</span></li></ul>
+
+<div class="meta"><span class="mlabel" data-en="At a glance" data-es="De un vistazo">At a glance</span><div class="chips">
+<span class="chip" data-en="Type: <b>Soft skill</b>" data-es="Tipo: <b>Habilidad blanda</b>">Type: <b>Soft skill</b></span>
+<span class="chip" data-en="Effort: <b>L</b>" data-es="Esfuerzo: <b>L</b>">Effort: <b>L</b></span>
+<span class="chip" data-en="Reviewer: yes" data-es="Revisión: sí">Reviewer: yes</span>
+</div></div>
+<a class="tcard-cta" href="./toolkit/interview-rehearsal/index.html" aria-label="Open training: SaaS Training Bootcamp" data-en="Open training →" data-es="Abrir la formación →" data-aria-en="Open training: SaaS Training Bootcamp" data-aria-es="Abrir la formación: Bootcamp de Entrevista SaaS">Open training →</a>
+</div></article></div>
+</section>
 
 </div>
 </div><!-- /panel-tracks -->
@@ -2423,6 +2452,17 @@ footer a:hover { text-decoration: underline; }
     document.querySelectorAll('[data-i18n-label]').forEach(function (el) {
       var key = el.getAttribute('data-i18n-label');
       if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+    });
+
+    /* Training cards: inline bilingual content (data-en / data-es) */
+    var LX = (lang === 'es') ? 'es' : 'en';
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      var v = el.getAttribute('data-' + LX);
+      if (v !== null) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-aria-en]').forEach(function (el) {
+      var v = el.getAttribute('data-aria-' + LX);
+      if (v !== null) el.setAttribute('aria-label', v);
     });
 
     /* Update lang button — shows the OTHER language */
