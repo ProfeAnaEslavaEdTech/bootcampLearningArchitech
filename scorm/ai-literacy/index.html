@@ -346,6 +346,30 @@
 }
 </style>
 <script src="shared/i18n.js" defer></script>
+
+<style id="bridge-css">
+  html[data-lang="en"] .i18n-es{ display:none !important; }
+  html[data-lang="es"] .i18n-en{ display:none !important; }
+  html:not([data-lang="es"]) .i18n-es{ display:none !important; }
+  .brg-cover[hidden]{ display:none; }
+  .brg-cover{ position:fixed; inset:0; z-index:1000;
+    background:var(--oi-canvas, var(--oi-surface));
+    display:flex; align-items:center; justify-content:center;
+    padding:40px 24px; overflow:auto; }
+  .brg-cover-inner{ max-width:680px; width:100%; }
+  .brg-chip{ display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--oi-berry);
+    border:1px solid var(--oi-line); background:var(--oi-surface2);
+    border-radius:999px; padding:5px 12px; margin-bottom:20px; }
+  .brg-title{ font-family:var(--serif,'Fraunces',Georgia,serif); font-weight:700;
+    color:var(--oi-ink); line-height:1.14; font-size:40px; margin:0 0 18px; }
+  .brg-body{ color:var(--oi-ink); line-height:1.7; font-size:17px; max-width:60ch; margin:0 0 4px; }
+  .brg-rule{ height:1px; background:var(--oi-line); margin:26px 0; }
+  .brg-meta{ color:var(--oi-muted); font-size:13px; line-height:1.6; margin:0 0 22px; }
+  .brg-actions{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .brg-cover .btn:focus-visible{ outline:3px solid var(--oi-focus,#3B5BD6); outline-offset:2px; }
+  @media (max-width:640px){ .brg-title{ font-size:30px; } }
+</style>
 </head>
 <body>
 <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px">Skip to content</a>
@@ -1773,6 +1797,30 @@ window.PAGE_I18N = {
         </div>
       </div>
 </template>
+
+<div id="brgCover" class="brg-cover" role="region" aria-label="Introduction">
+  <div class="brg-cover-inner">
+    <span class="brg-chip"><span class="i18n-en">Real case · AI Literacy for IDs</span><span class="i18n-es">Caso real · Alfabetización en IA para DI</span></span>
+    <h1 class="brg-title"><span class="i18n-en">You already design with AI. Here you learn to judge it.</span><span class="i18n-es">Ya diseñas con IA. Aquí aprendes a juzgarla.</span></h1>
+    <p class="brg-body"><span class="i18n-en">This is the real case behind the card you just opened. The moment you need this skill is the most ordinary one: you ask an AI tool to draft an objective, a quiz question — or to tailor your CV — and it returns something that looks right but isn&#x27;t. You&#x27;ll build that judgment inside the everyday task of designing with AI.</span><span class="i18n-es">Este es el caso real detrás de la tarjeta que acabas de abrir. El momento en que necesitas esta habilidad es el más cotidiano: le pides a una herramienta de IA que redacte un objetivo, una pregunta de cuestionario —o que adapte tu CV— y te devuelve algo que parece correcto pero no lo es. Construirás ese criterio dentro de la tarea de cada día: diseñar con IA.</span></p>
+    <div class="brg-rule"></div>
+    <p class="brg-meta"><span class="i18n-en">About 15 minutes · Begins with a short diagnostic — no score pressure, it only surfaces what you already know.</span><span class="i18n-es">Unos 15 minutos · Empieza con un diagnóstico breve: sin presión de nota, solo saca a la luz lo que ya sabes.</span></p>
+    <div class="brg-actions">
+      <button class="btn btn-primary" type="button" id="brgStart"><span class="i18n-en">Start the training →</span><span class="i18n-es">Empezar la formación →</span></button>
+      <a class="btn btn-secondary" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">Back to the bootcamp</span><span class="i18n-es">Volver al bootcamp</span></a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var c=document.getElementById('brgCover'); if(!c) return;
+  var s=document.getElementById('brgStart');
+  function go(){ c.setAttribute('hidden',''); window.scrollTo(0,0);
+    var h=document.querySelector('.step.active h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus(); } }
+  if(s) s.addEventListener('click',go);
+})();
+</script>
+
 <script>window.SCORM_CONFIG = {masteryScore: 80, finalStep: 11};</script>
 <script src="scorm12.js"></script>
 </body>
