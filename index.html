@@ -32,7 +32,7 @@
   --tag-bg:       #1A1E38;
   --tag-text:     #C6CFFA;
   --band: linear-gradient(125deg, #2E42AE 0%, #5A2040 55%, #8A5A1E 100%);
-  --m-addie:#A9B8F5;--m-sam:#E0A6B8;--m-twi:#F3B861;--m-dc:#45C8E0;--m-bd:#86CF7A;--m-4c:#C7A6F0;
+  --m-addie:#A9B8F5;--m-sam:#E0A6B8;--m-twi:#F3B861;--m-dc:#45C8E0;--m-bd:#86CF7A;--m-4c:#C7A6F0;--m-arcs:#F0A58C;
   --f-res:#6FC3C0;--f-proc:#9AA6D6;--f-trans:#D6A96E;
   --level-bg:#2A2F4A;--level-fg:#EEF0FC;
   color-scheme: dark;
@@ -40,7 +40,7 @@
 /* Light theme override */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --m-addie:#3B5BD6;--m-sam:#8F3B59;--m-twi:#7A4A00;--m-dc:#0A6478;--m-bd:#246B34;--m-4c:#593098;
+    --m-addie:#3B5BD6;--m-sam:#8F3B59;--m-twi:#7A4A00;--m-dc:#0A6478;--m-bd:#246B34;--m-4c:#593098;--m-arcs:#A8431E;
     --f-res:#0A6478;--f-proc:#3E4A8C;--f-trans:#7A4A00;
     --level-bg:#1C1E2E;--level-fg:#FFFFFF;
     --ink: #1C1E2E; --canvas: #F7F8FC; --surface: #FFFFFF; --surface-2: #EEF2FD;
@@ -55,7 +55,7 @@
   }
 }
 :root[data-theme="light"] {
-  --m-addie:#3B5BD6;--m-sam:#8F3B59;--m-twi:#7A4A00;--m-dc:#0A6478;--m-bd:#246B34;--m-4c:#593098;
+  --m-addie:#3B5BD6;--m-sam:#8F3B59;--m-twi:#7A4A00;--m-dc:#0A6478;--m-bd:#246B34;--m-4c:#593098;--m-arcs:#A8431E;
     --f-res:#0A6478;--f-proc:#3E4A8C;--f-trans:#7A4A00;
   --level-bg:#1C1E2E;--level-fg:#FFFFFF;
   --ink: #1C1E2E; --canvas: #F7F8FC; --surface: #FFFFFF; --surface-2: #EEF2FD;
@@ -885,6 +885,29 @@ footer a:hover { text-decoration: underline; }
         </ol>
         <div class="mc-when" data-en="<strong>When it is used</strong>Training for complex cognitive skills and professional competence — troubleshooting, clinical reasoning, engineering, anything where parts must integrate." data-es="<strong>Cuándo se usa</strong>Formación en destrezas cognitivas complejas y competencia profesional — resolución de averías, razonamiento clínico, ingeniería, todo lo que exija integrar partes."><strong>When it is used</strong>Training for complex cognitive skills and professional competence — troubleshooting, clinical reasoning, engineering, anything where parts must integrate.</div>
         <div class="mc-when" data-en="<strong>When we recommend it</strong>Choose 4C/ID when learners must transfer integrated skills to real work, not just recall parts: it is built to defeat the fragmentation of task-splitting." data-es="<strong>Cuándo lo recomendamos</strong>Elige 4C/ID cuando los aprendices deben transferir destrezas integradas al trabajo real, no solo recordar partes: está diseñado para vencer la fragmentación de dividir tareas."><strong>When we recommend it</strong>Choose 4C/ID when learners must transfer integrated skills to real work, not just recall parts: it is built to defeat the fragmentation of task-splitting.</div>
+      </div>
+    </div>
+
+    <div class="model-card" style="--mc-accent: var(--m-arcs);" data-open="false"
+         role="button" tabindex="0" aria-expanded="false"
+         onclick="toggleModel(this)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleModel(this)">
+      <div class="model-card-head">
+        <div class="model-card-icon">ARCS</div>
+        <div class="model-card-title-block">
+          <div class="model-card-name">ARCS</div>
+          <div class="model-card-tagline" data-en="Keller · motivation layer, 4 drivers" data-es="Keller · capa de motivación, 4 motores">Keller · motivation layer, 4 drivers</div>
+        </div>
+        <span class="model-card-chevron" aria-hidden="true">▾</span>
+      </div>
+      <div class="model-card-body" id="mc-arcs">
+        <ol class="mc-steps">
+          <li class="mc-step"><span class="mc-step-badge">A</span><span class="mc-step-text" data-en="<strong>Attention</strong> — Capture and sustain curiosity with a real problem, a surprising fact, or a question the learner actually wants answered." data-es="<strong>Atención</strong> — Captar y sostener la curiosidad con un problema real, un dato sorprendente o una pregunta que el aprendiz de verdad quiere responder."><strong>Attention</strong> — Capture and sustain curiosity with a real problem, a surprising fact, or a question the learner actually wants answered.</span></li>
+          <li class="mc-step"><span class="mc-step-badge">R</span><span class="mc-step-text" data-en="<strong>Relevance</strong> — Connect the content to the learner’s goals, role and prior experience, so it is clear why it matters to them." data-es="<strong>Relevancia</strong> — Conectar el contenido con las metas, el rol y la experiencia previa del aprendiz, para que quede claro por qué le importa."><strong>Relevance</strong> — Connect the content to the learner’s goals, role and prior experience, so it is clear why it matters to them.</span></li>
+          <li class="mc-step"><span class="mc-step-badge">C</span><span class="mc-step-text" data-en="<strong>Confidence</strong> — Build the expectation of success: clear objectives, an achievable challenge, and progress the learner can see." data-es="<strong>Confianza</strong> — Construir la expectativa de éxito: objetivos claros, un reto alcanzable y un progreso que el aprendiz puede ver."><strong>Confidence</strong> — Build the expectation of success: clear objectives, an achievable challenge, and progress the learner can see.</span></li>
+          <li class="mc-step"><span class="mc-step-badge">S</span><span class="mc-step-text" data-en="<strong>Satisfaction</strong> — Reinforce learning with meaningful application, fair assessment and recognition, so the effort feels worthwhile." data-es="<strong>Satisfacción</strong> — Reforzar el aprendizaje con aplicación significativa, evaluación justa y reconocimiento, para que el esfuerzo valga la pena."><strong>Satisfaction</strong> — Reinforce learning with meaningful application, fair assessment and recognition, so the effort feels worthwhile.</span></li>
+        </ol>
+        <div class="mc-when" data-en="<strong>When it is used</strong>As a motivation layer over any process model — ADDIE, SAM, Dick &amp; Carey or 4C/ID — whenever engagement, not just information, decides whether the training works." data-es="<strong>Cuándo se usa</strong>Como capa de motivación sobre cualquier modelo de proceso — ADDIE, SAM, Dick y Carey o 4C/ID — siempre que el compromiso, y no solo la información, decida si la formación funciona."><strong>When it is used</strong>As a motivation layer over any process model — ADDIE, SAM, Dick &amp; Carey or 4C/ID — whenever engagement, not just information, decides whether the training works.</div>
+        <div class="mc-when" data-en="<strong>When we recommend it</strong>Choose ARCS when the risk is a technically correct course that nobody finishes. Its R — Relevance — is the motivation principle behind stating up front who each training is for and what it is good for, so learners self-select in or out before they invest their time." data-es="<strong>Cuándo lo recomendamos</strong>Elige ARCS cuando el riesgo es un curso técnicamente correcto que nadie termina. Su R — Relevancia — es el principio de motivación detrás de declarar desde el principio para quién es cada formación y para qué sirve, de modo que el aprendiz decida entrar o salir antes de invertir su tiempo."><strong>When we recommend it</strong>Choose ARCS when the risk is a technically correct course that nobody finishes. Its R — Relevance — is the motivation principle behind stating up front who each training is for and what it is good for, so learners self-select in or out before they invest their time.</div>
       </div>
     </div>
 
