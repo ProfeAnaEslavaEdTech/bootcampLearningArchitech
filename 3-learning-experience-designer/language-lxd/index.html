@@ -1,8 +1,3 @@
-<!-- ============================================================
-     FILE: language-learning-experience-designer/index.html
-     WHAT IT IS: Track 15 — Language Learning Experience Designer
-     MLLDE engine · CEFR anchoring · AI tutor architecture · metrics
-     ============================================================ -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,348 +5,176 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Language Learning Experience Designer — MLLDE Bootcamp</title>
 <link rel="stylesheet" href="../../shared/oi.css">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
-
-/* ── Ocean Ink v0.1 ── */
-:root {
-  --ink: #1C1E2E; --canvas: #F7F8FC; --surface: #FFFFFF;
-  --line: #E6E8F2; --muted: #5B5F77;
-  --primary: #3B5BD6; --primary-deep: #22307C;
-  --on-primary: #FFFFFF; --accent: #E8A33D; --accent-text: #9A5B00;
-  --blue-50: #EEF2FD; --blue-100: #DCE4FB;
-  --focus-ring: #3B5BD6; --radius: 8px;
-  --tag-bg: #EEF2FD; --tag-text: #22307C;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ink: #E8EBF8; --canvas: #0F1120; --surface: #181B2E;
-    --line: #2A2E50; --muted: #9A9DBF;
-    --primary: #7B9FFF; --primary-deep: #3B5BD6;
-    --on-primary: #0F1120; --accent: #E8A33D; --accent-text: #FFCC80;
-    --blue-50: #171A38; --blue-100: #1F2348; --focus-ring: #7B9FFF;
-    --tag-bg: #171A38; --tag-text: #7B9FFF;
-  }
-}
-:root[data-theme="light"] {
-  --tag-bg: #EEF2FD; --tag-text: #22307C;
-}
-:root[data-theme="dark"] {
-  --ink: #E8EBF8; --canvas: #0F1120; --surface: #181B2E;
-  --line: #2A2E50; --muted: #9A9DBF;
-  --primary: #7B9FFF; --primary-deep: #3B5BD6;
-  --on-primary: #0F1120; --accent: #E8A33D; --accent-text: #FFCC80;
-  --blue-50: #171A38; --blue-100: #1F2348; --focus-ring: #7B9FFF;
-  --tag-bg: #171A38; --tag-text: #7B9FFF;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-*:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
-
-.skip-link { position: absolute; left: -9999px; }
-.skip-link:focus {
-  left: 12px; top: 12px; background: var(--primary-deep); color: #fff;
-  padding: 8px 14px; border-radius: 8px; z-index: 200;
-  font-family: 'Inter', system-ui, sans-serif; font-size: 13px;
-}
-
-body {
-  background: var(--canvas); font-family: 'Inter', sans-serif;
-  color: var(--ink); min-height: 100vh; -webkit-font-smoothing: antialiased;
-}
-h1, h2 { font-family: 'Fraunces', serif; }
-
-#theme-btn {
-  position: fixed; top: 14px; right: 16px; z-index: 100;
-  width: 40px; height: 40px; border-radius: 50%;
-  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-  font-size: 18px; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-#theme-btn:hover { border-color: var(--primary); }
-#theme-btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-
-/* TOP BAR */
-.top-bar {
-  background: var(--primary-deep); color: #fff;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: max(24px, env(safe-area-inset-left, 0px));
-  padding-right: max(24px, env(safe-area-inset-right, 0px));
-  font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em;
-  display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center;
-}
-.back-link { color: rgba(255,255,255,0.7); text-decoration: none; }
-.back-link:hover { color: #fff; }
-.top-sep { opacity: 0.4; }
-
-/* HERO */
-.hero {
-  background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary) 60%, #E8A33D 100%);
-  color: #fff; padding: 52px 24px 44px; text-align: center;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero {
-    background: linear-gradient(135deg, #08091A 0%, #1A2464 100%);
-  }
-}
-:root[data-theme="dark"] .hero {
-  background: linear-gradient(135deg, #08091A 0%, #1A2464 100%);
-}
-.hero-label {
-  font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
-  letter-spacing: 0.18em; text-transform: uppercase;
-  color: rgba(255,255,255,0.62); margin-bottom: 16px;
-}
-.hero h1 { font-size: clamp(22px, 4vw, 40px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; line-height: 1.1; }
-.hero h1 em { font-style: normal; color: #FDE68A; }
-.hero-sub { font-size: 15px; color: rgba(255,255,255,0.82); max-width: 620px; margin: 0 auto 24px; line-height: 1.6; }
-
-.skill-grid { display: inline-flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.skill-chip {
-  background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 8px; padding: 6px 14px;
-  font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
-  color: rgba(255,255,255,0.9);
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-}
-.skill-chip .chip-label { font-size: 9px; opacity: 0.6; letter-spacing: 0.08em; text-transform: uppercase; }
-
-/* XP */
-.xp-bar-wrap { max-width: 640px; margin: 0 auto; padding: 20px 24px 0; display: flex; align-items: center; gap: 12px; }
-.xp-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--primary); font-weight: 700; white-space: nowrap; }
-.xp-track { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
-.xp-fill  { height: 100%; background: var(--primary); border-radius: 3px; transition: width 0.5s ease; }
-.xp-count { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); white-space: nowrap; }
-
-/* MAP */
-.map-section { max-width: 640px; margin: 0 auto; padding: 24px 24px 60px; }
-.map-title { font-size: 12px; font-family: 'IBM Plex Mono', monospace; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
-
-.level-card {
-  background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius);
-  padding: 20px 22px; margin-bottom: 10px; cursor: pointer;
-  display: flex; align-items: flex-start; gap: 16px;
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
-  text-align: left; width: 100%; font-family: inherit; color: var(--ink);
-}
-.level-card:hover:not(.locked) { border-color: var(--accent); box-shadow: 0 4px 16px rgba(59,91,214,0.15); transform: translateY(-1px); }
-.level-card.locked { opacity: 0.45; cursor: default; }
-.level-card.done   { border-color: var(--primary); background: var(--blue-50); }
-
-.level-num {
-  font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
-  color: var(--primary); background: var(--blue-50); border-radius: 50%;
-  width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0; margin-top: 1px;
-}
-.level-card.done .level-num { background: var(--primary); color: var(--on-primary); }
-
-.level-body { flex: 1; }
-.level-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.01em; }
-.level-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
-.level-artifact { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--primary); font-weight: 700; }
-.level-meta { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-
-.badge {
-  font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700;
-  padding: 2px 8px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.06em;
-}
-.badge-type { background: var(--tag-bg); color: var(--tag-text); }
-.badge-done { background: var(--primary); color: var(--on-primary); }
-.badge-lock { background: var(--line); color: var(--muted); }
-
-/* OVERLAY */
-.overlay {
-  display: none; position: fixed; inset: 0;
-  background: rgba(15,17,32,0.75); z-index: 100;
-  align-items: flex-start; justify-content: center;
-  overflow-y: auto; padding: 32px 16px 64px;
-}
-.overlay.open { display: flex; }
-.modal {
-  background: var(--surface); border-radius: 14px; max-width: 720px; width: 100%;
-  padding: 36px 36px 32px; position: relative;
-  box-shadow: 0 24px 80px rgba(0,0,0,0.3);
-}
-.modal-close {
-  position: absolute; top: 16px; right: 16px;
-  background: none; border: none; font-size: 22px;
-  color: var(--muted); cursor: pointer; line-height: 1; padding: 4px; font-family: inherit;
-}
-.modal-close:hover { color: var(--ink); }
-.modal-eyebrow {
-  font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary); margin-bottom: 10px;
-}
-.modal h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
-.modal-desc { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 24px; }
-hr.divider { border: none; border-top: 1px solid var(--line); margin: 20px 0; }
-.modal-ai-note {
-  margin-top: 20px; padding: 10px 14px;
-  background: var(--blue-50); border-radius: 6px;
-  font-size: 11px; color: var(--muted); line-height: 1.5;
-}
-.modal-ai-note a { color: var(--primary); }
-
-/* ARTIFACT BOX */
-.artifact-box {
-  background: var(--blue-50); border: 1.5px solid var(--line); border-radius: 8px;
-  padding: 14px 16px; margin-bottom: 20px;
-  display: flex; align-items: center; gap: 10px;
-  font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700; color: var(--primary);
-}
-
-/* CHECKLIST */
-.check-group { margin-bottom: 20px; }
-.check-group-label {
-  font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
-  margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
-}
-.checklist-item {
-  display: flex; align-items: flex-start; gap: 12px;
-  padding: 10px 0; border-bottom: 1px solid var(--line);
-}
-.checklist-item:last-child { border-bottom: none; }
-.check-box {
-  width: 20px; height: 20px; border: 2px solid var(--line); border-radius: 4px;
-  flex-shrink: 0; cursor: pointer; background: var(--surface);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 12px; transition: background 0.12s, border-color 0.12s; margin-top: 2px;
-}
-.check-box.checked { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
-.check-text { font-size: 14px; line-height: 1.5; font-weight: 600; }
-.check-note { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 400; }
-
-/* BUILDER */
-.builder-field { margin-bottom: 20px; }
-.builder-label { font-size: 13px; font-weight: 700; margin-bottom: 6px; display: block; }
-.builder-hint  { font-size: 12px; color: var(--muted); margin-bottom: 8px; font-style: italic; }
-.builder-input {
-  width: 100%; min-height: 80px; padding: 12px; border: 1.5px solid var(--line);
-  border-radius: 8px; font-family: inherit; font-size: 14px; color: var(--ink);
-  background: var(--canvas); resize: vertical; line-height: 1.55; transition: border-color 0.12s;
-}
-.builder-input:focus { outline: none; border-color: var(--primary); }
-.model-answer {
-  display: none; margin-top: 10px; padding: 12px 14px;
-  background: var(--blue-50); border-left: 3px solid var(--primary);
-  border-radius: 6px; font-size: 13px; line-height: 1.6; color: var(--ink);
-}
-.model-answer strong { color: var(--primary); }
-
-/* BOSS */
-.boss-header { text-align: center; margin-bottom: 24px; }
-.boss-icon   { font-size: 44px; line-height: 1; margin-bottom: 8px; }
-.boss-title  { font-size: 18px; font-weight: 700; }
-.boss-sub    { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
-.boss-q {
-  background: var(--blue-50); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px;
-  font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--primary);
-}
-.boss-input {
-  width: 100%; min-height: 96px; padding: 12px; border: 1.5px solid var(--line);
-  border-radius: 8px; font-family: inherit; font-size: 14px; color: var(--ink);
-  background: var(--canvas); resize: vertical; line-height: 1.55;
-  transition: border-color 0.12s; margin-bottom: 6px;
-}
-.boss-input:focus { outline: none; border-color: var(--primary); }
-
-/* PROG NOTE */
-.prog-note {
-  background: var(--blue-50); border-left: 3px solid var(--primary);
-  border-radius: 6px; padding: 10px 14px; margin-bottom: 16px;
-  font-size: 13px; color: var(--ink); line-height: 1.5;
-}
-
-/* BUTTONS */
-.btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 11px 22px; border-radius: 8px; font-family: inherit;
-  font-size: 14px; font-weight: 700; cursor: pointer; border: none;
-  transition: background 0.15s, transform 0.1s;
-}
-.btn:active { transform: scale(0.97); }
-.btn-primary { background: var(--primary); color: var(--on-primary); }
-.btn-primary:hover { background: var(--primary-deep); }
-.btn-ghost { background: var(--canvas); color: var(--ink); border: 1.5px solid var(--primary); }
-.btn-ghost:hover { border-color: var(--accent); }
-.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-
-/* FINAL */
-.final-screen { display: none; text-align: center; padding: 48px 24px 64px; }
-.final-screen.show { display: block; }
-.final-icon { font-size: 56px; margin-bottom: 16px; }
-.final-screen h2 { font-size: 26px; font-weight: 700; margin-bottom: 12px; }
-.final-screen p  { font-size: 15px; color: var(--muted); line-height: 1.65; max-width: 520px; margin: 0 auto 24px; }
-.final-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 20px; }
-.final-chip {
-  background: var(--blue-50); color: var(--primary);
-  font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
-  padding: 5px 12px; border-radius: 20px;
-}
-
-/* TOAST */
-.toast {
-  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
-  background: #22307C; color: #fff; padding: 12px 22px; border-radius: 30px;
-  font-size: 14px; font-weight: 600; white-space: nowrap; z-index: 300;
-  transition: transform 0.3s ease, opacity 0.3s ease; opacity: 0; pointer-events: none;
-}
-.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
-footer { text-align: center; padding: 24px; font-size: 12px; color: var(--muted); }
-footer a { color: var(--primary); text-decoration: none; }
-footer a:hover { text-decoration: underline; }
-footer .ai-note { font-size: 10.5px; margin-top: 6px; }
-</style>
 <script src="../../shared/i18n.js" defer></script>
+<style>
+:root{
+  --ink:#1C1E2E; --canvas:#F7F8FC; --surface:#FFFFFF; --surface-alt:#F0F2FA;
+  --line:#E6E8F2; --muted:#5B5F77; --primary:#3B5BD6; --primary-deep:#22307C;
+  --accent:#E8A33D; --accent-text:#9A5B00; --amber-bg:#FBF4E4;
+  --success:#0A7E5B; --success-soft:#E6FAF4; --success-ink:#0A7E5B; --focus-ring:#3B5BD6;
+  --font-display:'Fraunces',Georgia,serif; --font-body:'Inter',system-ui,sans-serif; --font-mono:'IBM Plex Mono',monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  color-scheme:dark; --ink:#EEF0F8; --canvas:#0F1120; --surface:#171A2B; --surface-alt:#1E2238;
+  --line:#2A2D44; --muted:#A6ADC8; --primary:#9DB2FF; --primary-deep:#B9C8F6; --accent:#EEC272;
+  --accent-text:#EEC272; --amber-bg:rgba(238,194,114,0.14); --success:#34C98C; --success-soft:rgba(52,201,140,0.12); --success-ink:#5FE0AE; --focus-ring:#9DB2FF;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --ink:#EEF0F8; --canvas:#0F1120; --surface:#171A2B; --surface-alt:#1E2238;
+  --line:#2A2D44; --muted:#A6ADC8; --primary:#9DB2FF; --primary-deep:#B9C8F6; --accent:#EEC272;
+  --accent-text:#EEC272; --amber-bg:rgba(238,194,114,0.14); --success:#34C98C; --success-soft:rgba(52,201,140,0.12); --success-ink:#5FE0AE; --focus-ring:#9DB2FF;
+}
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+body{ font-family:var(--font-body); font-size:16px; line-height:1.6; color:var(--ink); background:var(--canvas); }
+:focus-visible{ outline:3px solid var(--focus-ring); outline-offset:2px; border-radius:4px; }
+a{ color:var(--primary); }
+code{ font-family:var(--font-mono); font-size:0.875em; background:var(--surface-alt); border:1px solid var(--line); border-radius:4px; padding:2px 6px; }
+ul,ol{ padding-left:20px; } li{ line-height:1.6; margin-bottom:6px; }
+p{ line-height:1.65; margin-bottom:10px; } p:last-child{ margin-bottom:0; }
+
+.lesson-hero{ background:#22307C; color:#fff; padding:40px max(32px,env(safe-area-inset-left,0px)) 48px; padding-right:max(32px,env(safe-area-inset-right,0px)); }
+.hero-breadcrumb{ display:inline-block; color:rgba(255,255,255,0.82); text-decoration:none; font-size:0.85rem; margin-bottom:20px; }
+.hero-breadcrumb:hover{ color:#fff; }
+.hero-kicker{ display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#F3C06B; margin-bottom:14px; }
+.lesson-hero h1{ font-family:var(--font-display); font-size:clamp(28px,4.5vw,46px); font-weight:700; color:#fff; line-height:1.1; letter-spacing:-0.025em; text-wrap:balance; margin-bottom:16px; max-width:720px; }
+.lesson-hero h1 em{ font-style:italic; color:#F3C06B; }
+.hero-desc{ font-size:17px; color:rgba(255,255,255,0.88); line-height:1.7; max-width:640px; margin-bottom:28px; }
+.meta-row{ display:flex; gap:10px; flex-wrap:wrap; }
+.meta-pill{ font-size:12px; font-weight:500; color:#fff; background:rgba(255,255,255,0.16); border-radius:20px; padding:4px 12px; }
+
+.progress-bar{ position:sticky; top:0; z-index:30; background:var(--surface); border-bottom:1px solid var(--line); padding:10px max(16px,env(safe-area-inset-left,0px)); display:flex; align-items:center; gap:14px; }
+.progress-track{ flex:1; height:8px; background:var(--surface-alt); border-radius:999px; overflow:hidden; border:1px solid var(--line); }
+.progress-fill{ height:100%; width:0%; background:var(--primary); border-radius:999px; transition:width .35s ease; }
+.progress-label{ font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap; }
+.progress-label b{ color:var(--primary-deep); }
+
+.section{ max-width:900px; margin:0 auto; padding:48px max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+.section+.section{ border-top:1px solid var(--line); }
+.section-kicker{ font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-text); margin-bottom:10px; }
+.section h2{ font-family:var(--font-display); font-size:clamp(22px,3vw,32px); font-weight:700; color:var(--primary-deep); letter-spacing:-0.02em; line-height:1.15; text-wrap:balance; margin-bottom:10px; }
+.section-sub{ font-size:16px; color:var(--muted); line-height:1.7; max-width:640px; margin-bottom:0; }
+:root[data-theme="dark"] .section h2{ color:var(--primary); }
+
+.card{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:24px 26px; margin-top:22px; }
+.card h3{ font-family:var(--font-display); font-size:1.08rem; font-weight:600; color:var(--primary-deep); margin-bottom:10px; }
+:root[data-theme="dark"] .card h3{ color:var(--primary); }
+.phase-label{ display:inline-flex; align-items:center; gap:7px; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:6px; margin-bottom:14px; }
+.phase-label.teach{ background:rgba(59,91,214,0.1); color:var(--primary); }
+.phase-label.doit{ background:var(--amber-bg); color:var(--accent-text); border:1px solid var(--accent); }
+
+.callout{ border-left:3px solid var(--primary); padding:14px 16px; background:rgba(59,91,214,0.07); border-radius:0 8px 8px 0; margin:16px 0; font-size:14px; }
+.callout.amber{ border-color:var(--accent); background:var(--amber-bg); }
+.callout strong{ color:var(--primary-deep); font-weight:600; }
+:root[data-theme="dark"] .callout strong{ color:var(--primary); }
+.callout.amber strong{ color:var(--accent-text); }
+
+.layers{ display:grid; gap:10px; margin-top:16px; }
+.layer{ display:flex; gap:14px; align-items:flex-start; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+.layer .ln{ flex-shrink:0; width:30px; height:30px; border-radius:8px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; font-size:14px; }
+:root[data-theme="dark"] .layer .ln{ color:#0F1120; }
+.layer b{ color:var(--primary-deep); } :root[data-theme="dark"] .layer b{ color:var(--primary); }
+.layer .lt{ font-size:13.5px; line-height:1.55; }
+.layer .lt .tag{ font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:2px 7px; border-radius:5px; margin-left:6px; }
+.tag.eng{ background:rgba(59,91,214,0.12); color:var(--primary); }
+.tag.pack{ background:var(--amber-bg); color:var(--accent-text); }
+
+.practice{ background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; padding:22px 24px; margin-top:22px; }
+.practice-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:4px; }
+.practice-status{ font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:3px 10px; border-radius:999px; background:var(--surface-alt); color:var(--muted); white-space:nowrap; }
+.practice-status.done{ background:var(--success-soft); color:var(--success-ink); }
+.practice-intro{ font-size:14px; color:var(--muted); margin:6px 0 4px; }
+.q{ padding:16px 0; border-top:1px solid var(--line); } .q:first-of-type{ border-top:none; }
+.q-stem{ font-size:14.5px; font-weight:600; color:var(--ink); margin-bottom:12px; }
+.q-stem code{ font-weight:500; }
+.q-opts{ display:grid; gap:8px; }
+.q-opt{ display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left; font-family:inherit; font-size:14px; line-height:1.5; color:var(--ink); background:var(--surface); border:1.5px solid var(--line); border-radius:9px; padding:11px 14px; cursor:pointer; }
+.q-opt:hover:not(:disabled){ border-color:var(--primary); }
+.q-opt:disabled{ cursor:default; }
+.q-opt .mk{ flex-shrink:0; width:20px; height:20px; border-radius:50%; border:2px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; margin-top:1px; }
+.q-opt code{ background:transparent; border:none; padding:0; font-size:0.92em; }
+.q-opt.correct{ border-color:var(--success); background:var(--success-soft); }
+.q-opt.correct .mk{ border-color:var(--success); background:var(--success); color:#fff; }
+.q-opt.wrong{ border-color:var(--accent); background:var(--amber-bg); color:var(--accent-text); }
+.q-opt.wrong .mk{ border-color:var(--accent); background:var(--accent); color:#1C1E2E; }
+.q-fb{ margin-top:10px; font-size:13px; line-height:1.55; padding:10px 12px; border-radius:8px; display:none; }
+.q-fb.show{ display:block; }
+.q-fb.ok{ background:var(--success-soft); color:var(--ink); border-left:3px solid var(--success); }
+.q-fb.review{ background:var(--amber-bg); color:var(--accent-text); border-left:3px solid var(--accent); }
+.q-fb .fbk{ font-weight:700; }
+
+.gate{ max-width:900px; margin:0 auto 10px; padding:0 max(16px,env(safe-area-inset-left,0px)); }
+.gate-panel{ border:1.5px solid var(--line); border-radius:16px; padding:28px; background:var(--surface); }
+.gate-panel.open{ border-color:var(--success); background:var(--success-soft); }
+.gate-h{ font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--primary-deep); margin-bottom:6px; }
+:root[data-theme="dark"] .gate-h{ color:var(--primary); }
+.gate-sub{ font-size:14px; color:var(--muted); margin-bottom:18px; }
+.gate-checks{ display:grid; gap:8px; margin-bottom:20px; }
+.gate-check{ display:flex; align-items:center; gap:10px; font-size:14px; color:var(--muted); }
+.gate-check .dot{ width:22px; height:22px; border-radius:50%; border:2px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; flex-shrink:0; }
+.gate-check.on{ color:var(--ink); } .gate-check.on .dot{ border-color:var(--success); background:var(--success); color:#fff; }
+.gate-btn{ display:inline-flex; align-items:center; gap:8px; font-family:inherit; font-size:15px; font-weight:700; padding:13px 26px; border-radius:11px; border:1.5px solid var(--line); background:var(--surface-alt); color:var(--muted); cursor:not-allowed; }
+.gate-btn.ready{ background:var(--primary); border-color:var(--primary); color:#fff; cursor:pointer; }
+:root[data-theme="dark"] .gate-btn.ready{ color:#0F1120; }
+.gate-btn.ready:hover{ filter:brightness(1.07); }
+.gate-attempts{ font-size:12px; color:var(--muted); margin-top:12px; }
+.mastery-badge{ display:none; margin-top:18px; padding:16px 18px; border-radius:12px; background:var(--success-soft); border:1px solid var(--success); }
+.mastery-badge.show{ display:block; }
+.mastery-badge .mb-h{ font-weight:700; color:var(--success-ink); font-size:15px; margin-bottom:6px; }
+.mastery-badge .mb-p{ font-size:13px; color:var(--ink); margin-bottom:10px; }
+.gate-actions{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.ghost-btn{ font-family:inherit; font-size:13px; font-weight:600; padding:9px 16px; border-radius:9px; border:1.5px solid var(--line); background:transparent; color:var(--primary); cursor:pointer; text-decoration:none; }
+.ghost-btn:hover{ border-color:var(--primary); }
+
+.ext-box{ border:1.5px dashed var(--accent); border-radius:12px; padding:20px 22px; margin-top:18px; background:var(--amber-bg); }
+.ext-box h4{ color:var(--accent-text); margin-top:0; margin-bottom:8px; font-size:0.98rem; }
+.ext-box ol{ margin:8px 0 0; font-size:14px; }
+
+.page-footer{ border-top:1px solid var(--line); padding:40px max(16px,env(safe-area-inset-left,0px)) 56px; padding-right:max(16px,env(safe-area-inset-right,0px)); display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.btn-nav{ display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; padding:10px 20px; border-radius:10px; text-decoration:none; border:1.5px solid var(--line); background:var(--surface); color:var(--primary); }
+.btn-nav.filled{ background:var(--primary); border-color:var(--primary); color:#fff; }
+:root[data-theme="dark"] .btn-nav.filled{ color:#0F1120; }
+
+/* ── oi.css override guard ── */
+.lesson-hero h1, .lesson-hero h1 a{ color:#fff !important; }
+.lesson-hero h1 em{ color:#F3C06B !important; }
+.hero-breadcrumb{ color:rgba(255,255,255,0.82) !important; }
+.hero-breadcrumb:hover{ color:#fff !important; }
+.hero-kicker{ color:#F3C06B !important; }
+.hero-desc{ color:rgba(255,255,255,0.88) !important; }
+.meta-pill{ color:#fff !important; }
+.btn-nav{ color:var(--primary) !important; }
+.btn-nav.filled{ color:#fff !important; }
+:root[data-theme="dark"] .btn-nav.filled{ color:#0F1120 !important; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .btn-nav.filled{ color:#0F1120 !important; } }
+#lang-btn{ display:none !important; }
+</style>
 
 <style id="portada-css">
   html[data-lang="en"] .i18n-es{ display:none !important; }
   html[data-lang="es"] .i18n-en{ display:none !important; }
   html:not([data-lang="es"]) .i18n-es{ display:none !important; }
   .oip[hidden]{ display:none !important; }
-  .oip{ position:fixed; inset:0; z-index:1000; overflow:auto;
-    background:var(--canvas, var(--oi-canvas, #F7F8FC));
-    font-family:'Inter', system-ui, -apple-system, sans-serif;
-    display:flex; align-items:flex-start; justify-content:center; padding:56px 24px; }
+  .oip{ position:fixed; inset:0; z-index:1000; overflow:auto; background:var(--canvas,#F7F8FC); font-family:'Inter',system-ui,-apple-system,sans-serif; display:flex; align-items:flex-start; justify-content:center; padding:56px 24px; }
   .oip-inner{ max-width:680px; width:100%; }
-  .oip-kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-    color:var(--primary, var(--oi-primary, #3B5BD6)); margin:0 0 18px; line-height:1.4; }
-  .oip-title{ font-family:'Fraunces','Palatino Linotype',Georgia,serif; font-weight:700;
-    color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.15;
-    font-size:clamp(28px, 5vw, 40px); letter-spacing:-.01em; margin:0 0 18px; }
-  .oip-lead{ color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.6; font-size:17px;
-    max-width:65ch; margin:0 0 22px; }
-  /* the single gold accent on the page: the relevance gate */
-  .oip-gate{ border-left:4px solid var(--accent, var(--oi-accent, #E8A33D));
-    background:color-mix(in srgb, var(--accent, #E8A33D) 8%, transparent);
-    padding:16px 18px; border-radius:0 10px 10px 0; }
-  .oip-a{ font-size:16px; line-height:1.55; color:var(--ink, var(--oi-ink, #1C1E2E)); margin:0; max-width:62ch; }
+  .oip-kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--primary,#3B5BD6); margin:0 0 18px; line-height:1.4; }
+  .oip-title{ font-family:'Fraunces','Palatino Linotype',Georgia,serif; font-weight:700; color:var(--ink,#1C1E2E); line-height:1.15; font-size:clamp(28px,5vw,40px); letter-spacing:-.01em; margin:0 0 18px; }
+  .oip-lead{ color:var(--ink,#1C1E2E); line-height:1.6; font-size:17px; max-width:65ch; margin:0 0 22px; }
+  .oip-gate{ border-left:4px solid var(--accent,#E8A33D); background:var(--amber-bg,#FBF4E4); padding:16px 18px; border-radius:0 10px 10px 0; }
+  .oip-a{ font-size:16px; line-height:1.55; color:var(--ink,#1C1E2E); margin:0; max-width:62ch; }
   .oip-a strong, .oip-lead strong{ font-weight:700; }
-  .oip-meta{ color:var(--muted, var(--oi-muted, #5B5F77)); font-size:13px; line-height:1.6; margin:22px 0; }
+  .oip-meta{ color:var(--muted,#5B5F77); font-size:13px; line-height:1.6; margin:22px 0; }
   .oip-actions{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-  .oip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    min-height:44px; padding:11px 22px; border-radius:10px; font-family:'Inter',sans-serif;
-    font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid transparent; }
-  .oip-btn-primary{ background:var(--oi-primary-btn, #3B5BD6); color:#FFFFFF; border-color:var(--oi-primary-btn, #3B5BD6); }
-  .oip-btn-primary:hover{ filter:brightness(1.07); }
-  .oip-btn-ghost{ background:transparent; color:var(--ink, var(--oi-ink, #1C1E2E));
-    border-color:var(--line, var(--oi-line, #E6E8F2)); }
-  .oip-btn-ghost:hover{ border-color:var(--ink, #1C1E2E); }
-  .oip-btn:focus-visible{ outline:3px solid var(--focus-ring, var(--oi-focus, #3B5BD6)); outline-offset:2px; }
-  @media (max-width:640px){ .oip{ padding:36px 18px; } .oip-lead{ font-size:17px; } }
+  .oip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:11px 22px; border-radius:10px; font-family:'Inter',sans-serif; font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid transparent; }
+  .oip-btn-primary{ background:#3B5BD6; color:#FFFFFF; border-color:#3B5BD6; } .oip-btn-primary:hover{ filter:brightness(1.07); }
+  .oip-btn-ghost{ background:transparent; color:var(--ink,#1C1E2E); border-color:var(--line,#E6E8F2); } .oip-btn-ghost:hover{ border-color:var(--ink,#1C1E2E); }
+  .oip-btn:focus-visible{ outline:3px solid var(--focus-ring,#3B5BD6); outline-offset:2px; }
+  @media (max-width:640px){ .oip{ padding:36px 18px; } }
 </style>
 </head>
 <body>
 <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px">Skip to content</a>
+
 <header class="oi-site-header">
   <div class="oi-brand">
     <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-brand-name">Ana Eslava-Graterol</a>
@@ -362,536 +185,398 @@ footer .ai-note { font-size: 10.5px; margin-top: 6px; }
     <button id="oi-theme-btn" class="oi-ctrl-btn">Light</button>
   </div>
 </header>
-<a href="#main" class="skip-link">Skip to content</a>
-<button id="theme-btn" aria-label="Colour theme"></button>
 
-<div class="top-bar" data-i18n-sec="sec-topbar">
-  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="back-link">← All tracks</a>
-  <span class="top-sep">|</span>
-  <strong>Track 15 · Language Learning Experience Designer</strong>
-  <span class="top-sep">·</span>
-  <span>MLLDE · CEFR · AI Tutor · Metrics</span>
-  <span class="top-sep">·</span>
-  <span>6 modules · pedagogy to proof</span>
-</div>
-
-<div class="hero" data-i18n-sec="sec-hero">
-  <div class="hero-label">MLLDE teaching model · Standards-anchored · Evidence-valid</div>
-  <h1>From pedagogy<br>to <em>proof.</em></h1>
-  <p class="hero-sub">Every language learning product you design anchors to CEFR, ships with an AI tutor contract, and generates statements — not claims. Six modules from the MLLDE engine to the investor pack.</p>
-  <div class="skill-grid">
-    <div class="skill-chip">MLLDE 4-layer stack<span class="chip-label">engine · always</span></div>
-    <div class="skill-chip">CEFR Companion Volume<span class="chip-label">scale · always</span></div>
-    <div class="skill-chip">Avatar-as-Input flow<span class="chip-label">lesson design</span></div>
-    <div class="skill-chip">AI Tutor architecture<span class="chip-label">voice · persona</span></div>
-    <div class="skill-chip">xAPI + IRI registry<span class="chip-label">metrics · evidence</span></div>
-    <div class="skill-chip">Dual deliverables<span class="chip-label">engineer + owner</span></div>
+<div class="lesson-hero">
+  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="hero-breadcrumb" data-i18n="breadcrumb">← Bootcamp Hub</a>
+  <div class="hero-kicker" data-i18n="tag">MLLDE · pedagogy to evidence</div>
+  <h1 data-i18n="page-h1">Language LXD: design <em>evidence</em>, not claims</h1>
+  <p class="hero-desc" data-i18n="page-sub">The MLLDE method turned into decisions: anchor every task in a named CEFR scale, hold the AI voice-tutor's pedagogical contract, and separate demonstrated performance from self-report. Practised with amber feedback until a mastery gate confirms the calls — and the gate itself emits a real xAPI statement, so the page keeps its own rule.</p>
+  <div class="meta-row">
+    <span class="meta-pill" data-i18n="meta1">4 design practices</span>
+    <span class="meta-pill" data-i18n="meta2">~45 min</span>
+    <span class="meta-pill" data-i18n="meta3">Mastery gate · xAPI</span>
+    <span class="meta-pill" data-i18n="meta4">EN / ES</span>
   </div>
 </div>
 
-<div class="xp-bar-wrap">
-  <span class="xp-label">Modules mastered</span>
-  <div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
-  <span class="xp-count" id="xpCount">0 / 6</span>
+<div class="progress-bar" role="status" aria-live="polite">
+  <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+  <span class="progress-label"><span data-i18n="prog-label">Mastery</span>: <b id="pcount">0</b>/4</span>
 </div>
 
-<div class="map-section" id="main">
-  <div class="map-title">Design modules</div>
-  <div id="map"></div>
-</div>
+<main id="main-content">
 
-<div class="final-screen" id="finalScreen" data-i18n-sec="sec-final">
-  <div class="final-icon"></div>
-  <h2>MLLDE cycle complete.</h2>
-  <p>You can now design a language learning product from brief to investor pack — CEFR-anchored, AI-tutored, evidence-valid. Every module ends with a statement. Every statement feeds a report.</p>
-  <div class="final-chips">
-    <span class="final-chip">MLLDE 4-layer map</span>
-    <span class="final-chip">IPO lesson plan designed</span>
-    <span class="final-chip">CEFR scale named &amp; anchored</span>
-    <span class="final-chip">Tutor persona packed</span>
-    <span class="final-chip">Metric families mapped</span>
-    <span class="final-chip">Engineering + owner packs split</span>
-  </div>
-  <div class="btn-row" style="justify-content:center;margin-top:28px;">
-    <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="btn btn-ghost">← All tracks</a>
-  </div>
-</div>
+  <!-- CONTEXT -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="ctx-kicker">Why this matters</p>
+    <h2 data-i18n="ctx-h2">A metric with no statement source is a claim, not a metric</h2>
+    <p class="section-sub" data-i18n="ctx-sub">MLLDE (Mobile Language Learning Design Environment) gives whoever designs a language product a reproducible method: an engine of teaching rules that never changes, project packs that do, every task anchored to a named CEFR scale, and measurement that produces defensible evidence. This training rehearses the decisions that keep that chain intact.</p>
+    <div class="callout amber" style="margin-top:18px;">
+      <strong data-i18n="ctx-cl-l">The validity rule:</strong> <span data-i18n="ctx-cl-t">no production → no statements → no pass. If you cannot trace a reported metric back to the xAPI statement that generates it, the metric exists only in the design doc. The same rule binds this page: its mastery gate produces a real statement.</span>
+    </div>
+  </section>
 
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal" id="modal">
-    <button class="modal-close" id="modalClose" aria-label="Close"></button>
-    <div id="modalContent"></div>
-    <div class="modal-ai-note">¹ AI-assisted instructional content · Reviewed, adapted and approved by the instructional designer · <a href="https://digital-strategy.ec.europa.eu/en/policies/european-approach-artificial-intelligence">EU AI Act, Art. 50</a></div>
-  </div>
-</div>
+  <!-- LEARN A: layers / engine-pack -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="a-kicker">Layer 1 · architecture</p>
+    <h2 data-i18n="a-h2">Four layers; the engine is constant, the packs change</h2>
+    <p class="section-sub" data-i18n="a-sub">MLLDE stacks four layers. The teaching model is the engine — licensed, never rebuilt. Everything project-specific lives in a pack the client owns. Designing a new project means filling packs, never redesigning the engine.</p>
+    <div class="card">
+      <span class="phase-label teach" data-i18n="ph-learn-a">Learn</span>
+      <div class="layers">
+        <div class="layer"><span class="ln">1</span><span class="lt"><b>Standard — CEFR.</b> The evaluation reference. Every task maps to a named CEFR descriptor scale, not just a level letter.<span class="tag eng" data-i18n="tag-eng">engine</span></span></div>
+        <div class="layer"><span class="ln">2</span><span class="lt"><b>Teaching model — MLLDE.</b> IPO cycle, CLIL 4Cs, ESA staging, Lexical Approach, i+1 input, Avatar-as-Input, Immediate Assessment. <span data-i18n="a-l2">Never redesigned between projects.</span><span class="tag eng" data-i18n="tag-eng2">engine</span></span></div>
+        <div class="layer"><span class="ln">3</span><span class="lt"><b>Data — per-language reference.</b> <span data-i18n="a-l3">Phoneme inventory (IPA), reference corpus (PCIC for Spanish, English Profile for English), pragmatic norms. Filled once per language pair.</span><span class="tag pack" data-i18n="tag-pack">pack</span></span></div>
+        <div class="layer"><span class="ln">4</span><span class="lt"><b>Product.</b> <span data-i18n="a-l4">UI/UX, platform, delivery channel, business model. Changes per client.</span><span class="tag pack" data-i18n="tag-pack2">pack</span></span></div>
+      </div>
+    </div>
+    <div class="practice" id="p1">
+      <div class="practice-head"><span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do1">Decide it</span><span class="practice-status" data-i18n="ps1">Not yet cleared</span></div>
+      <p class="practice-intro" data-i18n="p1-intro">Apply engine/pack. Wrong picks turn amber — read why, then retry. No penalty.</p>
+      <div class="q-host"></div>
+    </div>
+  </section>
 
-<div class="toast" id="toast"></div>
+  <!-- LEARN B: CEFR anchoring / modes -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="b-kicker">Layer 2 · CEFR anchoring</p>
+    <h2 data-i18n="b-h2">Name the scale, or you cannot assess the task</h2>
+    <p class="section-sub" data-i18n="b-sub">The CEFR Companion Volume sorts activity into four modes — Reception, Production, Interaction, Mediation (B2+ only) — each with named descriptor scales. "A2 level" is not a scale; "Overall oral interaction, A2" is. The scale name is the validity anchor for the task gate.</p>
+    <div class="practice" id="p2">
+      <div class="practice-head"><span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do2">Decide it</span><span class="practice-status" data-i18n="ps2">Not yet cleared</span></div>
+      <p class="practice-intro" data-i18n="p2-intro">Classify the mode and pick the valid anchor.</p>
+      <div class="q-host"></div>
+    </div>
+  </section>
 
-<footer>
-  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/">← Learning Architect Bootcamp</a> · MLLDE teaching model · Track 15 · Language Learning Experience Designer
-  <div class="ai-note">¹ AI-assisted instructional content · Reviewed, adapted and approved by the instructional designer · <a href="https://digital-strategy.ec.europa.eu/en/policies/european-approach-artificial-intelligence">EU AI Act, Art. 50</a> · © Ana Eslava-Graterol · Ocean Ink v0.1</div>
+  <!-- LEARN C: AI voice tutor contract -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="c-kicker">Layer 2 · AI voice tutor</p>
+    <h2 data-i18n="c-h2">The tutor never hands over a sentence to repeat</h2>
+    <p class="section-sub" data-i18n="c-sub">The tutor's job is to raise the learner's confidence in their own production. Graded hints stop one step short of the full sentence (Level 3, a segment model, is the ceiling). Pronunciation follows Notice → Model → Invite → Move on: intelligibility is the standard, and an accent is never an error.</p>
+    <div class="card">
+      <span class="phase-label teach" data-i18n="ph-learn-c">Learn</span>
+      <p data-i18n="c-p1"><strong>Why the contract matters:</strong> if the tutor speaks the full sentence, the learner never has to — and no learning evidence is generated. No production = no statements = no pass; the evidence chain breaks. So the ceiling is a fragment model ("El armario… está al lado… de la ventana — now you say the whole thing"), never a sentence to echo.</p>
+    </div>
+    <div class="practice" id="p3">
+      <div class="practice-head"><span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do3">Decide it</span><span class="practice-status" data-i18n="ps3">Not yet cleared</span></div>
+      <p class="practice-intro" data-i18n="p3-intro">Hold the pedagogical contract. Pick the tutor move that keeps the evidence chain intact.</p>
+      <div class="q-host"></div>
+    </div>
+  </section>
+
+  <!-- LEARN D: metrics & evidence -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="d-kicker">Layer 3 · metrics &amp; evidence</p>
+    <h2 data-i18n="d-h2">Demonstrated performance is not self-report — label the tier</h2>
+    <p class="section-sub" data-i18n="d-sub">Four metric families: Engagement, Progress, Quality of Production, and Learner Self-Report. Evidence comes in tiers: Tier 1 produced and scored, Tier 2 attempted not scored, Tier 3 self-reported. Never aggregate across tiers without labelling — conflating them in an HR or credentialing report is a liability.</p>
+    <div class="practice" id="p4">
+      <div class="practice-head"><span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do4">Decide it</span><span class="practice-status" data-i18n="ps4">Not yet cleared</span></div>
+      <p class="practice-intro" data-i18n="p4-intro">Sort family and evidence tier, and apply the validity rule.</p>
+      <div class="q-host"></div>
+    </div>
+  </section>
+
+  <!-- MASTERY GATE -->
+  <section class="gate">
+    <div class="gate-panel" id="gatePanel">
+      <div class="gate-h" data-i18n="gate-h">Mastery gate</div>
+      <p class="gate-sub" data-i18n="gate-sub">Completing is not passing. This gate opens only when your design calls are right in all four practices — it checks real correctness, not a "mark complete" click. When it opens it emits a real xAPI statement, so the page keeps the rule it teaches. Retry as often as you need — no penalty.</p>
+      <div class="gate-checks" id="gateChecks"></div>
+      <button class="gate-btn" id="gateBtn" type="button" aria-disabled="true" disabled><span data-i18n="gate-btn-wait">Pass the four practices to unlock</span></button>
+      <p class="gate-attempts" data-i18n="gate-attempts">Attempts are logged but never counted against you.</p>
+      <div class="mastery-badge" id="masteryBadge" role="status" aria-live="polite">
+        <div class="mb-h" data-i18n="mb-h">✓ Mastery reached — and a statement was generated</div>
+        <p class="mb-p" data-i18n="mb-p">This proves Kirkpatrick Level 2 (learning): you can hold the engine/pack split, anchor tasks to named CEFR scales, enforce the AI-tutor contract, and label evidence by family and tier. The production deliverables — a four-layer map, an AI-tutor spec, an xAPI hand-off contract and a metric-family map — you write in your own tools. The export below is a real, spec-valid xAPI statement on the MLLDE IRI registry: evidence, not a claim.</p>
+        <div class="gate-actions">
+          <button class="ghost-btn" id="exportBtn" type="button" data-i18n="mb-export">⭳ Download the xAPI statement (JSON)</button>
+          <a class="ghost-btn" href="https://profeanaeslavaedtech.github.io/portofolio/" data-i18n="mb-portfolio">Portfolio →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFLINE DELIVERABLE -->
+  <section class="section" style="padding-top:34px;">
+    <p class="section-kicker" data-i18n="ext-kicker">Production deliverables · off-screen</p>
+    <h2 data-i18n="ext-h2">Write the MLLDE design pack for a real destination</h2>
+    <p class="section-sub" data-i18n="ext-sub">The page verifies the decisions; the senior deliverables are produced against a real brief. Build these in your own tools — the Language Passport boss (pick a city, run all five phases, deliver the dual pack) is where they come together.</p>
+    <div class="ext-box">
+      <h4 data-i18n="ext-box-h">Produce this, then register it:</h4>
+      <ol>
+        <li data-i18n="ext1"><strong>Four-layer map</strong> — for one brief, what each layer owns and what belongs in the engine vs the client's pack.</li>
+        <li data-i18n="ext2"><strong>AI voice-tutor spec</strong> — the pedagogical contract, three graded hint levels for one stuck learner, and the Notice→Model→Invite→Move-on pronunciation ladder.</li>
+        <li data-i18n="ext3"><strong>xAPI hand-off contract</strong> — a full statement (actor/verb/object/result/context) with a GDPR-scoped account actor, plus an IRI-registry audit; propose new IRIs for AE approval, never mint unilaterally.</li>
+        <li data-i18n="ext4"><strong>Metric-family map + evidence-source table</strong> — the four families, task gates, self-scaling rubric floors and the evidence tier declared for every reported metric.</li>
+        <li data-i18n="ext5"><strong>Language Passport dual pack</strong> — engineering brief summary (for the builder) and owner pitch key points (Kirkpatrick L1–L4 + Phillips L5), kept as two documents for two readers.</li>
+      </ol>
+    </div>
+    <div class="callout amber" style="margin-top:18px;">
+      <strong data-i18n="ext-honest-l">Why it's off-screen:</strong> <span data-i18n="ext-honest-t">A static page can't score a learner's spoken output or run your LRS. The honest design verifies the method calls here and emits one real statement to embody the rule; the full packs, tutor spec and metric maps you write and register in your own tools.</span>
+    </div>
+    <p class="section-sub" style="margin-top:16px;font-size:13.5px;" data-i18n="ext-note">A fillable dual-pack template and an IRI-registry audit sheet are planned as a follow-up and are not built yet.</p>
+  </section>
+
+</main>
+
+<footer class="page-footer">
+  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="btn-nav" data-i18n="footer-back">← Bootcamp</a>
+  <a href="https://profeanaeslavaedtech.github.io/portofolio/" class="btn-nav filled" data-i18n="footer-portfolio">Portfolio →</a>
 </footer>
 
 <script>
-const LEVELS = [
-  {
-    id: 1,
-    name: "MLLDE Architecture",
-    desc: "Master the 4-layer MLLDE stack and the engine/pack design principle — the foundation of every language learning product you design.",
-    type: "builder",
-    artifact: "→ Deliverable: Written layer map applied to one real or hypothetical client brief",
-    fields: [
-      {
-        label: "The four layers — define each in your own words",
-        hint: "Describe each of the four MLLDE layers. For each, state: what decisions it owns, what the stakeholder is, and what changes vs. stays constant. Work from the standards layer down to product.",
-        model: "<strong>Layer 1 — Standard (CEFR):</strong> The universal evaluation reference. Owns the what-learners-can-do anchors. Every task maps to a named CEFR descriptor scale — not just a level letter. Stakeholder: regulatory and quality frameworks. Constant: the CEFR scale inventory.<br><br><strong>Layer 2 — Teaching model (MLLDE):</strong> The instructional engine. Owns how learning happens: IPO cycle, CLIL 4Cs, ESA staging, Lexical Approach, i+1 input, Avatar-as-Input flow, Immediate Assessment. Constant across projects — never redesigned. This is the engine.<br><br><strong>Layer 3 — Data (per-language reference):</strong> Language-specific content parameters: phoneme inventory (IPA), reference corpus (PCIC for Spanish, English Profile for English), pragmatic norms. Owns what examples and vocabulary instances to use. Filled once per language pair — part of the pack.<br><br><strong>Layer 4 — Product:</strong> The UI/UX, platform, delivery channel, and business model. Owns how learners access and experience the learning. Changes per client. Part of the pack."
-      },
-      {
-        label: "Engine vs. Pack — apply the design principle",
-        hint: "A new client wants a language learning app for professional Spanish for hotel staff (A1→B1). Using the engine/pack principle: list three things that stay in the engine and three things that go in the client's pack.",
-        model: "<strong>Engine (shared, constant, © Ana Eslava-Graterol — licensed, not rebuilt):</strong><br>• IPO lesson flow logic and Avatar-as-Input conversation architecture<br>• Immediate Assessment standard (amber, non-punitive, unlimited retry, 'Don't Give Up!' copy)<br>• xAPI statement schema and IRI registry<br>• CEFR mapping methodology and self-scaling rubric engine<br>• Lexical Approach chunk harvesting procedure<br><br><strong>Client's Pack (project-specific, client owns it):</strong><br>• Target learner persona: hotel staff, authentic missions (checking in a guest, handling a complaint in English)<br>• Language pair and level: Spanish A1→B1; PCIC A1–B1 vocabulary and grammar scope<br>• AI tutor persona: name, voice, character, cultural frame (Spanish city or neutral international hotel)<br>• Learner data — GDPR-scoped to this deployment<br>• Business rules: session length, push notification schedule, LMS integration<br><br><strong>The rule:</strong> designing a new project = filling packs, never redesigning the engine."
-      },
-      {
-        label: "First client call — layer-to-decision map",
-        hint: "A client says: 'We want a Spanish course for our customer service team. A1 to B1. They need to handle calls and write emails. Budget is €50K. We want AI.' Map their brief to the four MLLDE layers. What does each layer need from this brief?",
-        model: "<strong>Layer 1 (Standard):</strong> CEFR levels A1→B1 confirmed. Mode priority: Interaction (telephone calls) + Written Production (emails). Mediation not in scope until B2+. Name the CEFR Companion Volume scales before any content is written: 'Overall oral interaction' and 'Correspondence'.<br><br><strong>Layer 2 (Teaching model):</strong> IPO cycle applies to both modes. Authentic missions: a customer service call and a follow-up email. Avatar delivers telephone dialogue chunks; My Cards harvests client-specific phrases. Immediate Assessment covers spoken and written output separately. Boss Battle = full call + full email at B1 level.<br><br><strong>Layer 3 (Data):</strong> PCIC A1–B1 references → vocabulary lists, grammar structures, phoneme priorities for phone intelligibility. Customer service corpus → real call scripts and email templates from the client (if available) or sector corpora.<br><br><strong>Layer 4 (Product):</strong> AI tutor confirms budget viability for MVP. Channel: mobile-first (staff use during commute). Session max 8 minutes. MVP scope = ONE mission first (the call), user-tested, then expand. €50K covers one fully designed and evidenced mission type."
-      }
-    ]
-  },
-  {
-    id: 2,
-    name: "Lesson Architecture — Avatar-as-Input Flow",
-    desc: "Design a complete language lesson using the Avatar-as-Input flow, ESA staging, and the mandatory Immediate Assessment. No lesson plan is complete without both.",
-    type: "checklist",
-    artifact: "→ Deliverable: Complete lesson plan for one authentic mission (one mode · one level · one CEFR scale named)",
-    groups: [
-      {
-        label: "Avatar-as-Input flow — six steps",
-        items: [
-          { text: "Query: Define the learner's real-world need and the artifact they bring. What does the learner want to do? What real situation triggers this session?", note: "The query is NOT a learning objective — it is the learner's actual goal: 'I have a meeting with a UK supplier tomorrow and I need to handle the price negotiation.' Real stakes, real urgency." },
-          { text: "Input: The avatar (AI tutor) models the language the learner needs — delivered by voice, not shown as text on screen. Two categories: Useful Language (chunks that transfer) and Task-Specific Language (phrases for this exact mission).", note: "i+1 rule: one level above what the learner can already process. The tutor models — the learner does not produce yet. Dual-coded: voice delivery + visual support (image, context card)." },
-          { text: "My Cards: The learner labels and categorises the language they noticed. They set their own level on each chunk and schedule spaced repetition. Record-and-listen-back is mandatory here.", note: "Learner agency is built into the card system — they own the pack, not the teacher. This is the Lexical Approach harvest moment. The learner decides what was useful, not the system." },
-          { text: "Processing: Drills generated from the card harvest — manipulation of chunks, not rote repetition. Forms, patterns, substitution drills, phoneme focus derived from what the learner harvested.", note: "Processing is NEVER the output itself. It builds towards output. Drills ≠ real communication. Processing is Study in ESA — efficient, focused, time-limited." },
-          { text: "Output: The authentic mission — a real-voice task in the target language. Record the learner's actual production. This is the evidence moment that generates xAPI statements.", note: "The output task must be authentic (real-world genre, real-world stakes) and must be producible at the learner's current level + i+1. A B1 learner does not write a B2 business email." },
-          { text: "End & Save: Session finalisation. Learner rates confidence (1–5). Cards saved to spaced repetition schedule. xAPI statement: completed + score + language mode + CEFR level extension.", note: "End & Save is not optional. Without it: no statements, no data, no evidence. The validity rule applies: no production = no statements = no pass." }
-        ]
-      },
-      {
-        label: "ESA staging and CLIL 4Cs overlay",
-        items: [
-          { text: "Map the IPO steps to ESA: Engage = Query + Input (activate prior knowledge, create genuine engagement with real need). Study = My Cards + Processing (focus on form — efficient, not overlong). Activate = Output + End & Save (fluency in real use).", note: "Activate must be longer than Study. The lesson is designed to produce real language, not to teach grammar points. If Study takes 70% of the lesson, the design is wrong." },
-          { text: "Check CLIL 4Cs coverage. Content: topic substance, not just language (the learner learns about the domain). Communication: authentic language use. Cognition: Bloom's-level task — not just recall. Culture: sociolinguistic norms, register, pragmatics.", note: "A lesson that hits only Communication is a language drill. A lesson that hits all 4Cs is a full MLLDE lesson — learners acquire content knowledge AND language simultaneously. Mark which Cs are present in your lesson plan." }
-        ]
-      },
-      {
-        label: "Mandatory: Immediate Assessment — 'Don't Give Up!'",
-        items: [
-          { text: "Every lesson plan includes one Immediate Assessment for the Output mode in scope. It fires immediately after the first output attempt — no waiting, no delay.", note: "This is non-negotiable in MLLDE. Missing Immediate Assessment = incomplete lesson plan." },
-          { text: "Assessment is amber (non-punitive — NEVER red / fail framing). Feedback is specific to the language: not 'try again' but 'you used «will» here — try the present tense for scheduled events'.", note: "'Don't give up!' is the learner-facing copy. The assessment engine does not lock the learner out, does not penalise attempts, and does not end the session for a wrong answer." },
-          { text: "If the learner cannot self-correct after 2 unaided attempts, escalation to the tutor fires. The tutor gives a graded hint — not the answer. The learner produces again.", note: "Tutor rule: the tutor coaches, never performs the learner's task. A tutor that gives the complete correct sentence is a broken tutor. It destroys the evidence chain." },
-          { text: "Self-assessment rubric must use named CEFR descriptor language — not invented criteria. 'Communicates the main point with some vocabulary gaps' maps to a B1 Interaction descriptor in the CEFR Companion Volume.", note: "Self-assessment (Metric Family 4) stays separate from evidenced production (Metric Family 2+3). Never conflate 'I rated myself B1' with 'my output was scored at B1 level on the rubric'." }
-        ]
-      }
-    ]
-  },
-  {
-    id: 3,
-    name: "CEFR Standards Anchoring",
-    desc: "Every task maps to a named CEFR descriptor scale — not just a level letter. This is what makes design evidence-valid and assessment defensible.",
-    type: "builder",
-    artifact: "→ Deliverable: CEFR mapping table for three tasks (mode × competence × scale name × pass floor)",
-    fields: [
-      {
-        label: "Competence model — Linguistic, Sociolinguistic, Pragmatic",
-        hint: "A learner needs to apologise to a customer in a formal email after a service failure. Which competences are in play? Give one concrete example of what Linguistic, Sociolinguistic, and Pragmatic competence each look like in THIS specific task.",
-        model: "<strong>Linguistic competence:</strong> The vocabulary and grammar structures for a formal written apology: 'I sincerely apologise for…', 'please be assured that…', passive voice for institutional distancing ('your order was delayed'), conditional structures ('should you need further assistance'). Register-appropriate grammar selection at the structural level.<br><br><strong>Sociolinguistic competence:</strong> Understanding that a formal customer apology does NOT use the same register as an apology to a colleague. The email signals institutional formality — opening and closing formulae ('Dear Ms X', 'Yours sincerely'), use of company voice rather than personal voice. The learner chooses between warmth and distance based on the customer relationship and company culture.<br><br><strong>Pragmatic competence:</strong> Coherence and cohesion decisions — how to sequence acknowledgement → responsibility → remedy → commitment without sounding defensive or evasive. Discourse markers: 'First and foremost', 'To address your concern directly'. The pragmatic goal is to restore trust, not just to apologise grammatically correct."
-      },
-      {
-        label: "Mode mapping — Reception / Production / Interaction / Mediation",
-        hint: "For a B2 learner working as a bilingual community liaison: (1) Reading a technical report in English and summarising it for a Spanish-speaking colleague = which mode? (2) Conducting a live video call with a UK supplier = which mode? (3) Writing a follow-up email = which mode? (4) Translating a consent form for a family = which mode? Identify each mode and name one CEFR Companion Volume scale for each.",
-        model: "<strong>(1) Summarising a report in another language → Mediation.</strong> Specifically, written mediation. CEFR scale: 'Relaying specific information in writing' or 'Summarising'. Mediation only enters scope at B2 — do not assign it below that level.<br><br><strong>(2) Live video call with a supplier → Interaction (spoken).</strong> CEFR scale: 'Overall oral interaction' or 'Goal-oriented co-operation'. The bidirectional, real-time, co-constructed exchange defines Interaction mode.<br><br><strong>(3) Writing a follow-up email → Written Production.</strong> CEFR scale: 'Correspondence' or 'Reports and essays' depending on formality and length. Production mode = one direction, no real-time co-construction with a partner.<br><br><strong>(4) Translating a consent form → Mediation (written).</strong> CEFR scale: 'Processing text'. Requires formal register knowledge in both languages plus cultural/legal knowledge. This is not simple bilingual communication — it is a credentialing task that may require more than B2 in the source language."
-      },
-      {
-        label: "Task-to-scale mapping — write your own",
-        hint: "Pick one authentic mission from your current or planned project. Write: (a) the learner's task in one sentence, (b) CEFR level targeted, (c) exact CEFR Companion Volume scale name, (d) minimum performance the learner must show to pass the task gate.",
-        model: "<strong>Example — Language Passport / Hospitality A2:</strong><br>(a) Task: The learner checks in an English-speaking guest, confirms the reservation, and explains hotel breakfast times.<br>(b) Level: A2<br>(c) Scale: 'Overall oral interaction' — A2 descriptor from CEFR Companion Volume: 'Can interact with reasonable ease in structured situations and short conversations, provided the other person helps if necessary.'<br>(d) Task gate minimum: Learner produces at least 3 of 5 target chunks in context (reservation confirmation, room type, time reference, polite offer, closing phrase). Communication goal achieved even if minor grammar errors present. Evidence: recorded audio scored against the A2 rubric.<br><br><strong>The rule:</strong> if you cannot name the scale, you cannot assess the task. The scale name is not optional — it is the validity anchor. 'A2 level' is not a scale. 'Overall oral interaction, A2' is a scale."
-      }
-    ]
-  },
-  {
-    id: 4,
-    name: "AI Voice Tutor Architecture",
-    desc: "Design the conversational AI tutor: the shared engine (pedagogy contract, pronunciation protocol, accessibility) plus the project persona pack (name, voice, city, cultural frame).",
-    type: "builder",
-    artifact: "→ Deliverable: Tutor persona pack spec + pedagogical contract (name, character, three hint levels, voice parameters)",
-    fields: [
-      {
-        label: "The pedagogical contract — what the tutor NEVER does",
-        hint: "A learner gets stuck trying to describe their hotel room in Spanish (A2). They ask the tutor: '¿Cómo se dice «the wardrobe is next to the window»?' Draft the tutor's response at three graded hint levels — without giving the learner the complete sentence at any level.",
-        model: "<strong>Why this rule matters:</strong> The tutor's job is to increase the learner's confidence in their own production. If the tutor speaks the full sentence, the learner never has to — and no learning evidence is generated. No production = no statements = no pass. The evidence chain is broken.<br><br><strong>Hint Level 1 (least support — retrieval cue):</strong> 'Think about the furniture vocabulary from your cards — what did you label the item next to the window?' No new information given. Just a pointer back to prior learning.<br><br><strong>Hint Level 2 (structure scaffold):</strong> 'You have «el armario» in your cards. Now think about the preposition — where is the wardrobe relative to the window? Try using «al lado de».' The structure is named but the learner assembles the sentence.<br><br><strong>Hint Level 3 (maximum scaffold — segment model):</strong> 'Let's say it in parts: El armario… [pause] …está al lado… [pause] …de la ventana. Now you say the whole thing.' The tutor models in fragments; the learner produces the complete sentence.<br><br>None of the three hints hand the learner a sentence they only need to repeat. Level 3 is the ceiling — go no further."
-      },
-      {
-        label: "Pronunciation ladder — Notice → Model → Invite → Move on",
-        hint: "A B1 Spanish learner consistently produces the English /θ/ (as in 'think') as /s/ — they say 'sink' instead of 'think'. Design the four-step pronunciation ladder sequence for this error. At which point does the tutor move on even if the error persists?",
-        model: "<strong>Notice:</strong> 'I noticed something interesting — «think» uses a sound that doesn't exist in Spanish. It's made with the tongue between the teeth. Did you notice that sound?' Raise awareness WITHOUT marking the production as wrong. No 'that's incorrect' — curiosity framing only.<br><br><strong>Model:</strong> 'Listen: /θɪŋk/. The tongue just touches the back of the upper front teeth. Try just the sound: /θ/.' Short, precise, IPA-referenced. One demonstration only — not repeated.<br><br><strong>Invite:</strong> 'Your turn — just /θ/, then the whole word «think».' Accept any production that moves toward intelligibility. Accent is never penalised. The goal is communication, not native phonology.<br><br><strong>Move on (always after one cycle):</strong> 'Good — let's carry on.' After one practice cycle, move on regardless. Do not drill repeatedly in context — it breaks communicative flow and damages confidence. The IPA target goes to the learner's card for spaced repetition revisit.<br><br><strong>Hard rule:</strong> Intelligibility is the standard, not native-speaker phonology. An accent is never an error — only a communication failure is."
-      },
-      {
-        label: "xAPI hand-off contract and IRI registry discipline",
-        hint: "Your AI tutor fires a statement when a learner completes an Output task. Design the full xAPI statement (actor, verb, object, result, context). Then name one new IRI concept you'd propose for MLLDE registry consideration — and explain why you would NOT mint it unilaterally.",
-        model: "<strong>xAPI statement — Output task completion:</strong><br>Actor: {account: {name: 'anon_learner_hash', homePage: 'https://languagepassport.app'}} — GDPR: no personal data in actor field; account hash links to identity in separate store.<br>Verb: {id: 'http://adlnet.gov/expapi/verbs/completed', display: {en: 'completed'}}<br>Object: {id: 'https://mllde.anaeslava.com/activities/mission/a2-hotel-checkin', definition: {name: {en: 'A2 Hotel Check-In Mission'}, type: 'http://adlnet.gov/expapi/activities/simulation'}}<br>Result: {completion: true, success: true, score: {raw: 4, max: 5}}<br>Context extensions: {'https://mllde.anaeslava.com/extensions/cefr-level': 'A2', 'https://mllde.anaeslava.com/extensions/mode': 'spoken-interaction', 'https://mllde.anaeslava.com/extensions/cefr-scale': 'overall-oral-interaction'}<br><br><strong>Proposed new IRI — 'noticed':</strong> A verb for the My Cards harvest moment — when a learner explicitly tags a chunk from the Input phase. Distinct from 'completed' or 'answered'. Marks the Lexical Approach harvest.<br><br><strong>Why not mint unilaterally:</strong> Every IRI in the MLLDE registry requires AE approval before production use. Minting independently creates registry drift — two deployments using incompatible IRIs for the same concept make LRS queries across products impossible. Propose → get approval → mint. The registry is the single source of truth for cross-product measurement validity."
-      }
-    ]
-  },
-  {
-    id: 5,
-    name: "Learning Metrics & Evidence Architecture",
-    desc: "Design the measurement layer: the four metric families, task gates, self-scaling rubrics, and evidence tiers. A metric without a statement source is not a metric — it is a claim.",
-    type: "checklist",
-    artifact: "→ Deliverable: Metric family map + evidence source table for one language learning product",
-    groups: [
-      {
-        label: "The four metric families",
-        items: [
-          { text: "Family 1 — Engagement: sessions started, sessions completed, session length, return rate, cards created, output attempts. Statement source: xAPI 'launched', 'experienced', 'interacted'.", note: "Engagement metrics tell you if learners are using the product. They do not tell you if learners are learning. Never present engagement data as a learning outcome in a client report." },
-          { text: "Family 2 — Progress: CEFR level transitions (A1→A2, A2→B1), task gate pass rates per mission type, mode coverage (which modes the learner has produced evidence in). Source: xAPI 'completed' + task gate rubric scores.", note: "Progress metrics are evidence-based only when the task gate is passed, not when the learner self-reports. 'I feel like B1' is Family 4. 'Passed the B1 Interaction task gate' is Family 2." },
-          { text: "Family 3 — Quality of Production: rubric scores per output task, pronunciation score (if pronunciation API is integrated), fluency proxies (words per minute in spoken output), lexical range (unique chunks used vs. chunks modelled).", note: "Quality metrics require a scoring instrument — a rubric, pronunciation API, or human rater. Without the instrument, this family is empty for that learner. Do not report it as a zero; report it as 'not yet measured'." },
-          { text: "Family 4 — Learner Self-Report: confidence rating (1–5) post-session, self-assessed CEFR level at onboarding and post-milestone, 'useful language' ratings on cards. Source: xAPI survey statements.", note: "Self-report is valid data — it predicts engagement and learner agency. It is never the same as demonstrated production. Always store and report the two families separately in the LRS and in any report." }
-        ]
-      },
-      {
-        label: "Task gate, self-scaling rubric, evidence tiers",
-        items: [
-          { text: "Every authentic mission has a task gate — a minimum performance floor. Define it: minimum chunks produced in context, communication goal achieved (yes/no), or rubric score threshold (e.g. ≥ 3/5).", note: "A task gate without a rubric is an opinion. The rubric must use the named CEFR descriptor at the pass floor — not invented criteria that sound CEFR-adjacent. Name the scale." },
-          { text: "The self-scaling rubric adapts to the learner's current level — a B1 learner is assessed against B1 descriptors, not B2. The rubric floor = the CEFR descriptor for this mission at this level. It is set at design time, not at marking time.", note: "Self-scaling is not the same as adaptive assessment. It means the rubric is calibrated to the stated goal before the learner produces. The assessor does not move the goalposts after seeing the output." },
-          { text: "Declare the evidence tier for every reported metric: Tier 1 = produced and scored against rubric (highest validity). Tier 2 = attempted but not scored. Tier 3 = self-reported. Never aggregate across tiers without labelling.", note: "A portfolio that mixes Tier 1 and Tier 3 without labelling is misleading. In HR and credentialing contexts it is a liability. The MLLDE standard requires the evidence tier to be declared in every learner report." }
-        ]
-      },
-      {
-        label: "Validity rule and IRI registry audit",
-        items: [
-          { text: "Apply the validity rule: 'a report is a query over statements; no production, no statements, no pass.' Before finalising any metrics plan, trace every reported metric back to its xAPI statement source.", note: "If you cannot point to the statement type that generates it, the metric doesn't exist in the data — it exists only in the design doc. Remove it or add the production activity that would generate it." },
-          { text: "IRI registry audit: list every IRI used in your xAPI statements. Confirm each is from the approved MLLDE registry or a standard ADL/IEEE IRI. Flag any proposed new IRIs for AE approval — never use them in production before approval.", note: "Registry discipline is what makes the MLLDE measurement system portable and queryable across products and deployments. A non-standard IRI siloes your data." }
-        ]
-      }
-    ]
-  },
-  {
-    id: 6,
-    name: "Boss Battle — Design a Language Passport Destination",
-    desc: "Full-cycle design brief: pick a city, run all five MLLDE phases, and deliver the dual pack. This is the question they will actually ask you.",
-    type: "boss",
-    artifact: "→ Deliverable: Complete Language Passport destination pack (engineering brief summary + owner pitch key points)",
-    questions: [
-      {
-        q: "'Walk me through how you'd design a Language Passport destination from scratch — say, London for a B1 Spanish speaker with a job interview in English next month. What are the first three decisions you'd make before writing any lesson content?'",
-        model: "<strong>First: Force the MVP question.</strong> One priority skill first — not a full curriculum. For an interview in one month, the priority is Interaction (spoken): presenting professionally and answering competency questions. One mission, user-tested, before expanding. 'Fourteen features shipping in a month' is a fantasy. 'One evidenced interaction mission' is a portfolio.<br><br><strong>Second: Name the CEFR scale before writing anything.</strong> CEFR Companion Volume → 'Overall oral interaction' at B1: 'Can enter unprepared into conversations on familiar topics, participate in discussions on topics of personal interest.' Plus 'Goal-oriented co-operation' for the interview structure. These two scales set the pass floor. No scale → no valid assessment → no defensible claim.<br><br><strong>Third: Pack the persona and corpus.</strong> London destination pack = tutor persona (a London professional character — specific name, voice, city context), authentic missions (mock competency interview, 'tell me about yourself'), language corpus from English Profile B1 for professional interaction + Cambridge Business English for interview domain. The corpus defines what chunks the avatar models in the Input phase. Without the corpus, the avatar is inventing language."
-      },
-      {
-        q: "'What is the difference between a learner who self-reports B1 and a learner who has evidenced B1 in your system — and why does the distinction matter when you report to a client?'",
-        model: "<strong>Self-reported B1 = Metric Family 4 = Tier 3 evidence = a belief.</strong> The learner said 'I am B1' at onboarding or on a confidence scale. This is valid for tracking confidence and predicting engagement. It is not a CEFR certification claim. No statement source is a task gate — it is a survey response.<br><br><strong>Evidenced B1 = Family 2 + 3 combined = Tier 1 evidence = a claim with a source.</strong> The learner completed a B1 task gate (an authentic mission) and the output was scored above the pass floor on a rubric anchored to a named B1 CEFR Companion Volume descriptor. The scoring is logged as a 'passed' xAPI statement with the CEFR level and scale name in context extensions.<br><br><strong>Why it matters for the client report:</strong> If the client asks 'How many learners reached B1?' and you report self-assessed data, you are reporting belief. If you report evidenced data, you are reporting performance. Conflating them is a methodological error. In HR, credentialing, or grant-reporting contexts, it is a legal liability. The MLLDE report always labels the evidence tier. The client should never be able to misread a self-report figure as a demonstrated outcome."
-      },
-      {
-        q: "'You've designed the engineering pack for the London destination. Now the product owner asks for a slide deck for their board. What goes in the owner pack and what does NOT go in it?'",
-        model: "<strong>Owner pack contains:</strong><br>• Project summary — what the product does for learners in plain language (no IRI URLs, no JSON schema references)<br>• Pilot proposal — who tests it, how many learners, over what period, at what cost per learner<br>• ROI frame — Kirkpatrick Levels 1–4 (reaction → learning → behaviour → results) + Phillips Level 5 (monetary ROI calculation if budget permits): what the organisation gains per B1-evidenced learner<br>• Evidence design explained in plain language — 'we measure three types of learner progress: how often they practise, how well they perform on real tasks, and what they tell us about their confidence' — with the metric family distinction explained without jargon<br>• Improvement report format — what the owner receives after the pilot, what decisions it enables<br><br><strong>Owner pack does NOT contain:</strong><br>• xAPI statement schemas or IRI registry excerpts<br>• Sprint backlog or engineering rules<br>• Raw LRS query strings or JSON responses<br>• Any metric without its context, caveat, and evidence tier label<br><br><strong>The rule:</strong> Two packs, two decisions. The engineer needs to build it. The owner needs to fund it and trust it. Mixed documents serve neither reader and erode confidence in both directions."
-      }
-    ]
-  }
-];
-
-let completed = new Set();
-let checkState = {};
-
-function xp() {
-  const done = completed.size;
-  document.getElementById('xpFill').style.width = (done / LEVELS.length * 100) + '%';
-  document.getElementById('xpCount').textContent = done + ' / ' + LEVELS.length;
-}
-
-function renderMap() {
-  const map = document.getElementById('map');
-  map.innerHTML = '';
-  LEVELS.forEach((lvl, i) => {
-    const locked = i > 0 && !completed.has(LEVELS[i - 1].id);
-    const done = completed.has(lvl.id);
-    const btn = document.createElement('button');
-    btn.className = 'level-card' + (locked ? ' locked' : '') + (done ? ' done' : '');
-    btn.disabled = locked;
-    btn.onclick = () => !locked && openLevel(lvl.id);
-    btn.setAttribute('aria-label', lvl.name + (locked ? ' — locked' : '') + (done ? ' — complete' : ''));
-    btn.innerHTML = `
-      <div class="level-num">${done ? '' : lvl.id}</div>
-      <div class="level-body">
-        <div class="level-name">${lvl.name}</div>
-        <div class="level-desc">${lvl.desc}</div>
-        <div class="level-artifact">${lvl.artifact}</div>
-        <div class="level-meta">
-          <span class="badge badge-type">${lvl.type}</span>
-          ${done ? '<span class="badge badge-done">Done </span>' : ''}
-          ${locked ? '<span class="badge badge-lock"> locked</span>' : ''}
-        </div>
-      </div>`;
-    map.appendChild(btn);
-  });
-}
-
-function openLevel(id) {
-  const lvl = LEVELS.find(l => l.id === id);
-  if (!lvl) return;
-  checkState[id] = checkState[id] || {};
-  const overlay = document.getElementById('overlay');
-  overlay.classList.add('open');
-  overlay.scrollTop = 0;
-  renderContent(lvl);
-}
-
-function renderContent(lvl) {
-  const c = document.getElementById('modalContent');
-  const header = `
-    <div class="modal-eyebrow">Module ${lvl.id} of ${LEVELS.length} · ${lvl.type}</div>
-    <h2 id="modalTitle">${lvl.name}</h2>
-    <div class="modal-desc">${lvl.desc}</div>
-    <div class="artifact-box"> ${lvl.artifact}</div>
-    <hr class="divider">`;
-  if (lvl.type === 'checklist') c.innerHTML = header + buildChecklist(lvl);
-  else if (lvl.type === 'builder') c.innerHTML = header + buildBuilder(lvl);
-  else if (lvl.type === 'boss')    c.innerHTML = header + buildBoss(lvl);
-  attachEvents(lvl);
-}
-
-function buildChecklist(lvl) {
-  let html = '';
-  lvl.groups.forEach((grp, gi) => {
-    html += `<div class="check-group"><div class="check-group-label">${grp.label}</div>`;
-    grp.items.forEach((item, ii) => {
-      const key = gi + '-' + ii;
-      const isChecked = checkState[lvl.id] && checkState[lvl.id][key];
-      html += `
-        <div class="checklist-item">
-          <div class="check-box ${isChecked ? 'checked' : ''}" id="cb-${gi}-${ii}"
-            role="checkbox" aria-checked="${isChecked ? 'true' : 'false'}" tabindex="0"
-            onclick="toggleGroupCheck(${lvl.id},${gi},${ii})"
-            onkeydown="if(event.key==='Enter'||event.key===' ')toggleGroupCheck(${lvl.id},${gi},${ii})">${isChecked ? '' : ''}</div>
-          <div>
-            <div class="check-text">${item.text}</div>
-            <div class="check-note">${item.note}</div>
-          </div>
-        </div>`;
-    });
-    html += '</div>';
-  });
-  html += `<div class="prog-note"> Mark complete only when you can articulate the principle and apply it to a new example — not just after reading. Understanding without application is not mastered.</div>`;
-  html += `<div class="btn-row"><button class="btn btn-primary" id="completeBtn">Module mastered — mark complete →</button></div>`;
-  return html;
-}
-
-function buildBuilder(lvl) {
-  const fields = lvl.fields.map((f, i) => `
-    <div class="builder-field">
-      <label class="builder-label" for="bf${i}">${f.label}</label>
-      <div class="builder-hint">${f.hint}</div>
-      <textarea class="builder-input" id="bf${i}" placeholder="Write your answer here first — then check the model…"></textarea>
-      <div class="model-answer" id="ma${i}">${f.model}</div>
-    </div>`).join('');
-  return `<div>${fields}<div class="btn-row"><button class="btn btn-ghost" id="revealBtn">Show model answers</button><button class="btn btn-primary" id="completeBtn">Insights captured — mark complete →</button></div></div>`;
-}
-
-function buildBoss(lvl) {
-  const qs = lvl.questions.map((q, i) => `
-    <div class="boss-q">${q.q}</div>
-    <textarea class="boss-input" id="bq${i}" placeholder="Say it out loud first. Then write the key points here…"></textarea>
-    <div class="model-answer" id="bm${i}">${q.model}</div>
-    ${i < lvl.questions.length - 1 ? '<hr class="divider">' : ''}
-  `).join('');
-  return `
-    <div class="boss-header">
-      <div class="boss-icon">️</div>
-      <div class="boss-title">Design Panel Rehearsal</div>
-      <div class="boss-sub">Speak the answer out loud before writing it. The panel is a conversation, not an essay.</div>
-    </div>
-    <div>${qs}<div class="btn-row" style="margin-top:16px;"><button class="btn btn-ghost" id="revealBtn">Show model structures</button><button class="btn btn-primary" id="completeBtn">Panel rehearsed — track complete →</button></div></div>`;
-}
-
-function attachEvents(lvl) {
-  const reveal = document.getElementById('revealBtn');
-  if (reveal) reveal.onclick = () => document.querySelectorAll('.model-answer').forEach(el => el.style.display = 'block');
-  const complete = document.getElementById('completeBtn');
-  if (complete) complete.onclick = () => completeLevel(lvl.id);
-}
-
-function toggleGroupCheck(lvlId, gi, ii) {
-  if (!checkState[lvlId]) checkState[lvlId] = {};
-  const key = gi + '-' + ii;
-  checkState[lvlId][key] = !checkState[lvlId][key];
-  const cb = document.getElementById('cb-' + gi + '-' + ii);
-  if (checkState[lvlId][key]) {
-    cb.classList.add('checked');
-    cb.setAttribute('aria-checked', 'true');
-    cb.textContent = '';
-  } else {
-    cb.classList.remove('checked');
-    cb.setAttribute('aria-checked', 'false');
-    cb.textContent = '';
-  }
-}
-
-function completeLevel(id) {
-  completed.add(id);
-  closeModal();
-  renderMap(); xp();
-  showToast('Module mastered ');
-  if (completed.size === LEVELS.length) {
-    setTimeout(() => {
-      document.getElementById('finalScreen').classList.add('show');
-      document.getElementById('finalScreen').scrollIntoView({ behavior: 'smooth' });
-    }, 800);
-  }
-}
-
-function closeModal() {
-  document.getElementById('overlay').classList.remove('open');
-}
-
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2800);
-}
-
-document.getElementById('modalClose').onclick = closeModal;
-document.getElementById('overlay').addEventListener('click', e => {
-  if (e.target === document.getElementById('overlay')) closeModal();
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-renderMap(); xp();
-
-/* ── Theme toggle ── */
-(function () {
-  const btn   = document.getElementById('theme-btn');
-  const root  = document.documentElement;
-  const cycle = ['system', 'light', 'dark'];
-  const icons = { system: '', light: 'Light️', dark: 'Dark' };
-  const labels = {
-    system: 'Colour theme: system (follows your OS). Click to switch to light.',
-    light:  'Colour theme: light. Click to switch to dark.',
-    dark:   'Colour theme: dark. Click to switch to system.'
-  };
-  let current = localStorage.getItem('oi-theme') || 'system';
-  function apply(t) {
-    if (t === 'system') { root.removeAttribute('data-theme'); }
-    else { root.setAttribute('data-theme', t); }
-    btn.textContent = icons[t];
-    btn.setAttribute('aria-label', labels[t]);
-    localStorage.setItem('oi-theme', t);
-    current = t;
-  }
-  apply(current);
-  btn.addEventListener('click', function () {
-    const next = cycle[(cycle.indexOf(current) + 1) % cycle.length];
-    apply(next);
-  });
-})();
-</script>
-<script>
 window.PAGE_I18N = {
-  en: { 'brand-role': 'LXD · LQA · AI Governance', 'nav-back': 'Bootcamp' },
-  es: { 'brand-role': 'LXD · LQA · Gobernanza de IA', 'nav-back': 'Bootcamp' }
+  en:{
+    'brand-role':'LXD · LQA · AI Governance','nav-back':'Bootcamp','breadcrumb':'← Bootcamp Hub',
+    'tag':'MLLDE · pedagogy to evidence','page-h1':'Language LXD: design <em>evidence</em>, not claims',
+    'page-sub':'The MLLDE method turned into decisions: anchor every task in a named CEFR scale, hold the AI voice-tutor\'s pedagogical contract, and separate demonstrated performance from self-report. Practised with amber feedback until a mastery gate confirms the calls — and the gate itself emits a real xAPI statement, so the page keeps its own rule.',
+    'meta1':'4 design practices','meta2':'~45 min','meta3':'Mastery gate · xAPI','meta4':'EN / ES','prog-label':'Mastery',
+    'ctx-kicker':'Why this matters','ctx-h2':'A metric with no statement source is a claim, not a metric',
+    'ctx-sub':'MLLDE (Mobile Language Learning Design Environment) gives whoever designs a language product a reproducible method: an engine of teaching rules that never changes, project packs that do, every task anchored to a named CEFR scale, and measurement that produces defensible evidence. This training rehearses the decisions that keep that chain intact.',
+    'ctx-cl-l':'The validity rule:','ctx-cl-t':'no production → no statements → no pass. If you cannot trace a reported metric back to the xAPI statement that generates it, the metric exists only in the design doc. The same rule binds this page: its mastery gate produces a real statement.',
+    'a-kicker':'Layer 1 · architecture','a-h2':'Four layers; the engine is constant, the packs change',
+    'a-sub':'MLLDE stacks four layers. The teaching model is the engine — licensed, never rebuilt. Everything project-specific lives in a pack the client owns. Designing a new project means filling packs, never redesigning the engine.',
+    'ph-learn-a':'Learn','a-l2':'Never redesigned between projects.','tag-eng':'engine','tag-eng2':'engine',
+    'a-l3':'Phoneme inventory (IPA), reference corpus (PCIC for Spanish, English Profile for English), pragmatic norms. Filled once per language pair.','tag-pack':'pack',
+    'a-l4':'UI/UX, platform, delivery channel, business model. Changes per client.','tag-pack2':'pack',
+    'ph-do1':'Decide it','ps1':'Not yet cleared','p1-intro':'Apply engine/pack. Wrong picks turn amber — read why, then retry. No penalty.',
+    'b-kicker':'Layer 2 · CEFR anchoring','b-h2':'Name the scale, or you cannot assess the task',
+    'b-sub':'The CEFR Companion Volume sorts activity into four modes — Reception, Production, Interaction, Mediation (B2+ only) — each with named descriptor scales. "A2 level" is not a scale; "Overall oral interaction, A2" is. The scale name is the validity anchor for the task gate.',
+    'ph-do2':'Decide it','ps2':'Not yet cleared','p2-intro':'Classify the mode and pick the valid anchor.',
+    'c-kicker':'Layer 2 · AI voice tutor','c-h2':'The tutor never hands over a sentence to repeat',
+    'c-sub':'The tutor\'s job is to raise the learner\'s confidence in their own production. Graded hints stop one step short of the full sentence (Level 3, a segment model, is the ceiling). Pronunciation follows Notice → Model → Invite → Move on: intelligibility is the standard, and an accent is never an error.',
+    'ph-learn-c':'Learn',
+    'c-p1':'<strong>Why the contract matters:</strong> if the tutor speaks the full sentence, the learner never has to — and no learning evidence is generated. No production = no statements = no pass; the evidence chain breaks. So the ceiling is a fragment model ("El armario… está al lado… de la ventana — now you say the whole thing"), never a sentence to echo.',
+    'ph-do3':'Decide it','ps3':'Not yet cleared','p3-intro':'Hold the pedagogical contract. Pick the tutor move that keeps the evidence chain intact.',
+    'd-kicker':'Layer 3 · metrics & evidence','d-h2':'Demonstrated performance is not self-report — label the tier',
+    'd-sub':'Four metric families: Engagement, Progress, Quality of Production, and Learner Self-Report. Evidence comes in tiers: Tier 1 produced and scored, Tier 2 attempted not scored, Tier 3 self-reported. Never aggregate across tiers without labelling — conflating them in an HR or credentialing report is a liability.',
+    'ph-do4':'Decide it','ps4':'Not yet cleared','p4-intro':'Sort family and evidence tier, and apply the validity rule.',
+    'gate-h':'Mastery gate','gate-sub':'Completing is not passing. This gate opens only when your design calls are right in all four practices — it checks real correctness, not a "mark complete" click. When it opens it emits a real xAPI statement, so the page keeps the rule it teaches. Retry as often as you need — no penalty.',
+    'gate-btn-wait':'Pass the four practices to unlock','gate-attempts':'Attempts are logged but never counted against you.',
+    'mb-h':'✓ Mastery reached — and a statement was generated',
+    'mb-p':'This proves Kirkpatrick Level 2 (learning): you can hold the engine/pack split, anchor tasks to named CEFR scales, enforce the AI-tutor contract, and label evidence by family and tier. The production deliverables — a four-layer map, an AI-tutor spec, an xAPI hand-off contract and a metric-family map — you write in your own tools. The export below is a real, spec-valid xAPI statement on the MLLDE IRI registry: evidence, not a claim.',
+    'mb-export':'⭳ Download the xAPI statement (JSON)','mb-portfolio':'Portfolio →',
+    'ext-kicker':'Production deliverables · off-screen','ext-h2':'Write the MLLDE design pack for a real destination',
+    'ext-sub':'The page verifies the decisions; the senior deliverables are produced against a real brief. Build these in your own tools — the Language Passport boss (pick a city, run all five phases, deliver the dual pack) is where they come together.',
+    'ext-box-h':'Produce this, then register it:',
+    'ext1':'<strong>Four-layer map</strong> — for one brief, what each layer owns and what belongs in the engine vs the client\'s pack.',
+    'ext2':'<strong>AI voice-tutor spec</strong> — the pedagogical contract, three graded hint levels for one stuck learner, and the Notice→Model→Invite→Move-on pronunciation ladder.',
+    'ext3':'<strong>xAPI hand-off contract</strong> — a full statement (actor/verb/object/result/context) with a GDPR-scoped account actor, plus an IRI-registry audit; propose new IRIs for AE approval, never mint unilaterally.',
+    'ext4':'<strong>Metric-family map + evidence-source table</strong> — the four families, task gates, self-scaling rubric floors and the evidence tier declared for every reported metric.',
+    'ext5':'<strong>Language Passport dual pack</strong> — engineering brief summary (for the builder) and owner pitch key points (Kirkpatrick L1–L4 + Phillips L5), kept as two documents for two readers.',
+    'ext-honest-l':'Why it\'s off-screen:','ext-honest-t':'A static page can\'t score a learner\'s spoken output or run your LRS. The honest design verifies the method calls here and emits one real statement to embody the rule; the full packs, tutor spec and metric maps you write and register in your own tools.',
+    'ext-note':'A fillable dual-pack template and an IRI-registry audit sheet are planned as a follow-up and are not built yet.',
+    'footer-back':'← Bootcamp','footer-portfolio':'Portfolio →'
+  },
+  es:{
+    'brand-role':'LXD · LQA · Gobernanza de IA','nav-back':'Bootcamp','breadcrumb':'← Centro del Bootcamp',
+    'tag':'MLLDE · de la pedagogía a la evidencia','page-h1':'Language LXD: diseña <em>evidencia</em>, no afirmaciones',
+    'page-sub':'El método MLLDE convertido en decisiones: ancla cada tarea en una escala CEFR nombrada, sostén el contrato pedagógico del tutor de voz con IA y separa el desempeño demostrado del autoinforme. Practicado con feedback ámbar hasta que un candado de dominio confirma las decisiones — y el propio candado emite un enunciado xAPI real, para que la página cumpla su propia regla.',
+    'meta1':'4 prácticas de diseño','meta2':'~45 min','meta3':'Candado de dominio · xAPI','meta4':'EN / ES','prog-label':'Dominio',
+    'ctx-kicker':'Por qué importa','ctx-h2':'Una métrica sin fuente de enunciado es una afirmación, no una métrica',
+    'ctx-sub':'MLLDE (Mobile Language Learning Design Environment) da a quien diseña un producto de idiomas un método reproducible: un motor de reglas de enseñanza que nunca cambia, packs de proyecto que sí cambian, cada tarea anclada a una escala CEFR nombrada y una medición que produce evidencia defendible. Este training ensaya las decisiones que mantienen esa cadena intacta.',
+    'ctx-cl-l':'La regla de validez:','ctx-cl-t':'sin producción → sin enunciados → sin aprobado. Si no puedes trazar una métrica reportada hasta el enunciado xAPI que la genera, la métrica solo existe en el documento de diseño. La misma regla obliga a esta página: su candado de dominio produce un enunciado real.',
+    'a-kicker':'Capa 1 · arquitectura','a-h2':'Cuatro capas; el motor es constante, los packs cambian',
+    'a-sub':'MLLDE apila cuatro capas. El modelo de enseñanza es el motor — licenciado, nunca reconstruido. Todo lo específico del proyecto vive en un pack que el cliente posee. Diseñar un nuevo proyecto es rellenar packs, nunca rediseñar el motor.',
+    'ph-learn-a':'Aprende','a-l2':'Nunca se rediseña entre proyectos.','tag-eng':'motor','tag-eng2':'motor',
+    'a-l3':'Inventario de fonemas (IPA), corpus de referencia (PCIC para español, English Profile para inglés), normas pragmáticas. Se rellena una vez por par de lenguas.','tag-pack':'pack',
+    'a-l4':'UI/UX, plataforma, canal de entrega, modelo de negocio. Cambia por cliente.','tag-pack2':'pack',
+    'ph-do1':'Decídelo','ps1':'Aún sin superar','p1-intro':'Aplica motor/pack. Las opciones erróneas se ponen ámbar — lee por qué y reintenta. Sin penalización.',
+    'b-kicker':'Capa 2 · anclaje CEFR','b-h2':'Nombra la escala, o no puedes evaluar la tarea',
+    'b-sub':'El Volumen Complementario del CEFR ordena la actividad en cuatro modos — Recepción, Producción, Interacción, Mediación (solo B2+) — cada uno con escalas de descriptores nombradas. "Nivel A2" no es una escala; "Interacción oral general, A2" sí. El nombre de la escala es el ancla de validez del task gate.',
+    'ph-do2':'Decídelo','ps2':'Aún sin superar','p2-intro':'Clasifica el modo y elige el ancla válida.',
+    'c-kicker':'Capa 2 · tutor de voz IA','c-h2':'El tutor nunca entrega una frase para repetir',
+    'c-sub':'El trabajo del tutor es elevar la confianza del aprendiz en su propia producción. Las pistas graduadas se detienen un paso antes de la frase completa (el Nivel 3, un modelo por segmentos, es el techo). La pronunciación sigue Notar → Modelar → Invitar → Seguir: la inteligibilidad es el estándar y un acento nunca es un error.',
+    'ph-learn-c':'Aprende',
+    'c-p1':'<strong>Por qué importa el contrato:</strong> si el tutor dice la frase completa, el aprendiz nunca tiene que hacerlo — y no se genera ninguna evidencia de aprendizaje. Sin producción = sin enunciados = sin aprobado; la cadena de evidencia se rompe. Por eso el techo es un modelo por fragmentos ("El armario… está al lado… de la ventana — ahora dilo entero"), nunca una frase para repetir.',
+    'ph-do3':'Decídelo','ps3':'Aún sin superar','p3-intro':'Sostén el contrato pedagógico. Elige la jugada del tutor que mantiene intacta la cadena de evidencia.',
+    'd-kicker':'Capa 3 · métricas y evidencia','d-h2':'El desempeño demostrado no es autoinforme — etiqueta el tier',
+    'd-sub':'Cuatro familias de métricas: Engagement, Progreso, Calidad de Producción y Autoinforme del Aprendiz. La evidencia viene en tiers: Tier 1 producida y puntuada, Tier 2 intentada sin puntuar, Tier 3 autoinformada. Nunca agregues entre tiers sin etiquetar — confundirlos en un informe de RR. HH. o de credenciales es un riesgo legal.',
+    'ph-do4':'Decídelo','ps4':'Aún sin superar','p4-intro':'Clasifica la familia y el tier de evidencia, y aplica la regla de validez.',
+    'gate-h':'Candado de dominio','gate-sub':'Completar no es aprobar. Este candado abre solo cuando tus decisiones de diseño son correctas en las cuatro prácticas — comprueba aciertos reales, no un clic de "marcar completo". Al abrirse emite un enunciado xAPI real, para que la página cumpla la regla que enseña. Reintenta cuanto necesites — sin penalización.',
+    'gate-btn-wait':'Supera las cuatro prácticas para desbloquear','gate-attempts':'Los intentos se registran pero nunca cuentan en tu contra.',
+    'mb-h':'✓ Dominio alcanzado — y se generó un enunciado',
+    'mb-p':'Esto prueba el nivel 2 de Kirkpatrick (aprendizaje): sabes sostener la separación motor/pack, anclar tareas a escalas CEFR nombradas, hacer cumplir el contrato del tutor IA y etiquetar la evidencia por familia y tier. Los entregables de producción — un mapa de cuatro capas, una especificación de tutor IA, un contrato de entrega xAPI y un mapa de familias de métricas — los escribes en tus propias herramientas. El export de abajo es un enunciado xAPI real y válido según la spec, en el registro de IRIs de MLLDE: evidencia, no una afirmación.',
+    'mb-export':'⭳ Descargar el enunciado xAPI (JSON)','mb-portfolio':'Portafolio →',
+    'ext-kicker':'Entregables de producción · fuera de pantalla','ext-h2':'Escribe el pack de diseño MLLDE para un destino real',
+    'ext-sub':'La página verifica las decisiones; los entregables sénior se producen contra un brief real. Constrúyelos en tus propias herramientas — el boss Language Passport (elige una ciudad, corre las cinco fases, entrega el pack dual) es donde se juntan.',
+    'ext-box-h':'Produce esto y luego regístralo:',
+    'ext1':'<strong>Mapa de cuatro capas</strong> — para un brief, qué posee cada capa y qué va en el motor vs en el pack del cliente.',
+    'ext2':'<strong>Especificación del tutor de voz IA</strong> — el contrato pedagógico, tres niveles de pista graduada para un aprendiz atascado, y la escalera de pronunciación Notar→Modelar→Invitar→Seguir.',
+    'ext3':'<strong>Contrato de entrega xAPI</strong> — un enunciado completo (actor/verb/object/result/context) con un actor de cuenta con alcance GDPR, más una auditoría del registro de IRIs; propón nuevas IRIs para aprobación de AE, nunca las acuñes unilateralmente.',
+    'ext4':'<strong>Mapa de familias de métricas + tabla de fuentes de evidencia</strong> — las cuatro familias, los task gates, los suelos de rúbrica auto-escalada y el tier de evidencia declarado para cada métrica reportada.',
+    'ext5':'<strong>Pack dual del Language Passport</strong> — resumen del brief de ingeniería (para quien construye) y puntos clave del pitch de negocio (Kirkpatrick L1–L4 + Phillips L5), en dos documentos para dos lectores.',
+    'ext-honest-l':'Por qué va fuera de pantalla:','ext-honest-t':'Una página estática no puede puntuar la producción oral de un aprendiz ni correr tu LRS. El diseño honesto verifica aquí las decisiones del método y emite un enunciado real para encarnar la regla; los packs completos, la especificación del tutor y los mapas de métricas los escribes y registras en tus propias herramientas.',
+    'ext-note':'Una plantilla de pack dual rellenable y una hoja de auditoría del registro de IRIs están planificadas como continuación y aún no están construidas.',
+    'footer-back':'← Bootcamp','footer-portfolio':'Portafolio →'
+  }
 };
 </script>
-<script>
-(function(){
-  var btn=document.getElementById('oi-theme-btn');
-  if(!btn)return;
-  var root=document.documentElement;
-  var cycle=['dark','light','system'];
-  var nextLabel={dark:'Light',light:'Auto',system:'Dark'};
-  var saved=localStorage.getItem('oi-theme')||'dark';
-  function apply(t){
-    if(t==='system') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme',t);
-    var ni=(cycle.indexOf(t)+1)%cycle.length;
-    btn.textContent=nextLabel[cycle[ni]];
-    localStorage.setItem('oi-theme',t);
-    saved=t;
-  }
-  apply(saved);
-  btn.addEventListener('click',function(){apply(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
-})();
-</script>
-<template id="sec-topbar-es">
-  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="back-link">← Todos los módulos</a>
-  <span class="top-sep">|</span>
-  <strong>Módulo 15 · Diseñadora de Experiencias de Aprendizaje de Idiomas</strong>
-  <span class="top-sep">·</span>
-  <span>MLLDE · CEFR · Tutor IA · Métricas</span>
-  <span class="top-sep">·</span>
-  <span>6 módulos · de la pedagogía a la evidencia</span>
-</template>
-<template id="sec-hero-es">
-  <div class="hero-label">Modelo de enseñanza MLLDE · Anclado en Estándares · Evidencia Válida</div>
-  <h1>De la pedagogía<br>a la <em>evidencia.</em></h1>
-  <p class="hero-sub">Cada producto de aprendizaje de idiomas que diseñas se ancla en CEFR, se publica con un contrato de tutor IA y genera enunciados — no afirmaciones. Seis módulos del motor MLLDE al paquete para inversores.</p>
-  <div class="skill-grid">
-    <div class="skill-chip">Pila MLLDE 4 capas<span class="chip-label">motor · siempre</span></div>
-    <div class="skill-chip">Volumen complementario CEFR<span class="chip-label">escala · siempre</span></div>
-    <div class="skill-chip">Flujo Avatar-como-Entrada<span class="chip-label">diseño de lección</span></div>
-    <div class="skill-chip">Arquitectura Tutor IA<span class="chip-label">voz · persona</span></div>
-    <div class="skill-chip">xAPI + registro IRI<span class="chip-label">métricas · evidencia</span></div>
-    <div class="skill-chip">Entregables duales<span class="chip-label">ingeniero + propietario</span></div>
-  </div>
-</template>
-<template id="sec-final-es">
-  <div class="final-icon"></div>
-  <h2>Ciclo MLLDE completado.</h2>
-  <p>Ahora puedes diseñar un producto de aprendizaje de idiomas desde el brief hasta el paquete para inversores — anclado en CEFR, con tutoría IA, con evidencia válida. Cada módulo termina con un enunciado. Cada enunciado alimenta un informe.</p>
-  <div class="final-chips">
-    <span class="final-chip">Mapa MLLDE 4 capas</span>
-    <span class="final-chip">Plan de lección IPO diseñado</span>
-    <span class="final-chip">Escala CEFR nombrada y anclada</span>
-    <span class="final-chip">Persona del tutor empaquetada</span>
-    <span class="final-chip">Familias de métricas mapeadas</span>
-    <span class="final-chip">Paquetes de ingeniería y propietario separados</span>
-  </div>
-  <div class="btn-row" style="justify-content:center;margin-top:28px;">
-    <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="btn btn-ghost">← Todos los módulos</a>
-  </div>
-</template>
 
 <div id="brgCover" class="oip" role="region" aria-label="Why this training matters" data-pkey="language-lxd">
   <div class="oip-inner">
-    <p class="oip-kicker"><span class="i18n-en">Motivation layer · Language LXD · MLLDE</span><span class="i18n-es">Capa de motivación · LXD de Idiomas · MLLDE</span></p>
-    <h1 class="oip-title"><span class="i18n-en">Design evidence to teach a language.</span><span class="i18n-es">Diseña evidencias para enseñar un idioma.</span></h1>
-    <p class="oip-lead"><span class="i18n-en"><strong>From</strong> a real brief, <strong>you’ll learn to anchor</strong> every product to the CEFR, <strong>to spec</strong> an AI voice tutor with graded hint levels, and <strong>to generate</strong> an xAPI statement that turns learning into evidence, not a claim.</span><span class="i18n-es"><strong>A partir de</strong> un encargo real, <strong>aprenderás a anclar</strong> cada producto en el CEFR, <strong>a especificar</strong> un tutor de voz con IA y sus niveles de ayuda, y <strong>a generar</strong> un enunciado xAPI que convierta el aprendizaje en evidencia, no en una afirmación.</span></p>
+    <p class="oip-kicker"><span class="i18n-en">Language LXD · MLLDE method</span><span class="i18n-es">Language LXD · método MLLDE</span></p>
+    <h1 class="oip-title"><span class="i18n-en">Design evidence for teaching a language — not claims.</span><span class="i18n-es">Diseña evidencia para enseñar un idioma — no afirmaciones.</span></h1>
+    <p class="oip-lead"><span class="i18n-en">You\'ll make the MLLDE architect\'s <strong>decisions</strong> — engine vs pack, name the CEFR scale, hold the AI-tutor contract, label evidence by tier — with amber feedback and retries, until a <strong>mastery gate</strong> confirms them and emits a real xAPI statement. The full packs, tutor spec and metric maps you write in your own tools.</span><span class="i18n-es">Tomarás las <strong>decisiones</strong> del arquitecto MLLDE — motor vs pack, nombrar la escala CEFR, sostener el contrato del tutor IA, etiquetar la evidencia por tier — con feedback ámbar y reintentos, hasta que un <strong>candado de dominio</strong> las confirme y emita un enunciado xAPI real. Los packs completos, la especificación del tutor y los mapas de métricas los escribes en tus propias herramientas.</span></p>
     <div class="oip-gate">
-      <p class="oip-a"><span class="i18n-en"><strong>This training is for you if</strong> you design language-learning products and want each one to prove what it teaches. If now isn’t your moment, that’s fine.</span><span class="i18n-es"><strong>Este training es para ti si</strong> diseñas productos de aprendizaje de idiomas y quieres que cada uno demuestre lo que enseña. Si ahora no es tu momento, no pasa nada.</span></p>
+      <p class="oip-a"><span class="i18n-en"><strong>This training is for you if</strong> you design language-learning products and need every claim to trace back to a statement. If now isn\'t your moment, that\'s fine.</span><span class="i18n-es"><strong>Este training es para ti si</strong> diseñas productos de aprendizaje de idiomas y necesitas que cada afirmación se trace hasta un enunciado. Si ahora no es tu momento, no pasa nada.</span></p>
     </div>
-    <p class="oip-meta"><span class="i18n-en">6 modules · pedagogy to proof · EN/ES</span><span class="i18n-es">6 módulos · de la pedagogía a la evidencia · EN/ES</span></p>
+    <p class="oip-meta"><span class="i18n-en">4 design practices · ~45 min · EN/ES · mastery gate · real xAPI export</span><span class="i18n-es">4 prácticas de diseño · ~45 min · EN/ES · candado de dominio · export xAPI real</span></p>
     <div class="oip-actions">
-      <button class="oip-btn oip-btn-primary" type="button" id="brgStart"><span class="i18n-en">Start the training →</span><span class="i18n-es">Empezar la formación →</span></button>
-      <a class="oip-btn oip-btn-ghost" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">I don’t need it</span><span class="i18n-es">No lo necesito</span></a>
+      <button class="oip-btn oip-btn-primary" type="button" id="brgStart"><span class="i18n-en">Start designing →</span><span class="i18n-es">Empezar a diseñar →</span></button>
+      <a class="oip-btn oip-btn-ghost" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">I don\'t need it</span><span class="i18n-es">No lo necesito</span></a>
     </div>
   </div>
 </div>
+
 <script>
+/* theme toggle */
+(function(){
+  var tb=document.getElementById('oi-theme-btn'); if(!tb)return;
+  var root=document.documentElement, cycle=['dark','light','system'], nextLabel={dark:'Light',light:'Auto',system:'Dark'}, saved;
+  try{saved=localStorage.getItem('oi-theme')||'dark';}catch(e){saved='dark';}
+  function applyTheme(t){ if(t==='system')root.removeAttribute('data-theme'); else root.setAttribute('data-theme',t);
+    tb.textContent=nextLabel[cycle[(cycle.indexOf(t)+1)%cycle.length]]; try{localStorage.setItem('oi-theme',t);}catch(e){} saved=t; }
+  applyTheme(saved); tb.addEventListener('click',function(){applyTheme(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
+})();
+</script>
+<script>
+/* cover */
 (function(){
   var c=document.getElementById('brgCover'); if(!c) return;
   var key='portada-seen:'+(c.getAttribute('data-pkey')||location.pathname);
   try{ if(sessionStorage.getItem(key)==='1'){ c.setAttribute('hidden',''); return; } }catch(e){}
-  function go(){
-    c.setAttribute('hidden','');
-    try{ sessionStorage.setItem(key,'1'); }catch(e){}
-    window.scrollTo(0,0);
-    var h=document.querySelector('h1:not(.oip-title)');
-    if(h){ h.setAttribute('tabindex','-1'); h.focus(); }
-    document.removeEventListener('keydown', onKey);
-  }
+  function go(){ c.setAttribute('hidden',''); try{ sessionStorage.setItem(key,'1'); }catch(e){} window.scrollTo(0,0);
+    var h=document.querySelector('h1:not(.oip-title)'); if(h){ h.setAttribute('tabindex','-1'); h.focus(); } document.removeEventListener('keydown', onKey); }
   function onKey(e){ if(e.key==='Escape') go(); }
   var s=document.getElementById('brgStart');
   if(s){ s.addEventListener('click',go); setTimeout(function(){ try{ s.focus(); }catch(e){} },60); }
   document.addEventListener('keydown', onKey);
 })();
 </script>
+<script>
+/* practice engine */
+(function(){
+  var T={ done:{en:'Cleared ✓',es:'Superada ✓'}, pending:{en:'Not yet cleared',es:'Aún sin superar'},
+    good:{en:'Correct.',es:'Correcto.'}, review:{en:'Needs review.',es:'Revisa.'} };
+  function twin(o){ return '<span class="i18n-en">'+o.en+'</span><span class="i18n-es">'+o.es+'</span>'; }
 
+  var DATA={
+    /* P1 — layers / engine-pack */
+    p1:{ items:[
+      { stem:{en:'Which MLLDE layer owns the IPO cycle, Avatar-as-Input flow and Immediate Assessment — the part that never changes between projects?',es:'¿Qué capa de MLLDE posee el ciclo IPO, el flujo Avatar-as-Input y la Immediate Assessment — la parte que nunca cambia entre proyectos?'},
+        options:[{en:'Layer 1 — Standard (CEFR)',es:'Capa 1 — Estándar (CEFR)'},{en:'Layer 2 — Teaching model (the engine)',es:'Capa 2 — Modelo de enseñanza (el motor)'},{en:'Layer 4 — Product',es:'Capa 4 — Producto'}], correct:1,
+        why:{en:'The teaching model is the engine: IPO, CLIL 4Cs, ESA, Lexical Approach, i+1, Avatar-as-Input, Immediate Assessment. It is licensed and never redesigned per project.',es:'El modelo de enseñanza es el motor: IPO, 4Cs CLIL, ESA, Lexical Approach, i+1, Avatar-as-Input, Immediate Assessment. Se licencia y nunca se rediseña por proyecto.'} },
+      { stem:{en:'A new client wants Spanish for hotel staff, A1→B1. Which belongs in the client\'s PACK, not the shared engine?',es:'Un nuevo cliente quiere español para personal de hotel, A1→B1. ¿Qué va en el PACK del cliente, no en el motor compartido?'},
+        options:[{en:'The Immediate Assessment standard (amber, unlimited retry)',es:'El estándar Immediate Assessment (ámbar, reintento ilimitado)'},{en:'The xAPI statement schema and IRI registry',es:'El esquema de enunciados xAPI y el registro de IRIs'},{en:'The target persona, PCIC A1–B1 scope and tutor character',es:'La persona objetivo, el alcance PCIC A1–B1 y el personaje del tutor'}], correct:2,
+        why:{en:'Persona, language/level scope and tutor character are project-specific → pack (the client owns them). The Immediate Assessment standard and the xAPI/IRI schema are engine — shared and constant.',es:'La persona, el alcance de lengua/nivel y el personaje del tutor son específicos del proyecto → pack (los posee el cliente). El estándar Immediate Assessment y el esquema xAPI/IRI son motor — compartidos y constantes.'} },
+      { stem:{en:'In MLLDE, designing a new project means:',es:'En MLLDE, diseñar un nuevo proyecto significa:'},
+        options:[{en:'redesigning the teaching engine for each client',es:'rediseñar el motor de enseñanza para cada cliente'},{en:'filling packs — never redesigning the engine',es:'rellenar packs — nunca rediseñar el motor'},{en:'writing new CEFR scales for the client',es:'escribir nuevas escalas CEFR para el cliente'}], correct:1,
+        why:{en:'A new project = filling packs. The engine (method, standards, xAPI schema) stays constant; that constancy is what makes measurement portable across products.',es:'Un nuevo proyecto = rellenar packs. El motor (método, estándares, esquema xAPI) permanece constante; esa constancia es lo que hace la medición portable entre productos.'} }
+    ]},
+    /* P2 — CEFR modes / anchoring */
+    p2:{ items:[
+      { stem:{en:'A B2 bilingual liaison reads an English report and summarises it <em>in writing</em> for a Spanish-speaking colleague. Which CEFR mode?',es:'Un enlace bilingüe B2 lee un informe en inglés y lo resume <em>por escrito</em> para un colega hispanohablante. ¿Qué modo CEFR?'},
+        options:[{en:'Written Production',es:'Producción escrita'},{en:'Mediation (written) — and only in scope at B2+',es:'Mediación (escrita) — y solo en alcance desde B2+'},{en:'Interaction',es:'Interacción'}], correct:1,
+        why:{en:'Relaying/summarising across languages is Mediation. CEFR scale: "Relaying specific information in writing" / "Summarising". Mediation only enters scope at B2 — don\'t assign it below.',es:'Transmitir/resumir entre lenguas es Mediación. Escala CEFR: "Transmitir información específica por escrito" / "Resumir". La Mediación solo entra en alcance desde B2 — no la asignes por debajo.'} },
+      { stem:{en:'A live, real-time video call with a UK supplier is which mode?',es:'Una videollamada en vivo y en tiempo real con un proveedor del Reino Unido es ¿qué modo?'},
+        options:[{en:'Interaction (spoken)',es:'Interacción (oral)'},{en:'Reception',es:'Recepción'},{en:'Mediation',es:'Mediación'}], correct:0,
+        why:{en:'Bidirectional, real-time, co-constructed exchange defines Interaction. CEFR scale: "Overall oral interaction" / "Goal-oriented co-operation".',es:'El intercambio bidireccional, en tiempo real y co-construido define la Interacción. Escala CEFR: "Interacción oral general" / "Cooperación orientada a objetivos".'} },
+      { stem:{en:'Which is a valid assessment anchor for a task gate?',es:'¿Cuál es un ancla de evaluación válida para un task gate?'},
+        options:[{en:'"A2 level"',es:'"Nivel A2"'},{en:'"Overall oral interaction, A2" — the named CEFR Companion Volume scale',es:'"Interacción oral general, A2" — la escala nombrada del Volumen Complementario del CEFR'},{en:'"intermediate speaking"',es:'"expresión oral intermedia"'}], correct:1,
+        why:{en:'If you cannot name the scale, you cannot assess the task. A level letter is not a scale — the named descriptor scale is the validity anchor.',es:'Si no puedes nombrar la escala, no puedes evaluar la tarea. Una letra de nivel no es una escala — la escala de descriptores nombrada es el ancla de validez.'} }
+    ]},
+    /* P3 — AI voice tutor contract */
+    p3:{ items:[
+      { stem:{en:'An A2 learner asks the tutor <code>«¿cómo se dice the wardrobe is next to the window?»</code> Which response holds the pedagogical contract?',es:'Un aprendiz A2 pregunta al tutor <code>«¿cómo se dice the wardrobe is next to the window?»</code> ¿Qué respuesta sostiene el contrato pedagógico?'},
+        options:[{en:'Speak the full sentence so the learner can repeat it',es:'Decir la frase completa para que el aprendiz la repita'},{en:'A graded hint: point back to their cards, name «al lado de», and let them assemble it',es:'Una pista graduada: remitir a sus tarjetas, nombrar «al lado de» y dejar que la monten'},{en:'Tell them to look it up later',es:'Decirle que lo busque luego'}], correct:1,
+        why:{en:'The tutor never hands over a sentence to echo — no production = no statements = no pass. The ceiling (Level 3) is a fragment model, not a complete sentence.',es:'El tutor nunca entrega una frase para repetir — sin producción = sin enunciados = sin aprobado. El techo (Nivel 3) es un modelo por fragmentos, no una frase completa.'} },
+      { stem:{en:'A B1 learner says /s/ for English /θ/ ("sink" for "think"). After one Notice→Model→Invite cycle the error persists. What does the tutor do?',es:'Un aprendiz B1 dice /s/ por la /θ/ inglesa ("sink" por "think"). Tras un ciclo Notar→Modelar→Invitar el error persiste. ¿Qué hace el tutor?'},
+        options:[{en:'Drill it repeatedly until it\'s correct',es:'Repetirlo en bucle hasta que salga correcto'},{en:'Move on — intelligibility is the standard; the IPA target goes to the card for spaced revisit',es:'Seguir — la inteligibilidad es el estándar; el objetivo IPA va a la tarjeta para repaso espaciado'},{en:'Mark the production incorrect',es:'Marcar la producción como incorrecta'}], correct:1,
+        why:{en:'Always move on after one cycle. Repeated in-context drilling breaks communicative flow and damages confidence; an accent is never an error, only a communication failure is.',es:'Siempre seguir tras un ciclo. Repetir en bucle en contexto rompe el flujo comunicativo y daña la confianza; un acento nunca es un error, solo lo es un fallo de comunicación.'} },
+      { stem:{en:'In the pronunciation ladder, the "Notice" step should:',es:'En la escalera de pronunciación, el paso "Notar" debe:'},
+        options:[{en:'say "that\'s incorrect" clearly',es:'decir "eso es incorrecto" con claridad'},{en:'raise awareness with curiosity framing, without marking the production wrong',es:'elevar la conciencia con un marco de curiosidad, sin marcar la producción como errónea'},{en:'skip straight to drilling the sound',es:'saltar directo a repetir el sonido en bucle'}], correct:1,
+        why:{en:'Notice raises awareness through curiosity ("that sound doesn\'t exist in Spanish — did you notice?"), never a "that\'s wrong". Marking it wrong lowers the confidence the tutor exists to raise.',es:'Notar eleva la conciencia por curiosidad ("ese sonido no existe en español — ¿lo notaste?"), nunca un "está mal". Marcarlo como error baja la confianza que el tutor existe para elevar.'} }
+    ]},
+    /* P4 — metrics & evidence / validity */
+    p4:{ items:[
+      { stem:{en:'A learner rates confidence 4/5 and says "I feel like B1." Which metric family and evidence tier?',es:'Un aprendiz valora su confianza 4/5 y dice "me siento B1". ¿Qué familia de métricas y tier de evidencia?'},
+        options:[{en:'Family 2 Progress, Tier 1',es:'Familia 2 Progreso, Tier 1'},{en:'Family 4 Self-Report, Tier 3 — a belief, not a CEFR claim',es:'Familia 4 Autoinforme, Tier 3 — una creencia, no una afirmación CEFR'},{en:'Family 3 Quality, Tier 1',es:'Familia 3 Calidad, Tier 1'}], correct:1,
+        why:{en:'Self-report is Family 4, Tier 3. Valid for tracking confidence and predicting engagement — never a CEFR certification claim. Its source is a survey, not a task gate.',es:'El autoinforme es Familia 4, Tier 3. Válido para seguir la confianza y predecir el engagement — nunca una afirmación de certificación CEFR. Su fuente es una encuesta, no un task gate.'} },
+      { stem:{en:'"Passed the B1 Interaction task gate, scored 4/5 on the named scale" is:',es:'"Superó el task gate de Interacción B1, 4/5 en la escala nombrada" es:'},
+        options:[{en:'Family 4 self-report',es:'Familia 4 autoinforme'},{en:'Family 2 Progress (+3 Quality), Tier 1 — evidenced, with a statement source',es:'Familia 2 Progreso (+3 Calidad), Tier 1 — evidenciado, con fuente de enunciado'},{en:'not measurable',es:'no medible'}], correct:1,
+        why:{en:'A passed task gate scored on a named CEFR descriptor is Tier 1 evidence (Family 2 + 3), logged as a "passed" xAPI statement with CEFR level and scale in context. A claim with a source.',es:'Un task gate superado y puntuado con un descriptor CEFR nombrado es evidencia Tier 1 (Familia 2 + 3), registrado como un enunciado xAPI "passed" con el nivel y la escala CEFR en el contexto. Una afirmación con fuente.'} },
+      { stem:{en:'The MLLDE validity rule says a metric you cannot trace to an xAPI statement source is:',es:'La regla de validez de MLLDE dice que una métrica que no puedes trazar hasta una fuente de enunciado xAPI es:'},
+        options:[{en:'still a valid metric',es:'aún una métrica válida'},{en:'not a metric — it\'s a claim ("no production, no statements, no pass")',es:'no una métrica — es una afirmación ("sin producción, sin enunciados, sin aprobado")'},{en:'automatically a Tier 2 metric',es:'automáticamente una métrica Tier 2'}], correct:1,
+        why:{en:'A report is a query over statements. If no statement type generates the metric, it exists only in the design doc — remove it or add the production activity that would generate it.',es:'Un informe es una consulta sobre enunciados. Si ningún tipo de enunciado genera la métrica, solo existe en el documento de diseño — quítala o añade la actividad de producción que la generaría.'} }
+    ]}
+  };
+
+  var state={p1:[],p2:[],p3:[],p4:[]}, attempts=0, PR=['p1','p2','p3','p4'];
+  function buildItem(pid,idx,item,options){
+    var q=document.createElement('div'); q.className='q';
+    var stem=document.createElement('div'); stem.className='q-stem'; stem.innerHTML=twin(item.stem); q.appendChild(stem);
+    var opts=document.createElement('div'); opts.className='q-opts';
+    var fb=document.createElement('div'); fb.className='q-fb';
+    options.forEach(function(opt,oi){
+      var b=document.createElement('button'); b.type='button'; b.className='q-opt';
+      b.innerHTML='<span class="mk" aria-hidden="true"></span><span>'+twin(opt)+'</span>';
+      b.addEventListener('click',function(){
+        if(b.classList.contains('correct')) return; attempts++;
+        if(oi===item.correct){ b.classList.add('correct'); b.querySelector('.mk').textContent='✓';
+          Array.prototype.forEach.call(opts.children,function(x){ x.disabled=true; });
+          fb.className='q-fb show ok'; fb.innerHTML='<span class="fbk">'+twin(T.good)+'</span> '+twin(item.why);
+          state[pid][idx]=true; refresh();
+        } else { b.classList.add('wrong'); b.disabled=true; b.querySelector('.mk').textContent='–';
+          fb.className='q-fb show review'; fb.innerHTML='<span class="fbk">'+twin(T.review)+'</span> '+twin(item.why); }
+      });
+      opts.appendChild(b);
+    });
+    q.appendChild(opts); q.appendChild(fb); return q;
+  }
+  PR.forEach(function(pid){ var d=DATA[pid], host=document.querySelector('#'+pid+' .q-host'); if(!host)return;
+    d.items.forEach(function(item,idx){ state[pid][idx]=false; host.appendChild(buildItem(pid,idx,item,d.options?d.options:item.options)); }); });
+
+  var checksHost=document.getElementById('gateChecks');
+  var CL={ p1:{en:'Engine vs pack',es:'Motor vs pack'}, p2:{en:'CEFR mode & scale',es:'Modo y escala CEFR'}, p3:{en:'AI-tutor contract',es:'Contrato del tutor IA'}, p4:{en:'Metrics & evidence tier',es:'Métricas y tier de evidencia'} };
+  PR.forEach(function(pid){ var row=document.createElement('div'); row.className='gate-check'; row.id='gc-'+pid; row.innerHTML='<span class="dot" aria-hidden="true"></span>'+twin(CL[pid]); checksHost.appendChild(row); });
+
+  var gateBtn=document.getElementById('gateBtn'), gatePanel=document.getElementById('gatePanel'), badge=document.getElementById('masteryBadge'), pfill=document.getElementById('pfill'), pcount=document.getElementById('pcount');
+  function cleared(pid){ return state[pid].length>0 && state[pid].every(Boolean); }
+  function refresh(){ var n=0;
+    PR.forEach(function(pid){ var c=cleared(pid); if(c)n++;
+      var st=document.querySelector('#'+pid+' .practice-status'); if(st){ st.classList.toggle('done',c); st.innerHTML=c?twin(T.done):twin(T.pending); }
+      var gc=document.getElementById('gc-'+pid); if(gc) gc.classList.toggle('on',c); });
+    pcount.textContent=n; pfill.style.width=(n/4*100)+'%';
+    if(n===4){ gateBtn.classList.add('ready'); gateBtn.disabled=false; gateBtn.setAttribute('aria-disabled','false'); gateBtn.querySelector('span').innerHTML=twin({en:'Mark mastery & generate statement',es:'Marcar dominio y generar enunciado'}); }
+  }
+  gateBtn.addEventListener('click',function(){ if(gateBtn.disabled)return; gatePanel.classList.add('open'); badge.classList.add('show');
+    gateBtn.querySelector('span').innerHTML=twin({en:'✓ Statement generated',es:'✓ Enunciado generado'}); badge.setAttribute('tabindex','-1'); try{badge.focus();}catch(e){} });
+
+  /* Honest instrumentation: a real, spec-valid xAPI statement on the MLLDE IRI registry.
+     Embodies the page's own rule — evidence, not a claim. */
+  var exportBtn=document.getElementById('exportBtn');
+  if(exportBtn) exportBtn.addEventListener('click',function(){
+    var score=PR.filter(cleared).length;
+    function hash(){ var s='anon-'; for(var i=0;i<12;i++) s+='0123456789abcdef'[Math.floor(Math.random()*16)]; return s; }
+    var stmt={
+      actor:{ objectType:'Agent', account:{ name:hash(), homePage:'https://mllde.anaeslava.com' } },
+      verb:{ id:'http://adlnet.gov/expapi/verbs/passed', display:{ 'en-US':'passed', 'es':'superado' } },
+      object:{ id:'https://mllde.anaeslava.com/activities/competency/language-lxd-design-mastery',
+        definition:{ name:{ 'en-US':'Language LXD — MLLDE design mastery', 'es':'Language LXD — dominio de diseño MLLDE' },
+          type:'http://adlnet.gov/expapi/activities/assessment' } },
+      result:{ completion:true, success:(score===4), score:{ raw:score, min:0, max:4, scaled:score/4 } },
+      context:{ extensions:{
+        'https://mllde.anaeslava.com/extensions/method':'MLLDE',
+        'https://mllde.anaeslava.com/extensions/evidence-tier':'Tier 1 (produced and scored)',
+        'https://mllde.anaeslava.com/extensions/competencies':['engine-pack','cefr-anchoring','ai-tutor-contract','metrics-evidence'] } },
+      timestamp:new Date().toISOString()
+    };
+    var blob=new Blob([JSON.stringify(stmt,null,2)],{type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='language-lxd-xapi-statement.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+  refresh();
+})();
+</script>
 </body>
 </html>
