@@ -5,318 +5,172 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Learning by Doing — Nexthink Learning Architect Prep</title>
 <link rel="stylesheet" href="../../shared/oi.css">
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
-
-  :root {
-    --ink: #0B1320;
-    --paper: #F7F5F0;
-    --panel: #FFFFFF;
-    --line: #D8D4C8;
-    --teal: #0F6E56;
-    --teal-bright: #1D9E75;
-    --teal-soft: #E1F5EE;
-    --amber: #B8742A;
-    --amber-soft: #FAEEDA;
-    --blue: #1D4ED8;
-    --blue-soft: #E6F1FB;
-    --coral: #C24A2E;
-    --coral-soft: #FAECE7;
-    --radius: 14px;
-    --radius-sm: 8px;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background: var(--paper);
-    background-image: radial-gradient(circle at 1px 1px, rgba(11,19,32,0.06) 1px, transparent 0);
-    background-size: 22px 22px;
-    font-family: 'Space Grotesk', sans-serif;
-    color: var(--ink);
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  *:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  }
-
-  .skip-link { position: absolute; left: -9999px; }
-  .skip-link:focus {
-    left: 12px; top: 12px; background: var(--ink); color: white;
-    padding: 8px 14px; border-radius: var(--radius-sm); z-index: 200;
-  }
-
-  /* ───────── HEADER / PROGRESS ───────── */
-  .top-bar {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(247,245,240,0.94);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-    padding: 14px 0;
-    padding-left: max(20px, env(safe-area-inset-left, 0px));
-    padding-right: max(20px, env(safe-area-inset-right, 0px));
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 16px; flex-wrap: wrap;
-  }
-  .brand { display: flex; align-items: baseline; gap: 10px; }
-  .brand-mark {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;
-    color: var(--teal); letter-spacing: 0.12em; text-transform: uppercase;
-    border: 1px solid var(--teal); border-radius: 20px; padding: 3px 10px;
-  }
-  .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
-  .progress-tracker { display: flex; align-items: center; gap: 12px; font-family: 'IBM Plex Mono', monospace; }
-  .progress-bar-outer { width: 160px; height: 8px; background: var(--line); border-radius: 20px; overflow: hidden; }
-  .progress-bar-inner {
-    height: 100%; background: linear-gradient(90deg, var(--teal), var(--teal-bright));
-    width: 0%; transition: width 0.5s ease; border-radius: 20px;
-  }
-  .progress-label { font-size: 12px; font-weight: 600; white-space: nowrap; }
-
-  /* ───────── HERO ───────── */
-  .hero { max-width: 980px; margin: 0 auto; padding: 52px 24px 28px; text-align: center; }
-  .hero-eyebrow {
-    font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600;
-    color: var(--teal); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px;
-  }
-  .hero h1 {
-    font-size: clamp(30px, 5.5vw, 50px); line-height: 1.08; font-weight: 700;
-    letter-spacing: -0.02em; margin-bottom: 16px;
-  }
-  .hero h1 em {
-    font-style: normal; color: var(--teal);
-    text-decoration: underline; text-decoration-color: var(--teal-bright);
-    text-decoration-thickness: 4px; text-underline-offset: 6px;
-  }
-  .hero p { font-size: 16.5px; color: #4A4639; max-width: 660px; margin: 0 auto 8px; line-height: 1.65; }
-
-  /* ───────── SECTION NAV ───────── */
-  .section-nav {
-    max-width: 1080px; margin: 0 auto; padding: 24px 24px 8px;
-    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
-  }
-  .nav-chip {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
-    padding: 7px 14px; cursor: pointer; color: var(--ink); transition: all 0.15s;
-  }
-  .nav-chip:hover { border-color: var(--teal-bright); color: var(--teal); }
-
-  /* ───────── PROJECT GROUPS ───────── */
-  .project-section { max-width: 880px; margin: 0 auto; padding: 40px 24px 0; }
-
-  .group-header {
-    display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px;
-    padding-bottom: 10px; border-bottom: 2px solid var(--oi-line);
-  }
-  .group-num {
-    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700;
-    color: var(--oi-on-primary, #fff); background: var(--oi-primary-btn); border-radius: 6px; padding: 3px 9px;
-  }
-  .group-title { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
-  .group-jd-quote {
-    font-size: 13px; color: var(--oi-muted); font-style: italic; margin-bottom: 24px; line-height: 1.6;
-    border-left: 2px solid var(--line); padding-left: 12px;
-  }
-
-  /* ───────── PROJECT CARD ───────── */
-  .project-card {
-    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-    margin-bottom: 16px; overflow: hidden;
-  }
-  .project-head {
-    display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px;
-    cursor: pointer; user-select: none;
-  }
-  .project-checkbox {
-    width: 24px; height: 24px; border: 2px solid var(--line); border-radius: 6px;
-    flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 700; transition: all 0.15s; cursor: pointer;
-  }
-  .project-card.done .project-checkbox { background: var(--teal-bright); border-color: var(--teal-bright); color: white; }
-
-  .project-meta { flex: 1; }
-  .project-jd-line {
-    font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 600;
-    color: var(--teal); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;
-  }
-  .project-name { font-size: 17px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.01em; }
-  .project-card.done .project-name { color: var(--oi-muted); }
-  .project-tagline { font-size: 13px; color: var(--oi-muted); line-height: 1.5; }
-
-  .project-toggle { font-size: 13px; color: var(--oi-muted); margin-top: 4px; flex-shrink: 0; }
-
-  .project-body { display: none; padding: 0 20px 22px 58px; }
-  .project-body.open { display: block; }
-
-  .pb-block { margin-bottom: 16px; }
-  .pb-label {
-    font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal); margin-bottom: 8px;
-    display: flex; align-items: center; gap: 6px;
-  }
-  .pb-label.amber { color: var(--amber); }
-  .pb-label.blue { color: var(--blue); }
-  .pb-label.coral { color: var(--coral); }
-
-  .pb-block p, .pb-block li { font-size: 14px; line-height: 1.7; color: var(--oi-ink); }
-  .pb-block ul { list-style: none; padding: 0; }
-  .pb-block ul li { padding-left: 18px; position: relative; margin-bottom: 6px; }
-  .pb-block ul li::before { content: '→'; position: absolute; left: 0; color: var(--teal-bright); font-weight: 700; }
-
-  .deliverable-box {
-    background: var(--teal-soft); border: 1px solid var(--teal-bright); border-radius: var(--radius-sm);
-    padding: 12px 14px; font-size: 13.5px; line-height: 1.6; color: var(--oi-ink);
-  }
-  .deliverable-box strong { display: block; margin-bottom: 4px; }
-
-  .toolstack-row { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tool-pill {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500;
-    background: var(--blue-soft); color: var(--oi-primary); border-radius: 20px; padding: 4px 11px;
-  }
-
-  .time-pill {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;
-    background: var(--amber-soft); color: var(--oi-accent); border-radius: 20px; padding: 4px 11px;
-  }
-
-  .interview-link-box {
-    background: var(--coral-soft); border-left: 3px solid var(--coral);
-    border-radius: var(--radius-sm); padding: 11px 14px; font-size: 13.5px; line-height: 1.65; color: var(--oi-ink);
-  }
-  .interview-link-box strong { color: var(--coral); }
-
-  .mark-done-btn {
-    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px;
-    background: var(--oi-primary-btn); color: white; border: none; border-radius: 20px;
-    padding: 9px 18px; cursor: pointer; margin-top: 6px;
-  }
-  .mark-done-btn:hover { background: var(--teal); }
-  .project-card.done .mark-done-btn { background: var(--teal-bright); }
-
-  /* ───────── PORTFOLIO BUILDER (final section) ───────── */
-  .portfolio-section { max-width: 880px; margin: 0 auto; padding: 50px 24px 80px; }
-  .portfolio-box {
-    background: var(--oi-surface2); color: var(--oi-ink); border-radius: var(--radius);
-    padding: 32px 28px; text-align: center;
-    border: 1px solid var(--oi-line);
-  }
-  .portfolio-box h2 { font-size: 24px; margin-bottom: 10px; font-weight: 700; }
-  .portfolio-box p { font-size: 14.5px; color: var(--oi-muted); line-height: 1.6; max-width: 560px; margin: 0 auto 18px; }
-  .portfolio-list {
-    text-align: left; max-width: 480px; margin: 0 auto 20px;
-    list-style: none; padding: 0; font-size: 13.5px; line-height: 1.8; color: var(--oi-ink);
-  }
-  .portfolio-list li { padding-left: 22px; position: relative; margin-bottom: 4px; }
-  .portfolio-list li::before { content: ''; position: absolute; left: 0; color: var(--teal-bright); }
-  .portfolio-list li.checked::before { content: ''; }
-  .portfolio-list li.checked { color: var(--oi-muted); text-decoration: line-through; }
-
-  footer { text-align: center; padding: 20px 24px 50px; font-size: 12px; color: var(--oi-muted); }
-
-  @media (max-width: 600px) {
-    .hero { padding: 36px 18px 20px; }
-    .progress-bar-outer { width: 90px; }
-    .project-body { padding-left: 20px; }
-  }
-</style>
-<style>/* OI token remap — applied after local tokens */
-:root{
-  --paper:var(--oi-surface);
-  --panel:var(--oi-surface2);
-  --ink:var(--oi-ink);
-  --ink-soft:var(--oi-muted);
-  --line:var(--oi-line);
-  --teal:var(--oi-primary);
-  --teal-bright:var(--oi-primary);
-  --teal-soft:var(--oi-surface2);
-  --amber:var(--oi-accent);
-  --amber-bright:var(--oi-accent);
-  --amber-soft:var(--oi-surface2);
-  --amber-pale:var(--oi-surface2);
-  --amber-glow:var(--oi-accent);
-  --blue:var(--oi-primary);
-  --blue-soft:var(--oi-surface2);
-  --indigo:var(--oi-primary-deep);
-  --indigo-bright:var(--oi-primary);
-  --indigo-mid:var(--oi-primary);
-  --indigo-soft:var(--oi-surface2);
-  --green:var(--oi-berry);
-  --green-bright:var(--oi-berry);
-  --green-glow:var(--oi-berry);
-  --green-soft:var(--oi-surface2);
-  --green-pale:var(--oi-surface2);
-  --purple:var(--oi-primary-deep);
-  --purple-soft:var(--oi-surface2);
-  --coral:var(--oi-berry);
-  --coral-soft:var(--oi-surface2);
-  --red:var(--oi-muted);
-  --red-soft:var(--oi-surface2);
-  --sky:var(--oi-primary);
-  --sky-dark:var(--oi-primary-deep);
-  --sky-light:var(--oi-primary);
-  --sky-soft:var(--oi-surface2);
-  --cobalt:var(--oi-primary);
-  --cobalt-bright:var(--oi-primary);
-  --cobalt-mid:var(--oi-primary);
-  --cobalt-soft:var(--oi-surface2);
-  --fire:var(--oi-accent);
-  --fire-bright:var(--oi-accent);
-  --fire-mid:var(--oi-accent);
-  --fire-soft:var(--oi-surface2);
-  --rose:var(--oi-berry);
-  --rose-bright:var(--oi-berry);
-  --rose-mid:var(--oi-berry);
-  --rose-soft:var(--oi-surface2);
-}
-</style>
 <script src="../../shared/i18n.js" defer></script>
+<style>
+:root{
+  --ink:#1C1E2E; --canvas:#F7F8FC; --surface:#FFFFFF; --surface-alt:#F0F2FA;
+  --line:#E6E8F2; --muted:#5B5F77; --primary:#3B5BD6; --primary-deep:#22307C;
+  --accent:#E8A33D; --accent-text:#9A5B00; --amber-bg:#FBF4E4;
+  --success:#0A7E5B; --success-soft:#E6FAF4; --success-ink:#0A7E5B; --focus-ring:#3B5BD6;
+  --font-display:'Fraunces',Georgia,serif; --font-body:'Inter',system-ui,sans-serif; --font-mono:'IBM Plex Mono',monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  color-scheme:dark; --ink:#EEF0F8; --canvas:#0F1120; --surface:#171A2B; --surface-alt:#1E2238;
+  --line:#2A2D44; --muted:#A6ADC8; --primary:#9DB2FF; --primary-deep:#B9C8F6; --accent:#EEC272;
+  --accent-text:#EEC272; --amber-bg:rgba(238,194,114,0.14); --success:#34C98C; --success-soft:rgba(52,201,140,0.12); --success-ink:#5FE0AE; --focus-ring:#9DB2FF;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --ink:#EEF0F8; --canvas:#0F1120; --surface:#171A2B; --surface-alt:#1E2238;
+  --line:#2A2D44; --muted:#A6ADC8; --primary:#9DB2FF; --primary-deep:#B9C8F6; --accent:#EEC272;
+  --accent-text:#EEC272; --amber-bg:rgba(238,194,114,0.14); --success:#34C98C; --success-soft:rgba(52,201,140,0.12); --success-ink:#5FE0AE; --focus-ring:#9DB2FF;
+}
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+body{ font-family:var(--font-body); font-size:16px; line-height:1.6; color:var(--ink); background:var(--canvas); }
+:focus-visible{ outline:3px solid var(--focus-ring); outline-offset:2px; border-radius:4px; }
+a{ color:var(--primary); }
+code{ font-family:var(--font-mono); font-size:0.875em; background:var(--surface-alt); border:1px solid var(--line); border-radius:4px; padding:2px 6px; }
+ul,ol{ padding-left:20px; } li{ line-height:1.6; margin-bottom:6px; }
+p{ line-height:1.65; margin-bottom:10px; } p:last-child{ margin-bottom:0; }
+
+.lesson-hero{ background:#22307C; color:#fff; padding:40px max(32px,env(safe-area-inset-left,0px)) 48px; padding-right:max(32px,env(safe-area-inset-right,0px)); }
+.hero-breadcrumb{ display:inline-block; color:rgba(255,255,255,0.82); text-decoration:none; font-size:0.85rem; margin-bottom:20px; }
+.hero-breadcrumb:hover{ color:#fff; }
+.hero-kicker{ display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#F3C06B; margin-bottom:14px; }
+.lesson-hero h1{ font-family:var(--font-display); font-size:clamp(28px,4.5vw,46px); font-weight:700; color:#fff; line-height:1.1; letter-spacing:-0.025em; text-wrap:balance; margin-bottom:16px; max-width:720px; }
+.lesson-hero h1 em{ font-style:italic; color:#F3C06B; }
+.hero-desc{ font-size:17px; color:rgba(255,255,255,0.88); line-height:1.7; max-width:640px; margin-bottom:28px; }
+.meta-row{ display:flex; gap:10px; flex-wrap:wrap; }
+.meta-pill{ font-size:12px; font-weight:500; color:#fff; background:rgba(255,255,255,0.16); border-radius:20px; padding:4px 12px; }
+
+.progress-bar{ position:sticky; top:0; z-index:30; background:var(--surface); border-bottom:1px solid var(--line); padding:10px max(16px,env(safe-area-inset-left,0px)); display:flex; align-items:center; gap:14px; }
+.progress-track{ flex:1; height:8px; background:var(--surface-alt); border-radius:999px; overflow:hidden; border:1px solid var(--line); }
+.progress-fill{ height:100%; width:0%; background:var(--primary); border-radius:999px; transition:width .35s ease; }
+.progress-label{ font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap; }
+.progress-label b{ color:var(--primary-deep); }
+
+.section{ max-width:900px; margin:0 auto; padding:44px max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+.section-kicker{ font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-text); margin-bottom:10px; }
+.section h2{ font-family:var(--font-display); font-size:clamp(22px,3vw,30px); font-weight:700; color:var(--primary-deep); letter-spacing:-0.02em; line-height:1.15; text-wrap:balance; margin-bottom:10px; }
+.section-sub{ font-size:16px; color:var(--muted); line-height:1.7; max-width:640px; margin-bottom:0; }
+:root[data-theme="dark"] .section h2{ color:var(--primary); }
+
+.callout{ border-left:3px solid var(--primary); padding:14px 16px; background:rgba(59,91,214,0.07); border-radius:0 8px 8px 0; margin:16px 0; font-size:14px; }
+.callout.amber{ border-color:var(--accent); background:var(--amber-bg); }
+.callout strong{ color:var(--primary-deep); font-weight:600; }
+:root[data-theme="dark"] .callout strong{ color:var(--primary); }
+.callout.amber strong{ color:var(--accent-text); }
+
+.grouphead{ max-width:900px; margin:34px auto 0; padding:0 max(16px,env(safe-area-inset-left,0px)); }
+.grouphead .gnum{ font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--accent-text); letter-spacing:.06em; }
+.grouphead h3{ font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--primary-deep); margin:4px 0 8px; }
+:root[data-theme="dark"] .grouphead h3{ color:var(--primary); }
+.jdquote{ font-size:13px; font-style:italic; color:var(--muted); line-height:1.6; border-left:3px solid var(--line); padding-left:12px; max-width:660px; }
+
+.sprint{ max-width:900px; margin:0 auto; padding:0 max(16px,env(safe-area-inset-left,0px)); }
+.mod{ border:1px solid var(--line); border-radius:14px; background:var(--surface); margin-top:14px; overflow:hidden; }
+.mod.done{ border-color:var(--success); }
+.mod-head{ display:flex; gap:14px; align-items:flex-start; width:100%; text-align:left; font-family:inherit; background:transparent; border:none; padding:18px 20px; cursor:pointer; color:inherit; }
+.mod-num{ flex-shrink:0; width:34px; height:34px; border-radius:9px; background:var(--surface-alt); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; font-size:14px; color:var(--primary-deep); }
+.mod.done .mod-num{ background:var(--success); border-color:var(--success); color:#fff; }
+:root[data-theme="dark"] .mod-num{ color:var(--primary); }
+:root[data-theme="dark"] .mod.done .mod-num{ color:#0F1120; }
+.mod-main{ flex:1; min-width:0; }
+.mod-jd{ font-family:var(--font-mono); font-size:10px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--accent-text); margin-bottom:4px; }
+.mod-name{ font-family:var(--font-display); font-size:1.04rem; font-weight:600; color:var(--primary-deep); margin-bottom:3px; }
+:root[data-theme="dark"] .mod-name{ color:var(--primary); }
+.mod-tagline{ font-size:13.5px; color:var(--muted); line-height:1.5; }
+.mod-tags{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.tag{ font-family:var(--font-mono); font-size:10px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding:3px 9px; border-radius:6px; background:var(--surface-alt); color:var(--muted); border:1px solid var(--line); }
+.tag.shipped{ background:var(--success-soft); color:var(--success-ink); border-color:var(--success); }
+.mod-chev{ flex-shrink:0; color:var(--muted); font-size:18px; transition:transform .2s; }
+.mod[data-open="true"] .mod-chev{ transform:rotate(180deg); }
+.mod-panel{ display:none; padding:4px 20px 22px; border-top:1px solid var(--line); }
+.mod[data-open="true"] .mod-panel{ display:block; }
+
+.blk{ margin-top:16px; }
+.blk-label{ font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--primary); margin-bottom:6px; }
+:root[data-theme="dark"] .blk-label{ color:var(--primary); }
+.task-body{ font-size:14px; line-height:1.6; }
+.task-body ul{ margin:6px 0; } .task-body strong{ color:var(--primary-deep); } :root[data-theme="dark"] .task-body strong{ color:var(--primary); }
+.deliv{ font-size:14px; border-left:3px solid var(--primary); background:rgba(59,91,214,0.07); border-radius:0 8px 8px 0; padding:10px 12px; }
+.tip{ font-size:13px; color:var(--accent-text); background:var(--amber-bg); border:1px solid var(--accent); border-radius:8px; padding:10px 12px; }
+
+.accept{ margin-top:16px; }
+.step{ display:flex; gap:11px; padding:9px 0; border-top:1px solid var(--line); }
+.step:first-child{ border-top:none; }
+.step input[type="checkbox"]{ flex-shrink:0; width:20px; height:20px; margin-top:2px; accent-color:var(--primary); cursor:pointer; }
+.step-text{ font-size:14px; line-height:1.5; }
+
+.gate-block{ margin-top:16px; padding:16px; border:1.5px dashed var(--accent); border-radius:12px; background:var(--amber-bg); }
+.gate-block.ok{ border-style:solid; border-color:var(--success); background:var(--success-soft); }
+.url-row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.url-input{ flex:1; min-width:220px; font-family:var(--font-mono); font-size:13px; color:var(--ink); background:var(--surface); border:1.5px solid var(--line); border-radius:9px; padding:10px 12px; }
+.url-input:focus{ border-color:var(--primary); outline:none; box-shadow:0 0 0 3px rgba(59,91,214,0.18); }
+.field-hint{ font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:8px; }
+.gate-msg{ font-size:13px; margin-top:9px; color:var(--accent-text); font-weight:600; }
+.gate-msg.ok{ color:var(--success-ink); }
+.complete-btn{ font-family:inherit; font-size:14px; font-weight:700; padding:11px 20px; border-radius:10px; border:1.5px solid var(--line); background:var(--surface-alt); color:var(--muted); cursor:not-allowed; white-space:nowrap; }
+.complete-btn.ready{ background:var(--primary); border-color:var(--primary); color:#fff; cursor:pointer; }
+:root[data-theme="dark"] .complete-btn.ready{ color:#0F1120; }
+.complete-btn.ready:hover{ filter:brightness(1.07); }
+
+.pf{ max-width:900px; margin:30px auto 0; padding:0 max(16px,env(safe-area-inset-left,0px)); }
+.pf-panel{ border:1.5px solid var(--line); border-radius:16px; background:var(--surface); padding:26px; }
+.pf-panel.full{ border-color:var(--success); background:var(--success-soft); }
+.pf-h{ font-family:var(--font-display); font-size:1.25rem; font-weight:700; color:var(--primary-deep); margin-bottom:6px; }
+:root[data-theme="dark"] .pf-h{ color:var(--primary); }
+.pf-sub{ font-size:14px; color:var(--muted); margin-bottom:16px; }
+.pf-actions{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:4px; }
+.ghost-btn{ font-family:inherit; font-size:13px; font-weight:600; padding:9px 16px; border-radius:9px; border:1.5px solid var(--line); background:transparent; color:var(--primary); cursor:pointer; text-decoration:none; }
+.ghost-btn:hover{ border-color:var(--primary); }
+.ghost-btn:disabled{ opacity:0.5; cursor:not-allowed; }
+
+.page-footer{ border-top:1px solid var(--line); margin-top:40px; padding:40px max(16px,env(safe-area-inset-left,0px)) 56px; padding-right:max(16px,env(safe-area-inset-right,0px)); display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.btn-nav{ display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; padding:10px 20px; border-radius:10px; text-decoration:none; border:1.5px solid var(--line); background:var(--surface); color:var(--primary); }
+.btn-nav.filled{ background:var(--primary); border-color:var(--primary); color:#fff; }
+:root[data-theme="dark"] .btn-nav.filled{ color:#0F1120; }
+
+/* ── oi.css override guard ── */
+.lesson-hero h1, .lesson-hero h1 a{ color:#fff !important; }
+.lesson-hero h1 em{ color:#F3C06B !important; }
+.hero-breadcrumb{ color:rgba(255,255,255,0.82) !important; }
+.hero-breadcrumb:hover{ color:#fff !important; }
+.hero-kicker{ color:#F3C06B !important; }
+.hero-desc{ color:rgba(255,255,255,0.88) !important; }
+.meta-pill{ color:#fff !important; }
+.btn-nav{ color:var(--primary) !important; }
+.btn-nav.filled{ color:#fff !important; }
+:root[data-theme="dark"] .btn-nav.filled{ color:#0F1120 !important; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .btn-nav.filled{ color:#0F1120 !important; } }
+#lang-btn{ display:none !important; }
+</style>
 
 <style id="portada-css">
   html[data-lang="en"] .i18n-es{ display:none !important; }
   html[data-lang="es"] .i18n-en{ display:none !important; }
   html:not([data-lang="es"]) .i18n-es{ display:none !important; }
   .oip[hidden]{ display:none !important; }
-  .oip{ position:fixed; inset:0; z-index:1000; overflow:auto;
-    background:var(--canvas, var(--oi-canvas, #F7F8FC));
-    font-family:'Inter', system-ui, -apple-system, sans-serif;
-    display:flex; align-items:flex-start; justify-content:center; padding:56px 24px; }
+  .oip{ position:fixed; inset:0; z-index:1000; overflow:auto; background:var(--canvas,#F7F8FC); font-family:'Inter',system-ui,-apple-system,sans-serif; display:flex; align-items:flex-start; justify-content:center; padding:56px 24px; }
   .oip-inner{ max-width:680px; width:100%; }
-  .oip-kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-    color:var(--primary, var(--oi-primary, #3B5BD6)); margin:0 0 18px; line-height:1.4; }
-  .oip-title{ font-family:'Fraunces','Palatino Linotype',Georgia,serif; font-weight:700;
-    color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.15;
-    font-size:clamp(28px, 5vw, 40px); letter-spacing:-.01em; margin:0 0 18px; }
-  .oip-lead{ color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.6; font-size:17px;
-    max-width:65ch; margin:0 0 22px; }
-  /* the single gold accent on the page: the relevance gate */
-  .oip-gate{ border-left:4px solid var(--accent, var(--oi-accent, #E8A33D));
-    background:color-mix(in srgb, var(--accent, #E8A33D) 8%, transparent);
-    padding:16px 18px; border-radius:0 10px 10px 0; }
-  .oip-a{ font-size:16px; line-height:1.55; color:var(--ink, var(--oi-ink, #1C1E2E)); margin:0; max-width:62ch; }
+  .oip-kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--primary,#3B5BD6); margin:0 0 18px; line-height:1.4; }
+  .oip-title{ font-family:'Fraunces','Palatino Linotype',Georgia,serif; font-weight:700; color:var(--ink,#1C1E2E); line-height:1.15; font-size:clamp(28px,5vw,40px); letter-spacing:-.01em; margin:0 0 18px; }
+  .oip-lead{ color:var(--ink,#1C1E2E); line-height:1.6; font-size:17px; max-width:65ch; margin:0 0 22px; }
+  .oip-gate{ border-left:4px solid var(--accent,#E8A33D); background:var(--amber-bg,#FBF4E4); padding:16px 18px; border-radius:0 10px 10px 0; }
+  .oip-a{ font-size:16px; line-height:1.55; color:var(--ink,#1C1E2E); margin:0; max-width:62ch; }
   .oip-a strong, .oip-lead strong{ font-weight:700; }
-  .oip-meta{ color:var(--muted, var(--oi-muted, #5B5F77)); font-size:13px; line-height:1.6; margin:22px 0; }
+  .oip-meta{ color:var(--muted,#5B5F77); font-size:13px; line-height:1.6; margin:22px 0; }
   .oip-actions{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-  .oip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    min-height:44px; padding:11px 22px; border-radius:10px; font-family:'Inter',sans-serif;
-    font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid transparent; }
-  .oip-btn-primary{ background:var(--oi-primary-btn, #3B5BD6); color:#FFFFFF; border-color:var(--oi-primary-btn, #3B5BD6); }
-  .oip-btn-primary:hover{ filter:brightness(1.07); }
-  .oip-btn-ghost{ background:transparent; color:var(--ink, var(--oi-ink, #1C1E2E));
-    border-color:var(--line, var(--oi-line, #E6E8F2)); }
-  .oip-btn-ghost:hover{ border-color:var(--ink, #1C1E2E); }
-  .oip-btn:focus-visible{ outline:3px solid var(--focus-ring, var(--oi-focus, #3B5BD6)); outline-offset:2px; }
-  @media (max-width:640px){ .oip{ padding:36px 18px; } .oip-lead{ font-size:17px; } }
+  .oip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:11px 22px; border-radius:10px; font-family:'Inter',sans-serif; font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid transparent; }
+  .oip-btn-primary{ background:#3B5BD6; color:#FFFFFF; border-color:#3B5BD6; } .oip-btn-primary:hover{ filter:brightness(1.07); }
+  .oip-btn-ghost{ background:transparent; color:var(--ink,#1C1E2E); border-color:var(--line,#E6E8F2); } .oip-btn-ghost:hover{ border-color:var(--ink,#1C1E2E); }
+  .oip-btn:focus-visible{ outline:3px solid var(--focus-ring,#3B5BD6); outline-offset:2px; }
+  @media (max-width:640px){ .oip{ padding:36px 18px; } }
 </style>
 </head>
 <body>
 <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px">Skip to content</a>
+
 <header class="oi-site-header">
   <div class="oi-brand">
     <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-brand-name">Ana Eslava-Graterol</a>
@@ -327,517 +181,320 @@
     <button id="oi-theme-btn" class="oi-ctrl-btn">Light</button>
   </div>
 </header>
-<a href="#main" class="skip-link">Skip to content</a>
 
-<div class="top-bar">
-  <div class="brand">
-    <span class="brand-mark">Hands-On Track</span>
-    <span class="brand-title" data-i18n="brand-title">Build, don't memorize</span>
-  </div>
-  <div class="progress-tracker">
-    <span class="progress-label" id="progLabel">0 / 14 projects</span>
-    <div class="progress-bar-outer"><div class="progress-bar-inner" id="progBar"></div></div>
+<div class="lesson-hero">
+  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="hero-breadcrumb" data-i18n="breadcrumb">← Bootcamp Hub</a>
+  <div class="hero-kicker" data-i18n="tag">Doing the job in miniature is your portfolio</div>
+  <h1 data-i18n="page-h1">Learning by Doing: <em>bring artifacts, not theory</em></h1>
+  <p class="hero-desc" data-i18n="page-sub">Fifteen mini-projects, each mapped 1:1 to a line of a real Learning Architect job posting. You produce the actual deliverable — a needs analysis, a storyboard, a certification blueprint, a documented AI workflow — and bring it to the interview. Each project ends with a verifiable acceptance checklist, and your artifacts collect into an exportable portfolio index.</p>
+  <div class="meta-row">
+    <span class="meta-pill" data-i18n="meta1">15 projects · 5 groups</span>
+    <span class="meta-pill" data-i18n="meta2">Mapped to the posting</span>
+    <span class="meta-pill" data-i18n="meta3">Acceptance-checked</span>
+    <span class="meta-pill" data-i18n="meta4">EN / ES</span>
   </div>
 </div>
 
-<main id="main">
+<div class="progress-bar" role="status" aria-live="polite">
+  <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+  <span class="progress-label"><span data-i18n="prog-label">Artifacts accepted</span>: <b id="pcount">0</b>/<span id="ptotal">15</span></span>
+</div>
 
-  <section class="hero">
-    <div class="hero-eyebrow" data-i18n="hero-eyebrow">Nexthink · Learning Architect · Learning by Doing</div>
-    <h1 data-i18n="hero-h1">Don't study the job. <em>Do the job</em> — once, in miniature, before they ask you to.</h1>
-    <p data-i18n="hero-p">Fourteen real, scoped mini-projects — one for nearly every responsibility line in the job description. Each one produces an actual artifact you could open and show in the interview: a storyboard, a quiz, a script, a one-page certification plan. No quizzes about theory. Just the work.</p>
-  </section>
-
-  <nav class="section-nav" aria-label="Jump to responsibility group">
-    <button class="nav-chip" onclick="scrollToGroup('group-1')" data-i18n="nav-g1">1 · Strategy & design</button>
-    <button class="nav-chip" onclick="scrollToGroup('group-2')" data-i18n="nav-g2">2 · Content & delivery</button>
-    <button class="nav-chip" onclick="scrollToGroup('group-3')" data-i18n="nav-g3">3 · Continuous improvement</button>
-    <button class="nav-chip" onclick="scrollToGroup('group-4')" data-i18n="nav-g4">4 · Stakeholder partnership</button>
-    <button class="nav-chip" onclick="scrollToGroup('group-5')" data-i18n="nav-g5">5 · AI & automation</button>
-  </nav>
-
-  <div id="projectsRoot"></div>
-
-  <section class="portfolio-section">
-    <div class="portfolio-box">
-      <h2 data-i18n="port-h2">What you walk into the interview with</h2>
-      <p data-i18n="port-p1">Complete all 14 and you don't just understand the role — you have a small, real portfolio built specifically for it.</p>
-      <ul class="portfolio-list" id="portfolioChecklist"></ul>
-      <p style="font-size:12.5px;color:var(--oi-muted);" data-i18n="port-p2">Bring 3–4 of these to the interview, not all 14. Pick the ones that best match what they ask first.</p>
+<main id="main-content">
+  <section class="section">
+    <p class="section-kicker" data-i18n="ctx-kicker">How this track works</p>
+    <h2 data-i18n="ctx-h2">Demonstrate the competence — don't describe it</h2>
+    <p class="section-sub" data-i18n="ctx-sub">Each project takes one line from the posting and turns it into an artifact you'll show in the interview. This page can't produce the artifact for you, but it holds each one to a short acceptance checklist drawn from its deliverable — a project is "accepted" only when every criterion is ticked. Pick the 3–4 strongest to bring; your links and notes persist here and export as a portfolio index.</p>
+    <div class="callout amber" style="margin-top:18px;">
+      <strong data-i18n="ctx-cl-l">Honest by design:</strong> <span data-i18n="ctx-cl-t">"accepted" is a self-check against criteria that restate what the deliverable already demands — not a hollow "mark done". The artifact is the proof; the checklist is the quality bar. Feedback is amber, never red: an unticked criterion is a prompt, not a failure.</span>
     </div>
   </section>
 
+  <div id="sprint"></div>
+
+  <section class="pf">
+    <div class="pf-panel" id="pfPanel">
+      <div class="pf-h" data-i18n="pf-h">Your interview portfolio index</div>
+      <p class="pf-sub" data-i18n="pf-sub">Every project you accept is listed here with any link you added. Export the index and bring the 3–4 strongest artifacts to the interview.</p>
+      <div class="pf-actions">
+        <button class="ghost-btn" id="exportBtn" type="button" disabled data-i18n="pf-export">⭳ Export portfolio index (JSON)</button>
+        <button class="ghost-btn" id="resetBtn" type="button" data-i18n="pf-reset">Reset this track</button>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer data-i18n="footer">Built for one interview. Use the artifacts for the next ten.</footer>
+<footer class="page-footer">
+  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="btn-nav" data-i18n="footer-back">← Bootcamp</a>
+  <a href="https://profeanaeslavaedtech.github.io/portofolio/" class="btn-nav filled" data-i18n="footer-portfolio">Portfolio →</a>
+</footer>
 
-<script>
-// ═══════════════════════════════════════════════════════════════════
-// PROJECT DATA — organized into the 5 responsibility groups from
-// the Nexthink Learning Architect job description
-// ═══════════════════════════════════════════════════════════════════
-
-const GROUPS = [
-
-  {
-    id: "group-1",
-    num: "01",
-    title: "Learning strategy & design",
-    jdQuote: "\"Partner with Product Managers and SMEs to identify learning needs, define learning objectives, and design user-centric learning journeys... Apply adult learning principles... Translate complex technical and product information into clear, accessible, actionable learning content.\"",
-    projects: [
-      {
-        jdLine: "Identify learning needs & define objectives",
-        name: "The 15-Minute SME Interview",
-        tagline: "Run a real needs-analysis conversation — even if your SME is a YouTube video.",
-        time: "30 min",
-        tools: ["Notion or plain doc", "A real Nexthink product video"],
-        task: `<p>Pick any single Nexthink feature explained in a product demo video on their site or YouTube (search "Nexthink Infinity demo"). Watch it once, then write a one-page <strong>needs analysis</strong> as if you'd just interviewed the Product Manager:</p>
-        <ul>
-          <li>Who is the learner persona? (new IT admin? experienced analyst? executive sponsor?)</li>
-          <li>What can they NOT do today that this feature lets them do?</li>
-          <li>What's the single behavioral objective — what should they be able to <em>do</em>, not just know, after training?</li>
-          <li>What's the real-world trigger that sends them to this training? (a ticket backlog? an audit? onboarding week?)</li>
-        </ul>`,
-        deliverable: "A one-page needs analysis doc with a single, behavior-based learning objective written in proper format: 'By the end of this learning experience, the learner will be able to [verb] [task] [condition].'",
-        interview: "When they ask 'walk us through how you'd design a learning program' — you answer with this exact document, not a hypothetical."
-      },
-      {
-        jdLine: "Adult learning principles applied to diverse personas",
-        name: "Two Personas, One Feature, Two Different Paths",
-        tagline: "Prove you design for the learner, not for the content.",
-        time: "40 min",
-        tools: ["Plain doc or slide", "Same feature from Project 1"],
-        task: `<p>Using the same feature from Project 1, design <strong>two different learning paths</strong> for two different personas:</p>
-        <ul>
-          <li><strong>Persona A:</strong> a junior IT support agent, time-pressured, just needs to perform one task correctly today</li>
-          <li><strong>Persona B:</strong> a senior DEX strategist who needs to understand the feature's place in the bigger picture to advocate for it internally</li>
-        </ul>
-        <p>For each, write: format choice (microlearning vs. deep-dive), tone, and the one adult-learning principle (relevance, autonomy, prior-knowledge anchoring) that drove your choice.</p>`,
-        deliverable: "A side-by-side comparison table: Persona / Format / Tone / Adult learning principle applied / Why.",
-        interview: "Answers 'how do you create structured, effective content for diverse user personas' with a concrete artifact instead of a definition of andragogy."
-      },
-      {
-        jdLine: "Translate complex technical info into clear content",
-        name: "The 'Explain It to My Manager' Rewrite",
-        tagline: "Take real Nexthink documentation and simplify it without dumbing it down.",
-        time: "30 min",
-        tools: ["docs.nexthink.com", "Plain doc"],
-        task: `<p>Go to <code>docs.nexthink.com</code> and find one technical page (NQL syntax, an API reference, an alert configuration page — anything genuinely dense). Copy one paragraph. Now rewrite it twice:</p>
-        <ul>
-          <li><strong>Version 1 — for a learner who will perform the task:</strong> imperative, numbered, no jargon left unexplained</li>
-          <li><strong>Version 2 — for a learner who just needs to understand the concept:</strong> one analogy, one sentence, zero steps</li>
-        </ul>`,
-        deliverable: "Original paragraph + two rewrites side by side, with a one-line note on what you cut and why it was safe to cut.",
-        interview: "This is the single most practical proof of 'translate complex technical information into clear, actionable content' — bring the actual before/after."
-      }
-    ]
-  },
-
-  {
-    id: "group-2",
-    num: "02",
-    title: "Content development & delivery",
-    jdQuote: "\"Develop end-to-end blended learning programs... assessments, quizzes, practical exercises with feedback, case studies, instructional visuals... storyboards, video and audio scripts, simulations, role-plays... certification content and exams... modern e-learning authoring tools.\"",
-    projects: [
-      {
-        jdLine: "End-to-end blended learning program",
-        name: "One Feature, Three Formats, One Path",
-        tagline: "Design the actual blend — not just say the word 'blended'.",
-        time: "45 min",
-        tools: ["Plain doc", "Feature from Project 1"],
-        task: `<p>Map a complete blended learning path for your chosen feature across exactly three touchpoints:</p>
-        <ul>
-          <li><strong>Self-paced (Rise-style):</strong> what's the 10-minute async module covering?</li>
-          <li><strong>Hands-on practice:</strong> what's the task they do in a demo/sandbox environment?</li>
-          <li><strong>Instructor-led (Virtual Classroom-style):</strong> what's reserved for live, and why does it need a human in the room?</li>
-        </ul>
-        <p>For each touchpoint, write one sentence justifying why that content lives there and not in one of the other two formats.</p>`,
-        deliverable: "A simple three-row table: Format / What it covers / Why this format (not the others).",
-        interview: "Directly answers 'develop end-to-end blended learning programs' — and the justification column shows design judgment, not just format-listing."
-      },
-      {
-        jdLine: "Storyboards for video/simulation content",
-        name: "The 6-Frame Storyboard",
-        tagline: "Storyboard a 90-second product walkthrough, frame by frame.",
-        time: "35 min",
-        tools: ["Paper or any slide tool", "Same feature"],
-        task: `<p>Storyboard a 90-second screencast walkthrough of your feature in exactly 6 frames. For each frame write:</p>
-        <ul>
-          <li>What's on screen (sketch it roughly — boxes and labels are fine)</li>
-          <li>Voiceover line (one sentence, written exactly as it would be spoken)</li>
-          <li>On-screen text/callout, if any</li>
-          <li>Timing (roughly how many seconds this frame holds)</li>
-        </ul>`,
-        deliverable: "A 6-panel storyboard — rough sketches are fine, the structure is what matters — with VO script and timing for each panel.",
-        interview: "This is the artifact that proves 'storyboards, video scripts' isn't just a bullet you read — bring the sketch, even hand-drawn and photographed."
-      },
-      {
-        jdLine: "Quizzes & practical exercises with feedback",
-        name: "5 Questions That Test Doing, Not Remembering",
-        tagline: "Write an assessment that can't be passed by guessing or memorizing.",
-        time: "30 min",
-        tools: ["Plain doc"],
-        task: `<p>Write a 5-question assessment for your feature with this constraint: <strong>no question can be answered correctly just by recognizing a vocabulary word</strong>. Every question must require applying the concept to a scenario. For each question, also write the feedback shown for a wrong answer — feedback that explains the misconception, not just "incorrect."</p>`,
-        deliverable: "5 scenario-based questions, each with: the question, 3-4 answer options, the correct answer, and diagnostic feedback for at least one wrong option.",
-        interview: "When asked about assessment design, most candidates describe Bloom's taxonomy. You hand over five real questions with real diagnostic feedback."
-      },
-      {
-        jdLine: "Certification content and exams",
-        name: "One-Page Certification Blueprint",
-        tagline: "Design the skeleton of a certification — Basic tier — for your feature area.",
-        time: "40 min",
-        tools: ["Plain doc"],
-        task: `<p>Nexthink already runs Basic → Pro → Master certification tiers (you saw this on Nexthink Learn). Design a one-page blueprint for a <strong>Basic-tier certification</strong> covering your feature area:</p>
-        <ul>
-          <li>3-5 topics it must cover, in order</li>
-          <li>Pass threshold (e.g. 80%) and why that number, not 70% or 90%</li>
-          <li>Exam format: how many questions, what mix of question types</li>
-          <li>One anti-cheating or anti-guessing design choice you'd make</li>
-        </ul>`,
-        deliverable: "A one-page certification blueprint: topics, threshold + rationale, format, and one integrity safeguard.",
-        interview: "Directly answers 'develop and maintain certification content and exams' — and shows you've actually used learn.nexthink.com's existing tier structure as a model, not invented one from scratch."
-      },
-      {
-        jdLine: "Modern authoring tools — Rise build",
-        name: "Ship One Real Rise Lesson",
-        tagline: "Stop reading about Rise. Open it and build one lesson, today.",
-        time: "60 min",
-        tools: ["Articulate Rise (free trial)", "Content from Project 1"],
-        task: `<p>Open a free Rise 360 trial. Build exactly <strong>one lesson</strong> (not a full course) using the content and objective from Project 1: a content block, one knowledge-check interaction, and one labeled image or callout. Don't aim for polish — aim for "I have personally clicked every button in Rise at least once."</p>`,
-        deliverable: "One published or exported Rise lesson — a working link or exported file you can pull up live on a screen-share.",
-        interview: "If they ask 'are you comfortable in Rise' you say 'yes' and have something to show within ten seconds, instead of describing your past experience."
-      },
-      {
-        jdLine: "Role-play / simulation design",
-        name: "The Branching Troubleshooting Scenario",
-        tagline: "Design — on paper — the decision tree a Storyline simulation would need.",
-        time: "35 min",
-        tools: ["Plain doc or simple flowchart"],
-        task: `<p>Design a branching troubleshooting scenario: an IT admin gets an alert, and must choose between 3 possible first actions. Map what happens down each branch for two more decision points. You're not building this in Storyline yet — you're designing the <strong>decision logic</strong> that a developer (or you, later) would build.</p>`,
-        deliverable: "A simple branching map (boxes and arrows, hand-drawn is fine) showing at least 3 decision points and their consequences, including one 'wrong path' that teaches something on failure.",
-        interview: "This is exactly the design thinking Storyline build requires — and it proves you can design simulation logic even before you're fully fluent in the tool that builds it."
-      }
-    ]
-  },
-
-  {
-    id: "group-3",
-    num: "03",
-    title: "Continuous improvement & product alignment",
-    jdQuote: "\"Maintain and update training content in line with product evolution... Test and validate learning materials... Proactively contribute ideas for new learning formats, tools, and methodologies.\"",
-    projects: [
-      {
-        jdLine: "Maintain content as product evolves",
-        name: "The Update-History Memo",
-        tagline: "Practice the unglamorous but constant part of the job: keeping content current.",
-        time: "25 min",
-        tools: ["Plain doc"],
-        task: `<p>Imagine your Project 1 feature just got a UI update — one button moved, one new option was added. Write the <strong>update memo</strong> you'd send: what changed in the product, exactly which lessons/screenshots/scripts need updating, and your proposed priority order if you can't update everything today.</p>`,
-        deliverable: "A short, real-sounding update memo: what changed, what needs fixing, priority order, estimated time per fix.",
-        interview: "Shows you think about content as a living system with a maintenance cost — not a one-time deliverable. This is what separates a junior ID from someone ready to own a content library."
-      },
-      {
-        jdLine: "Proactively contribute new format ideas",
-        name: "One Specific, Unsolicited Improvement",
-        tagline: "Use what you already found on Nexthink Learn — turn observation into proposal.",
-        time: "30 min",
-        tools: ["learn.nexthink.com (real account)", "Plain doc"],
-        task: `<p>If you haven't already, register at <code>learn.nexthink.com</code> and complete one short course. Write a one-page proposal for <strong>one specific improvement</strong> — not "make it more engaging" but something concrete: a missing knowledge check, a format mismatch, a certification gap, a better sequencing. Include why it matters and a rough effort estimate.</p>`,
-        deliverable: "A one-page, specific, evidence-based improvement proposal based on a real course you actually completed.",
-        interview: "This is your single highest-leverage move for the entire interview — see Level 9 of the main bootcamp. Most candidates never do this."
-      }
-    ]
-  },
-
-  {
-    id: "group-4",
-    num: "04",
-    title: "Collaboration & stakeholder partnership",
-    jdQuote: "\"Build strong working relationships across Product, Technical Services... Act as a trusted learning partner, influencing stakeholders through clear communication, strong design rationale, and reliable delivery.\"",
-    projects: [
-      {
-        jdLine: "Influence stakeholders with design rationale",
-        name: "The One-Pager That Wins the Argument",
-        tagline: "Practice defending a design decision in writing, the way you'd defend it in a meeting.",
-        time: "30 min",
-        tools: ["Plain doc"],
-        task: `<p>Write a one-page rationale memo as if a Product Manager just pushed back on one of your design choices from Project 1 or 4 (e.g. "why does this need a live session, just put it all in Rise"). Defend your original choice in writing: the trade-off you considered, the risk of doing it their way, and the compromise you'd offer if they still disagree.</p>`,
-        deliverable: "A one-page rationale memo with a real compromise position, not just a defense of your original idea.",
-        interview: "Answers 'tell us about a time you influenced a stakeholder' with a rehearsed, specific written argument you can paraphrase out loud under pressure."
-      },
-      {
-        jdLine: "Reliable delivery across multiple projects",
-        name: "The Realistic Project Tracker",
-        tagline: "Build the kind of lightweight tracker that proves you can run more than one project.",
-        time: "20 min",
-        tools: ["Spreadsheet or plain doc"],
-        task: `<p>Build a simple tracker for the 3-4 mini-projects you're choosing to bring to the interview: status, blocker (if any), and "what I'd need from a PM/SME to finish this." This is less about project-management theory and more about proving you think in dependencies, not just deliverables.</p>`,
-        deliverable: "A simple tracker table covering your real, in-progress mini-projects from this guide.",
-        interview: "If asked about managing multiple projects and deadlines, you can describe this exact tracker as a real habit, not a hypothetical methodology."
-      }
-    ]
-  },
-
-  {
-    id: "group-5",
-    num: "05",
-    title: "AI & automation",
-    jdQuote: "\"High proficiency using AI tools for content creation, rewriting, and scenario generation. Ability to design effective prompts and AI-assisted workflows. Experience using AI automations to accelerate content production.\"",
-    projects: [
-      {
-        jdLine: "AI-assisted content creation & rewriting",
-        name: "The Documented Prompt Workflow",
-        tagline: "Don't just use AI — show your exact process, the way you did for the AWJ.",
-        time: "30 min",
-        tools: ["Claude, ChatGPT, or any LLM", "Plain doc"],
-        task: `<p>Take the dense paragraph from Project 3 (the docs.nexthink.com rewrite). This time, do it with AI assistance — but document the actual workflow: your first prompt, what was wrong with the first output, your refinement prompt, and the final result. The deliverable is the <strong>process</strong>, not just the output.</p>`,
-        deliverable: "A short workflow log: Prompt 1 → Output 1 (flaw) → Prompt 2 (refinement) → Final output, with one sentence on what you, the human, changed that the AI didn't get right.",
-        interview: "This is the proof for 'I treat AI output like a junior writer's draft — it needs pedagogical review,' the answer already prepared in your interview bootcamp. Bring the receipts."
-      },
-      {
-        jdLine: "AI for scenario generation",
-        name: "Generate 3 Scenario Variants, Pick the Best",
-        tagline: "Use AI as a brainstorming partner for the branching scenario from Project 6.",
-        time: "25 min",
-        tools: ["Claude, ChatGPT, or any LLM"],
-        task: `<p>Ask an AI tool to generate 3 different "wrong first action" branches for the troubleshooting scenario in Project 6 — alternatives to the one you already designed. Evaluate all 3 against one standard: does this wrong path teach something real, or is it just "wrong for the sake of being wrong"? Pick the best one, or none, and say why.</p>`,
-        deliverable: "3 AI-generated scenario branches + your one-paragraph editorial judgment on which one (if any) is good enough to use, and why the others fail.",
-        interview: "Demonstrates 'ability to design effective prompts and AI-assisted workflows' AND that you don't accept AI output uncritically — exactly the ethical-AI-collaboration story you already tell about the AWJ project."
-      }
-    ]
-  }
-
-];
-
-// Flatten for progress tracking and portfolio checklist
-const ALL_PROJECTS = GROUPS.flatMap(g => g.projects.map(p => ({ ...p, groupId: g.id })));
-
-
-// ═══════════════════════════════════════════════════════════════════
-// APP LOGIC — in-memory only (no browser storage in this environment)
-// ═══════════════════════════════════════════════════════════════════
-
-let doneState = {}; // key: `${groupId}-${projectIndex}` -> bool
-
-function projectKey(groupId, idx) {
-  return `${groupId}-${idx}`;
-}
-
-function totalDone() {
-  return Object.values(doneState).filter(Boolean).length;
-}
-
-function updateProgress() {
-  const done = totalDone();
-  const total = ALL_PROJECTS.length;
-  const pct = Math.round((done / total) * 100);
-  document.getElementById("progBar").style.width = pct + "%";
-  document.getElementById("progLabel").textContent = `${done} / ${total} projects`;
-  renderPortfolioChecklist();
-}
-
-function scrollToGroup(id) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function renderGroups() {
-  const root = document.getElementById("projectsRoot");
-  root.innerHTML = "";
-
-  GROUPS.forEach(group => {
-    const section = document.createElement("section");
-    section.className = "project-section";
-    section.id = group.id;
-
-    let html = `
-      <div class="group-header">
-        <span class="group-num">${group.num}</span>
-        <span class="group-title">${group.title}</span>
-      </div>
-      <p class="group-jd-quote">${group.jdQuote}</p>
-    `;
-
-    group.projects.forEach((p, idx) => {
-      const key = projectKey(group.id, idx);
-      const isDone = !!doneState[key];
-      html += `
-        <div class="project-card ${isDone ? 'done' : ''}" id="card-${key}">
-          <div class="project-head" onclick="toggleProject('${key}')">
-            <div class="project-checkbox" onclick="event.stopPropagation(); toggleDone('${key}')">${isDone ? '' : ''}</div>
-            <div class="project-meta">
-              <div class="project-jd-line">${p.jdLine}</div>
-              <div class="project-name">${p.name}</div>
-              <div class="project-tagline">${p.tagline}</div>
-            </div>
-            <div class="project-toggle" id="arrow-${key}">▾</div>
-          </div>
-          <div class="project-body" id="body-${key}">
-            <div class="pb-block">
-              <div class="pb-label">Time &amp; tools</div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                <span class="time-pill">${p.time}</span>
-                <div class="toolstack-row">${p.tools.map(t => `<span class="tool-pill">${t}</span>`).join("")}</div>
-              </div>
-            </div>
-            <div class="pb-block">
-              <div class="pb-label amber"> The task</div>
-              ${p.task}
-            </div>
-            <div class="pb-block">
-              <div class="pb-label blue"> Deliverable</div>
-              <div class="deliverable-box">${p.deliverable}</div>
-            </div>
-            <div class="pb-block">
-              <div class="pb-label coral"> How this shows up in the interview</div>
-              <div class="interview-link-box">${p.interview}</div>
-            </div>
-            <button class="mark-done-btn" onclick="toggleDone('${key}')">${isDone ? ' Marked complete — click to undo' : 'Mark as complete'}</button>
-          </div>
-        </div>
-      `;
-    });
-
-    section.innerHTML = html;
-    root.appendChild(section);
-  });
-}
-
-function toggleProject(key) {
-  const body = document.getElementById(`body-${key}`);
-  const arrow = document.getElementById(`arrow-${key}`);
-  const isOpen = body.classList.toggle("open");
-  arrow.textContent = isOpen ? "▴" : "▾";
-}
-
-function toggleDone(key) {
-  doneState[key] = !doneState[key];
-  const card = document.getElementById(`card-${key}`);
-  card.classList.toggle("done", doneState[key]);
-  const checkbox = card.querySelector(".project-checkbox");
-  checkbox.textContent = doneState[key] ? "" : "";
-  const btn = card.querySelector(".mark-done-btn");
-  btn.textContent = doneState[key] ? " Marked complete — click to undo" : "Mark as complete";
-  updateProgress();
-}
-
-function renderPortfolioChecklist() {
-  const list = document.getElementById("portfolioChecklist");
-  list.innerHTML = ALL_PROJECTS.map((p, i) => {
-    const flatIdx = i;
-    let groupOffset = 0;
-    let foundKey = null;
-    for (const group of GROUPS) {
-      for (let idx = 0; idx < group.projects.length; idx++) {
-        if (group.projects[idx] === p) {
-          foundKey = projectKey(group.id, idx);
-        }
-      }
-    }
-    const isDone = foundKey && doneState[foundKey];
-    return `<li class="${isDone ? 'checked' : ''}">${p.name}</li>`;
-  }).join("");
-}
-
-// ───────── INIT ─────────
-renderGroups();
-updateProgress();
-renderPortfolioChecklist();
-
-</script>
 <script>
 window.PAGE_I18N = {
-  en: {
-    'brand-role': 'LXD · LQA · AI Governance',
-    'nav-back': 'Bootcamp',
-    'brand-title': "Build, don't memorize",
-    'hero-eyebrow': 'Nexthink · Learning Architect · Learning by Doing',
-    'hero-h1': 'Don\'t study the job. <em>Do the job</em> — once, in miniature, before they ask you to.',
-    'hero-p': 'Fourteen real, scoped mini-projects — one for nearly every responsibility line in the job description. Each one produces an actual artifact you could open and show in the interview: a storyboard, a quiz, a script, a one-page certification plan. No quizzes about theory. Just the work.',
-    'nav-g1': '1 · Strategy &amp; design',
-    'nav-g2': '2 · Content &amp; delivery',
-    'nav-g3': '3 · Continuous improvement',
-    'nav-g4': '4 · Stakeholder partnership',
-    'nav-g5': '5 · AI &amp; automation',
-    'port-h2': 'What you walk into the interview with',
-    'port-p1': "Complete all 14 and you don't just understand the role — you have a small, real portfolio built specifically for it.",
-    'port-p2': 'Bring 3–4 of these to the interview, not all 14. Pick the ones that best match what they ask first.',
-    'footer': 'Built for one interview. Use the artifacts for the next ten.'
+  en:{
+    'brand-role':'LXD · LQA · AI Governance','nav-back':'Bootcamp','breadcrumb':'← Bootcamp Hub',
+    'tag':'Doing the job in miniature is your portfolio','page-h1':'Learning by Doing: <em>bring artifacts, not theory</em>',
+    'page-sub':'Fifteen mini-projects, each mapped 1:1 to a line of a real Learning Architect job posting. You produce the actual deliverable — a needs analysis, a storyboard, a certification blueprint, a documented AI workflow — and bring it to the interview. Each project ends with a verifiable acceptance checklist, and your artifacts collect into an exportable portfolio index.',
+    'meta1':'15 projects · 5 groups','meta2':'Mapped to the posting','meta3':'Acceptance-checked','meta4':'EN / ES','prog-label':'Artifacts accepted',
+    'ctx-kicker':'How this track works','ctx-h2':'Demonstrate the competence — don\'t describe it',
+    'ctx-sub':'Each project takes one line from the posting and turns it into an artifact you\'ll show in the interview. This page can\'t produce the artifact for you, but it holds each one to a short acceptance checklist drawn from its deliverable — a project is "accepted" only when every criterion is ticked. Pick the 3–4 strongest to bring; your links and notes persist here and export as a portfolio index.',
+    'ctx-cl-l':'Honest by design:','ctx-cl-t':'"accepted" is a self-check against criteria that restate what the deliverable already demands — not a hollow "mark done". The artifact is the proof; the checklist is the quality bar. Feedback is amber, never red: an unticked criterion is a prompt, not a failure.',
+    'pf-h':'Your interview portfolio index','pf-sub':'Every project you accept is listed here with any link you added. Export the index and bring the 3–4 strongest artifacts to the interview.',
+    'pf-export':'⭳ Export portfolio index (JSON)','pf-reset':'Reset this track',
+    'footer-back':'← Bootcamp','footer-portfolio':'Portfolio →'
   },
-  es: {
-    'brand-role': 'LXD · LQA · Gobernanza de IA',
-    'nav-back': 'Bootcamp',
-    'brand-title': 'Construye, no memorices',
-    'hero-eyebrow': 'Nexthink · Arquitecto de Aprendizaje · Aprender Haciendo',
-    'hero-h1': 'No estudies el puesto. <em>Haz el trabajo</em> — una vez, en miniatura, antes de que te lo pidan.',
-    'hero-p': 'Catorce miniproyectos reales y delimitados — uno por cada línea de responsabilidad en la descripción del puesto. Cada uno produce un artefacto real que podrías abrir y mostrar en la entrevista: un storyboard, un cuestionario, un guión, un plan de certificación de una página. Sin cuestionarios teóricos. Solo el trabajo.',
-    'nav-g1': '1 · Estrategia y diseño',
-    'nav-g2': '2 · Contenido y entrega',
-    'nav-g3': '3 · Mejora continua',
-    'nav-g4': '4 · Gestión de partes interesadas',
-    'nav-g5': '5 · IA y automatización',
-    'port-h2': 'Con qué entras a la entrevista',
-    'port-p1': 'Completa los 14 y no solo entenderás el rol — tendrás un portafolio pequeño y real construido específicamente para él.',
-    'port-p2': 'Lleva 3–4 de estos a la entrevista, no los 14. Elige los que mejor coincidan con lo que te pregunten primero.',
-    'footer': 'Construido para una entrevista. Usa los artefactos para las siguientes diez.'
+  es:{
+    'brand-role':'LXD · LQA · Gobernanza de IA','nav-back':'Bootcamp','breadcrumb':'← Centro del Bootcamp',
+    'tag':'Hacer el trabajo en pequeño es tu portafolio','page-h1':'Aprender haciendo: <em>trae artefactos, no teoría</em>',
+    'page-sub':'Quince miniproyectos, cada uno mapeado 1:1 a una línea de una oferta real de Learning Architect. Produces el deliverable real — un análisis de necesidades, un storyboard, un plan de certificación, un workflow de IA documentado — y lo llevas a la entrevista. Cada proyecto termina con una checklist de aceptación verificable, y tus artefactos se reúnen en un índice de portafolio exportable.',
+    'meta1':'15 proyectos · 5 grupos','meta2':'Mapeado a la oferta','meta3':'Con aceptación verificable','meta4':'EN / ES','prog-label':'Artefactos aceptados',
+    'ctx-kicker':'Cómo funciona esta pista','ctx-h2':'Demuestra la competencia — no la describas',
+    'ctx-sub':'Cada proyecto toma una línea de la oferta y la convierte en un artefacto que mostrarás en la entrevista. Esta página no puede producir el artefacto por ti, pero exige a cada uno una checklist de aceptación breve sacada de su deliverable — un proyecto se "acepta" solo cuando todos los criterios están marcados. Elige los 3–4 más fuertes para llevar; tus enlaces y notas persisten aquí y se exportan como índice de portafolio.',
+    'ctx-cl-l':'Honesto por diseño:','ctx-cl-t':'"aceptado" es una autocomprobación contra criterios que reformulan lo que el deliverable ya exige — no un "marcar hecho" vacío. El artefacto es la prueba; la checklist es el listón de calidad. El feedback es ámbar, nunca rojo: un criterio sin marcar es un aviso, no un fracaso.',
+    'pf-h':'Tu índice de portafolio para la entrevista','pf-sub':'Cada proyecto que aceptas se lista aquí con el enlace que añadas. Exporta el índice y lleva los 3–4 artefactos más fuertes a la entrevista.',
+    'pf-export':'⭳ Exportar índice de portafolio (JSON)','pf-reset':'Reiniciar esta pista',
+    'footer-back':'← Bootcamp','footer-portfolio':'Portafolio →'
   }
 };
-</script>
-<script>
-(function(){
-  var btn=document.getElementById('oi-theme-btn');
-  if(!btn)return;
-  var root=document.documentElement;
-  var cycle=['dark','light','system'];
-  var nextLabel={dark:'Light',light:'Auto',system:'Dark'};
-  var saved=localStorage.getItem('oi-theme')||'dark';
-  function apply(t){
-    if(t==='system') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme',t);
-    var ni=(cycle.indexOf(t)+1)%cycle.length;
-    btn.textContent=nextLabel[cycle[ni]];
-    localStorage.setItem('oi-theme',t);
-    saved=t;
-  }
-  apply(saved);
-  btn.addEventListener('click',function(){apply(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
-})();
 </script>
 
 <div id="brgCover" class="oip" role="region" aria-label="Why this training matters" data-pkey="handson">
   <div class="oip-inner">
-    <p class="oip-kicker"><span class="i18n-en">Motivation layer · Hands-On · Learning Architect</span><span class="i18n-es">Capa de motivación · Práctica · Arquitecto de Aprendizaje</span></p>
+    <p class="oip-kicker"><span class="i18n-en">Hands-On · Learning Architect prep</span><span class="i18n-es">Hands-On · preparación Learning Architect</span></p>
     <h1 class="oip-title"><span class="i18n-en">Doing the job in miniature is your portfolio.</span><span class="i18n-es">Hacer el trabajo en pequeño es tu portafolio.</span></h1>
-    <p class="oip-lead"><span class="i18n-en"><strong>From</strong> every line of a real job posting, <strong>you’ll learn to produce</strong> 14 instructional-design deliverables — a needs analysis, a storyboard, a script, a certification plan — <strong>and to show them</strong> as your own work in the interview.</span><span class="i18n-es"><strong>A partir de</strong> cada línea de una oferta real, <strong>aprenderás a producir</strong> 14 entregables de diseño instruccional — un análisis de necesidades, un storyboard, un guión, un plan de certificación — <strong>y a mostrarlos</strong> como trabajo propio en la entrevista.</span></p>
+    <p class="oip-lead"><span class="i18n-en">Fifteen mini-projects, each mapped to a line of a real job posting, each producing an artifact you can show. This page holds every project to a <strong>verifiable acceptance checklist</strong> and collects your artifacts into a portfolio index you can export — so you walk into the interview with proof, not claims.</span><span class="i18n-es">Quince miniproyectos, cada uno mapeado a una línea de una oferta real, cada uno produciendo un artefacto que puedes mostrar. Esta página exige a cada proyecto una <strong>checklist de aceptación verificable</strong> y reúne tus artefactos en un índice de portafolio exportable — para que llegues a la entrevista con pruebas, no afirmaciones.</span></p>
     <div class="oip-gate">
-      <p class="oip-a"><span class="i18n-en"><strong>This training is for you if</strong> you’re preparing for an instructional-design interview and want artifacts, not theory. If now isn’t your moment, that’s fine.</span><span class="i18n-es"><strong>Este training es para ti si</strong> te preparas para una entrevista de diseño instruccional y quieres artefactos, no teoría. Si ahora no es tu momento, no pasa nada.</span></p>
+      <p class="oip-a"><span class="i18n-en"><strong>This track is for you if</strong> you have an interview coming and need artifacts that prove each responsibility line. If now isn't your moment, that's fine.</span><span class="i18n-es"><strong>Esta pista es para ti si</strong> tienes una entrevista próxima y necesitas artefactos que prueben cada línea de responsabilidad. Si ahora no es tu momento, no pasa nada.</span></p>
     </div>
-    <p class="oip-meta"><span class="i18n-en">14 projects · 20–60 min each · EN/ES</span><span class="i18n-es">14 proyectos · 20–60 min c/u · EN/ES</span></p>
+    <p class="oip-meta"><span class="i18n-en">15 projects · 5 groups · acceptance-checked · EN/ES</span><span class="i18n-es">15 proyectos · 5 grupos · con aceptación verificable · EN/ES</span></p>
     <div class="oip-actions">
-      <button class="oip-btn oip-btn-primary" type="button" id="brgStart"><span class="i18n-en">Start the training →</span><span class="i18n-es">Empezar la formación →</span></button>
-      <a class="oip-btn oip-btn-ghost" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">I don’t need it</span><span class="i18n-es">No lo necesito</span></a>
+      <button class="oip-btn oip-btn-primary" type="button" id="brgStart"><span class="i18n-en">Start building →</span><span class="i18n-es">Empezar a construir →</span></button>
+      <a class="oip-btn oip-btn-ghost" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">I don't need it</span><span class="i18n-es">No lo necesito</span></a>
     </div>
   </div>
 </div>
+
 <script>
+/* theme toggle */
+(function(){
+  var tb=document.getElementById('oi-theme-btn'); if(!tb)return;
+  var root=document.documentElement, cycle=['dark','light','system'], nextLabel={dark:'Light',light:'Auto',system:'Dark'}, saved;
+  try{saved=localStorage.getItem('oi-theme')||'dark';}catch(e){saved='dark';}
+  function applyTheme(t){ if(t==='system')root.removeAttribute('data-theme'); else root.setAttribute('data-theme',t);
+    tb.textContent=nextLabel[cycle[(cycle.indexOf(t)+1)%cycle.length]]; try{localStorage.setItem('oi-theme',t);}catch(e){} saved=t; }
+  applyTheme(saved); tb.addEventListener('click',function(){applyTheme(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
+})();
+</script>
+<script>
+/* cover */
 (function(){
   var c=document.getElementById('brgCover'); if(!c) return;
   var key='portada-seen:'+(c.getAttribute('data-pkey')||location.pathname);
   try{ if(sessionStorage.getItem(key)==='1'){ c.setAttribute('hidden',''); return; } }catch(e){}
-  function go(){
-    c.setAttribute('hidden','');
-    try{ sessionStorage.setItem(key,'1'); }catch(e){}
-    window.scrollTo(0,0);
-    var h=document.querySelector('h1:not(.oip-title)');
-    if(h){ h.setAttribute('tabindex','-1'); h.focus(); }
-    document.removeEventListener('keydown', onKey);
-  }
+  function go(){ c.setAttribute('hidden',''); try{ sessionStorage.setItem(key,'1'); }catch(e){} window.scrollTo(0,0);
+    var h=document.querySelector('h1:not(.oip-title)'); if(h){ h.setAttribute('tabindex','-1'); h.focus(); } document.removeEventListener('keydown', onKey); }
   function onKey(e){ if(e.key==='Escape') go(); }
   var s=document.getElementById('brgStart');
   if(s){ s.addEventListener('click',go); setTimeout(function(){ try{ s.focus(); }catch(e){} },60); }
   document.addEventListener('keydown', onKey);
 })();
 </script>
+<script>
+/* hands-on portfolio engine */
+(function(){
+  function twin(o){ return '<span class="i18n-en">'+o.en+'</span><span class="i18n-es">'+o.es+'</span>'; }
+  function T(en,es){ return {en:en,es:es}; }
 
+  var GROUPS=[
+    { num:'01', title:T('Learning strategy & design','Estrategia y diseño del aprendizaje'),
+      jdQuote:T('"Partner with Product Managers and SMEs to identify learning needs, define learning objectives, and design user-centric learning journeys… Apply adult learning principles… Translate complex technical and product information into clear, accessible, actionable learning content."','"Colabora con Product Managers y SMEs para identificar necesidades de aprendizaje, definir objetivos y diseñar recorridos centrados en el usuario… Aplica principios de aprendizaje de adultos… Traduce información técnica y de producto compleja en contenido claro, accesible y accionable."'),
+      projects:[
+        { jd:T('Identify learning needs & define objectives','Identificar necesidades y definir objetivos'), name:T('The 15-minute SME interview','La entrevista SME de 15 minutos'), time:'30 min', tools:['Notion or plain doc','A real Nexthink product video'],
+          task:T('<p>Pick any single Nexthink feature explained in a product demo video (search "Nexthink Infinity demo"). Watch it once, then write a one-page <strong>needs analysis</strong> as if you\'d just interviewed the Product Manager:</p><ul><li>Who is the learner persona? (new IT admin? experienced analyst? executive sponsor?)</li><li>What can they NOT do today that this feature lets them do?</li><li>What\'s the single behavioral objective — what should they be able to <em>do</em>, not just know, after training?</li><li>What\'s the real-world trigger that sends them to this training?</li></ul>','<p>Elige una función de Nexthink explicada en un vídeo demo (busca "Nexthink Infinity demo"). Míralo una vez y escribe un <strong>análisis de necesidades</strong> de una página como si acabaras de entrevistar al Product Manager:</p><ul><li>¿Quién es la persona aprendiz? (¿admin de TI nuevo? ¿analista con experiencia? ¿patrocinador ejecutivo?)</li><li>¿Qué NO puede hacer hoy que esta función le permita?</li><li>¿Cuál es el único objetivo conductual — qué debe poder <em>hacer</em>, no solo saber, tras la formación?</li><li>¿Cuál es el disparador real que lo lleva a esta formación?</li></ul>'),
+          deliverable:T('A one-page needs analysis with a single, behavior-based objective in proper format: "By the end of this learning experience, the learner will be able to [verb] [task] [condition]."','Un análisis de necesidades de una página con un único objetivo conductual en formato correcto: "Al final de esta experiencia, el aprendiz será capaz de [verbo] [tarea] [condición]."'),
+          interview:T('When they ask "walk us through how you\'d design a learning program," you answer with this exact document, not a hypothetical.','Cuando pregunten "explícanos cómo diseñarías un programa de formación," respondes con este documento exacto, no con una hipótesis.'),
+          accept:[T('The doc names the learner persona and the current can\'t-do gap.','El documento nombra la persona aprendiz y la carencia actual de "no puede hacer".'),T('There is one behavior-based objective in the "will be able to [verb][task][condition]" format.','Hay un objetivo conductual en formato "será capaz de [verbo][tarea][condición]".'),T('The real-world trigger for the training is named.','Se nombra el disparador real de la formación.')] },
+        { jd:T('Adult learning principles for diverse personas','Principios de adultos para personas diversas'), name:T('Two personas, one feature, two paths','Dos personas, una función, dos rutas'), time:'40 min', tools:['Plain doc or slide','Same feature from Project 1'],
+          task:T('<p>Using the same feature, design <strong>two learning paths</strong> for two personas:</p><ul><li><strong>Persona A:</strong> a junior IT support agent, time-pressured, needs to perform one task correctly today</li><li><strong>Persona B:</strong> a senior DEX strategist who needs the feature\'s place in the bigger picture to advocate for it internally</li></ul><p>For each, write: format choice (microlearning vs deep-dive), tone, and the one adult-learning principle (relevance, autonomy, prior-knowledge anchoring) that drove your choice.</p>','<p>Con la misma función, diseña <strong>dos rutas de aprendizaje</strong> para dos personas:</p><ul><li><strong>Persona A:</strong> agente junior de soporte TI, con prisa, necesita ejecutar una tarea correctamente hoy</li><li><strong>Persona B:</strong> estratega DEX sénior que necesita el lugar de la función en el panorama para defenderla internamente</li></ul><p>Para cada una, escribe: elección de formato (microlearning vs profundización), tono y el principio de adultos (relevancia, autonomía, anclaje en conocimiento previo) que guió tu decisión.</p>'),
+          deliverable:T('A side-by-side comparison table: Persona / Format / Tone / Adult-learning principle applied / Why.','Una tabla comparativa lado a lado: Persona / Formato / Tono / Principio de adultos aplicado / Por qué.'),
+          interview:T('Answers "how do you create effective content for diverse personas" with a concrete artifact instead of a definition of andragogy.','Responde "cómo creas contenido eficaz para personas diversas" con un artefacto concreto en vez de una definición de andragogía.'),
+          accept:[T('A side-by-side table with Persona / Format / Tone / Principle / Why.','Una tabla lado a lado con Persona / Formato / Tono / Principio / Por qué.'),T('The two personas are genuinely distinct (junior agent vs senior strategist).','Las dos personas son de verdad distintas (agente junior vs estratega sénior).'),T('Each path names the adult-learning principle that drove the choice.','Cada ruta nombra el principio de adultos que guió la decisión.')] },
+        { jd:T('Translate complex technical info into clear content','Traducir información técnica compleja en contenido claro'), name:T('The "explain it to my manager" rewrite','La reescritura "explícaselo a mi jefe"'), time:'30 min', tools:['docs.nexthink.com','Plain doc'],
+          task:T('<p>Go to <code>docs.nexthink.com</code> and find one genuinely dense technical page (NQL syntax, an API reference, an alert config). Copy one paragraph. Rewrite it twice:</p><ul><li><strong>Version 1 — for a learner who will perform the task:</strong> imperative, numbered, no jargon left unexplained</li><li><strong>Version 2 — for a learner who just needs the concept:</strong> one analogy, one sentence, zero steps</li></ul>','<p>Ve a <code>docs.nexthink.com</code> y busca una página técnica realmente densa (sintaxis NQL, una referencia de API, una config de alertas). Copia un párrafo. Reescríbelo dos veces:</p><ul><li><strong>Versión 1 — para quien ejecutará la tarea:</strong> imperativa, numerada, sin jerga sin explicar</li><li><strong>Versión 2 — para quien solo necesita el concepto:</strong> una analogía, una frase, cero pasos</li></ul>'),
+          deliverable:T('Original paragraph + two rewrites side by side, with a one-line note on what you cut and why it was safe to cut.','Párrafo original + dos reescrituras lado a lado, con una nota de una línea sobre qué recortaste y por qué era seguro recortarlo.'),
+          interview:T('The single most practical proof of "translate complex technical info into clear, actionable content" — bring the actual before/after.','La prueba más práctica de "traducir información técnica compleja en contenido claro y accionable" — lleva el antes/después real.'),
+          accept:[T('Original paragraph plus two rewrites are shown side by side.','Se muestran el párrafo original y las dos reescrituras lado a lado.'),T('V1 is imperative/numbered with no unexplained jargon; V2 is one analogy in one sentence.','La V1 es imperativa/numerada sin jerga sin explicar; la V2 es una analogía en una frase.'),T('A one-line note says what was cut and why it was safe.','Una nota de una línea dice qué se recortó y por qué era seguro.')] }
+      ]},
+    { num:'02', title:T('Content development & delivery','Desarrollo y entrega de contenido'),
+      jdQuote:T('"Develop end-to-end blended learning programs… assessments, quizzes, practical exercises with feedback, case studies, instructional visuals… storyboards, video and audio scripts, simulations, role-plays… certification content and exams… modern e-learning authoring tools."','"Desarrolla programas de aprendizaje blended de principio a fin… evaluaciones, quizzes, ejercicios prácticos con feedback, casos, visuales instruccionales… storyboards, guiones de vídeo y audio, simulaciones, role-plays… contenido de certificación y exámenes… herramientas modernas de autoría."'),
+      projects:[
+        { jd:T('End-to-end blended learning program','Programa blended de principio a fin'), name:T('One feature, three formats, one path','Una función, tres formatos, una ruta'), time:'45 min', tools:['Plain doc','Feature from Project 1'],
+          task:T('<p>Map a complete blended path for your feature across exactly three touchpoints:</p><ul><li><strong>Self-paced (Rise-style):</strong> what\'s the 10-minute async module covering?</li><li><strong>Hands-on practice:</strong> what\'s the task they do in a demo/sandbox?</li><li><strong>Instructor-led (Virtual Classroom-style):</strong> what\'s reserved for live, and why does it need a human in the room?</li></ul><p>For each, justify in one sentence why that content lives there and not in the other two formats.</p>','<p>Mapea una ruta blended completa para tu función en exactamente tres touchpoints:</p><ul><li><strong>Autoguiado (estilo Rise):</strong> ¿qué cubre el módulo async de 10 minutos?</li><li><strong>Práctica hands-on:</strong> ¿qué tarea hacen en un demo/sandbox?</li><li><strong>Con instructor (estilo Virtual Classroom):</strong> ¿qué se reserva para lo en vivo y por qué necesita a una persona en la sala?</li></ul><p>Para cada uno, justifica en una frase por qué ese contenido vive ahí y no en los otros dos formatos.</p>'),
+          deliverable:T('A simple three-row table: Format / What it covers / Why this format (not the others).','Una tabla simple de tres filas: Formato / Qué cubre / Por qué este formato (no los otros).'),
+          interview:T('Directly answers "develop end-to-end blended learning programs" — the justification column shows design judgment, not format-listing.','Responde directamente "desarrolla programas blended de principio a fin" — la columna de justificación muestra criterio de diseño, no una lista de formatos.'),
+          accept:[T('A three-row table with Format / Covers / Why.','Una tabla de tres filas con Formato / Cubre / Por qué.'),T('One self-paced, one hands-on and one instructor-led touchpoint are all specified.','Se especifican un touchpoint autoguiado, uno hands-on y uno con instructor.'),T('Each row justifies why that content lives there and not elsewhere.','Cada fila justifica por qué ese contenido vive ahí y no en otro sitio.')] },
+        { jd:T('Storyboards for video/simulation content','Storyboards para vídeo/simulación'), name:T('The 6-frame storyboard','El storyboard de 6 frames'), time:'35 min', tools:['Paper or any slide tool','Same feature'],
+          task:T('<p>Storyboard a 90-second screencast walkthrough of your feature in exactly 6 frames. For each frame write:</p><ul><li>What\'s on screen (rough sketch — boxes and labels are fine)</li><li>Voiceover line (one sentence, exactly as spoken)</li><li>On-screen text/callout, if any</li><li>Timing (roughly how many seconds this frame holds)</li></ul>','<p>Haz el storyboard de un screencast de 90 segundos de tu función en exactamente 6 frames. Para cada frame escribe:</p><ul><li>Qué hay en pantalla (boceto rápido — cajas y etiquetas bastan)</li><li>Línea de voz en off (una frase, tal como se diría)</li><li>Texto/callout en pantalla, si lo hay</li><li>Timing (cuántos segundos aguanta ese frame)</li></ul>'),
+          deliverable:T('A 6-panel storyboard — rough sketches are fine — with VO script and timing for each panel.','Un storyboard de 6 paneles — bocetos rápidos valen — con guion de voz en off y timing por panel.'),
+          interview:T('Proves "storyboards, video scripts" isn\'t just a bullet you read — bring the sketch, even hand-drawn and photographed.','Prueba que "storyboards, guiones de vídeo" no es solo un bullet que leíste — lleva el boceto, aunque sea a mano y fotografiado.'),
+          accept:[T('Exactly 6 frames, each covering part of a 90-second walkthrough.','Exactamente 6 frames, cada uno cubriendo parte de un recorrido de 90 segundos.'),T('Each frame has an on-screen sketch, a VO line, a callout (if any) and timing.','Cada frame tiene boceto en pantalla, línea de voz en off, callout (si hay) y timing.'),T('The VO lines are written exactly as they would be spoken.','Las líneas de voz en off están escritas tal como se dirían.')] },
+        { jd:T('Quizzes & practical exercises with feedback','Quizzes y ejercicios con feedback'), name:T('5 questions that test doing, not remembering','5 preguntas que evalúan hacer, no recordar'), time:'30 min', tools:['Plain doc'],
+          task:T('<p>Write a 5-question assessment with this constraint: <strong>no question can be answered just by recognizing a vocabulary word</strong>. Every question must require applying the concept to a scenario. For each, also write the feedback shown for a wrong answer — feedback that explains the misconception, not just "incorrect".</p>','<p>Escribe una evaluación de 5 preguntas con esta restricción: <strong>ninguna pregunta puede responderse solo reconociendo una palabra de vocabulario</strong>. Cada pregunta debe exigir aplicar el concepto a un escenario. Para cada una, escribe también el feedback de una respuesta incorrecta — que explique la idea equivocada, no solo "incorrecto".</p>'),
+          deliverable:T('5 scenario-based questions, each with the question, 3-4 options, the correct answer, and diagnostic feedback for at least one wrong option.','5 preguntas basadas en escenario, cada una con la pregunta, 3-4 opciones, la respuesta correcta y feedback diagnóstico para al menos una opción incorrecta.'),
+          interview:T('When asked about assessment design, most candidates describe Bloom\'s taxonomy. You hand over five real questions with real diagnostic feedback.','Cuando pregunten por diseño de evaluación, la mayoría describe la taxonomía de Bloom. Tú entregas cinco preguntas reales con feedback diagnóstico real.'),
+          accept:[T('5 questions, none answerable by vocabulary recognition alone.','5 preguntas, ninguna respondible solo por reconocer vocabulario.'),T('Each question has 3-4 options and a marked correct answer.','Cada pregunta tiene 3-4 opciones y una respuesta correcta marcada.'),T('At least one wrong option per item has diagnostic feedback explaining the misconception.','Al menos una opción incorrecta por ítem tiene feedback diagnóstico que explica la idea equivocada.')] },
+        { jd:T('Certification content and exams','Contenido de certificación y exámenes'), name:T('One-page certification blueprint','Plan de certificación de una página'), time:'40 min', tools:['Plain doc'],
+          task:T('<p>Nexthink runs Basic → Pro → Master tiers. Design a one-page blueprint for a <strong>Basic-tier certification</strong> for your feature area:</p><ul><li>3-5 topics it must cover, in order</li><li>Pass threshold (e.g. 80%) and why that number, not 70% or 90%</li><li>Exam format: how many questions, what mix of types</li><li>One anti-cheating / anti-guessing design choice</li></ul>','<p>Nexthink tiene niveles Basic → Pro → Master. Diseña un plan de una página para una <strong>certificación Basic</strong> de tu área de función:</p><ul><li>3-5 temas que debe cubrir, en orden</li><li>Nota de aprobado (p. ej. 80%) y por qué ese número, no 70% o 90%</li><li>Formato de examen: cuántas preguntas, qué mezcla de tipos</li><li>Una decisión anti-trampa / anti-adivinanza</li></ul>'),
+          deliverable:T('A one-page blueprint: topics, threshold + rationale, format, and one integrity safeguard.','Un plan de una página: temas, umbral + justificación, formato y una salvaguarda de integridad.'),
+          interview:T('Answers "develop certification content and exams" — and shows you used Nexthink\'s existing tier structure as a model, not invented one.','Responde "desarrolla contenido de certificación y exámenes" — y muestra que usaste la estructura de niveles de Nexthink como modelo, no una inventada.'),
+          accept:[T('3-5 ordered topics are listed.','Se listan 3-5 temas ordenados.'),T('A pass threshold is stated with a rationale for that exact number.','Se enuncia un umbral de aprobado con justificación de ese número exacto.'),T('Exam format (count + type mix) and one integrity safeguard are specified.','Se especifican formato de examen (cantidad + mezcla de tipos) y una salvaguarda de integridad.')] },
+        { jd:T('Modern authoring tools — Rise build','Herramientas de autoría — build en Rise'), name:T('Ship one real Rise lesson','Entrega una lección Rise real'), time:'60 min', tools:['Articulate Rise (free trial)','Content from Project 1'],
+          task:T('<p>Open a free Rise 360 trial. Build exactly <strong>one lesson</strong> (not a full course) using the content and objective from Project 1: a content block, one knowledge-check interaction, and one labeled image or callout. Don\'t aim for polish — aim for "I have personally clicked every button in Rise at least once."</p>','<p>Abre una prueba gratuita de Rise 360. Construye exactamente <strong>una lección</strong> (no un curso completo) usando el contenido y el objetivo del Proyecto 1: un bloque de contenido, una interacción de knowledge-check y una imagen etiquetada o callout. No busques pulido — busca "he pulsado personalmente cada botón de Rise al menos una vez."</p>'),
+          deliverable:T('One published or exported Rise lesson — a working link or exported file you can pull up live on a screen-share.','Una lección Rise publicada o exportada — un enlace funcional o archivo exportado que puedas abrir en vivo en un screen-share.'),
+          interview:T('If they ask "are you comfortable in Rise," you say "yes" and show something within ten seconds, instead of describing past experience.','Si preguntan "¿te manejas en Rise?", dices "sí" y muestras algo en diez segundos, en vez de describir experiencia pasada.'),
+          accept:[T('One Rise lesson with a content block, a knowledge-check and a labeled image/callout.','Una lección Rise con un bloque de contenido, un knowledge-check y una imagen etiquetada/callout.'),T('It is published or exported.','Está publicada o exportada.'),T('I can pull it up live on a screen-share (link pasted below, if any).','Puedo abrirla en vivo en un screen-share (enlace pegado abajo, si hay).')] },
+        { jd:T('Role-play / simulation design','Diseño de role-play / simulación'), name:T('The branching troubleshooting scenario','El escenario ramificado de troubleshooting'), time:'35 min', tools:['Plain doc or simple flowchart'],
+          task:T('<p>Design a branching troubleshooting scenario: an IT admin gets an alert and must choose between 3 first actions. Map what happens down each branch for two more decision points. You\'re not building it in Storyline — you\'re designing the <strong>decision logic</strong> a developer (or you, later) would build.</p>','<p>Diseña un escenario ramificado de troubleshooting: un admin de TI recibe una alerta y elige entre 3 primeras acciones. Mapea qué pasa por cada rama en dos puntos de decisión más. No lo construyes en Storyline — diseñas la <strong>lógica de decisión</strong> que un desarrollador (o tú, luego) construiría.</p>'),
+          deliverable:T('A simple branching map (boxes and arrows) with at least 3 decision points and their consequences, including one "wrong path" that teaches something on failure.','Un mapa ramificado simple (cajas y flechas) con al menos 3 puntos de decisión y sus consecuencias, incluyendo una "ruta incorrecta" que enseñe algo al fallar.'),
+          interview:T('Exactly the design thinking a Storyline build requires — and it proves you can design simulation logic before you\'re fully fluent in the tool.','Justo el pensamiento de diseño que exige un build en Storyline — y prueba que puedes diseñar la lógica de simulación antes de dominar la herramienta.'),
+          accept:[T('A branching map with ≥3 decision points is drawn.','Se dibuja un mapa ramificado con ≥3 puntos de decisión.'),T('Consequences are mapped down each branch.','Las consecuencias se mapean por cada rama.'),T('One wrong path teaches something on failure (not just "wrong, try again").','Una ruta incorrecta enseña algo al fallar (no solo "mal, inténtalo de nuevo").')] }
+      ]},
+    { num:'03', title:T('Continuous improvement & product alignment','Mejora continua y alineación con producto'),
+      jdQuote:T('"Maintain and update training content in line with product evolution… Test and validate learning materials… Proactively contribute ideas for new learning formats, tools, and methodologies."','"Mantén y actualiza el contenido de formación conforme evoluciona el producto… Prueba y valida los materiales… Aporta proactivamente ideas de nuevos formatos, herramientas y metodologías."'),
+      projects:[
+        { jd:T('Maintain content as product evolves','Mantener el contenido conforme evoluciona el producto'), name:T('The update-history memo','El memo de historial de actualizaciones'), time:'25 min', tools:['Plain doc'],
+          task:T('<p>Imagine your Project 1 feature just got a UI update — one button moved, one new option added. Write the <strong>update memo</strong> you\'d send: what changed in the product, exactly which lessons/screenshots/scripts need updating, and your proposed priority order if you can\'t update everything today.</p>','<p>Imagina que tu función del Proyecto 1 acaba de recibir una actualización de UI — un botón se movió, se añadió una opción. Escribe el <strong>memo de actualización</strong> que enviarías: qué cambió en el producto, exactamente qué lecciones/capturas/guiones hay que actualizar, y tu orden de prioridad propuesto si no puedes actualizarlo todo hoy.</p>'),
+          deliverable:T('A short, real-sounding update memo: what changed, what needs fixing, priority order, estimated time per fix.','Un memo de actualización breve y creíble: qué cambió, qué hay que arreglar, orden de prioridad, tiempo estimado por arreglo.'),
+          interview:T('Shows you think about content as a living system with a maintenance cost — what separates a junior ID from someone ready to own a content library.','Muestra que piensas el contenido como un sistema vivo con coste de mantenimiento — lo que separa a un ID junior de alguien listo para gestionar una biblioteca de contenido.'),
+          accept:[T('The memo states what changed in the product.','El memo enuncia qué cambió en el producto.'),T('It names exactly which lessons/assets need updating.','Nombra exactamente qué lecciones/assets hay que actualizar.'),T('It gives a priority order and a time estimate per fix.','Da un orden de prioridad y un tiempo estimado por arreglo.')] },
+        { jd:T('Proactively contribute new format ideas','Aportar proactivamente ideas de formato'), name:T('One specific, unsolicited improvement','Una mejora concreta no solicitada'), time:'30 min', tools:['learn.nexthink.com (real account)','Plain doc'],
+          task:T('<p>Register at <code>learn.nexthink.com</code> and complete one short course. Write a one-page proposal for <strong>one specific improvement</strong> — not "make it more engaging" but something concrete: a missing knowledge check, a format mismatch, a certification gap, a better sequencing. Include why it matters and a rough effort estimate.</p>','<p>Regístrate en <code>learn.nexthink.com</code> y completa un curso corto. Escribe una propuesta de una página para <strong>una mejora concreta</strong> — no "hazlo más atractivo" sino algo concreto: un knowledge check que falta, un formato mal elegido, un hueco de certificación, una mejor secuenciación. Incluye por qué importa y una estimación de esfuerzo.</p>'),
+          deliverable:T('A one-page, specific, evidence-based improvement proposal based on a real course you completed.','Una propuesta de mejora de una página, concreta y basada en evidencia, sobre un curso real que completaste.'),
+          interview:T('Your single highest-leverage interview move. Most candidates never do this.','Tu jugada de mayor palanca en la entrevista. La mayoría de candidatos nunca lo hace.'),
+          accept:[T('The proposal is based on a real course I actually completed.','La propuesta se basa en un curso real que de verdad completé.'),T('It names one specific, concrete improvement — not "make it more engaging".','Nombra una mejora concreta y específica — no "hazlo más atractivo".'),T('It explains why it matters and gives a rough effort estimate.','Explica por qué importa y da una estimación de esfuerzo.')] }
+      ]},
+    { num:'04', title:T('Collaboration & stakeholder partnership','Colaboración y relación con stakeholders'),
+      jdQuote:T('"Build strong working relationships across Product, Technical Services… Act as a trusted learning partner, influencing stakeholders through clear communication, strong design rationale, and reliable delivery."','"Construye relaciones de trabajo sólidas con Producto, Servicios Técnicos… Actúa como un socio de aprendizaje de confianza, influyendo en los stakeholders con comunicación clara, un rationale de diseño sólido y una entrega fiable."'),
+      projects:[
+        { jd:T('Influence stakeholders with design rationale','Influir en stakeholders con rationale de diseño'), name:T('The one-pager that wins the argument','El one-pager que gana el argumento'), time:'30 min', tools:['Plain doc'],
+          task:T('<p>Write a one-page rationale memo as if a Product Manager pushed back on a design choice (e.g. "why does this need a live session, just put it all in Rise"). Defend your choice in writing: the trade-off you considered, the risk of doing it their way, and the compromise you\'d offer if they still disagree.</p>','<p>Escribe un memo de rationale de una página como si un Product Manager rebatiera una decisión de diseño (p. ej. "¿por qué necesita sesión en vivo, mételo todo en Rise?"). Defiende tu decisión por escrito: el trade-off que consideraste, el riesgo de hacerlo a su manera y el compromiso que ofrecerías si sigue sin estar de acuerdo.</p>'),
+          deliverable:T('A one-page rationale memo with a real compromise position, not just a defense of your original idea.','Un memo de rationale de una página con una posición de compromiso real, no solo una defensa de tu idea original.'),
+          interview:T('Answers "tell us about a time you influenced a stakeholder" with a rehearsed, specific written argument you can paraphrase under pressure.','Responde "cuéntanos una vez que influiste en un stakeholder" con un argumento escrito, ensayado y específico que puedes parafrasear bajo presión.'),
+          accept:[T('The memo states the design choice and the PM\'s pushback.','El memo enuncia la decisión de diseño y la objeción del PM.'),T('It names the trade-off considered and the risk of doing it their way.','Nombra el trade-off considerado y el riesgo de hacerlo a su manera.'),T('It offers a real compromise position, not just a defense.','Ofrece una posición de compromiso real, no solo una defensa.')] },
+        { jd:T('Reliable delivery across multiple projects','Entrega fiable en varios proyectos'), name:T('The realistic project tracker','El tracker de proyectos realista'), time:'20 min', tools:['Spreadsheet or plain doc'],
+          task:T('<p>Build a simple tracker for the 3-4 mini-projects you\'ll bring to the interview: status, blocker (if any), and "what I\'d need from a PM/SME to finish this." Less about PM theory, more about proving you think in dependencies, not just deliverables.</p>','<p>Construye un tracker simple para los 3-4 miniproyectos que llevarás a la entrevista: estado, bloqueador (si hay) y "qué necesitaría de un PM/SME para terminar esto". Menos teoría de gestión, más prueba de que piensas en dependencias, no solo en entregables.</p>'),
+          deliverable:T('A simple tracker table covering your real, in-progress mini-projects from this guide.','Una tabla tracker simple que cubra tus miniproyectos reales en curso de esta guía.'),
+          interview:T('If asked about managing multiple projects and deadlines, you describe this exact tracker as a real habit, not a hypothetical methodology.','Si preguntan por gestionar varios proyectos y plazos, describes este tracker exacto como un hábito real, no una metodología hipotética.'),
+          accept:[T('The tracker covers my real, in-progress mini-projects from this guide.','El tracker cubre mis miniproyectos reales en curso de esta guía.'),T('Each row has a status and a blocker (if any).','Cada fila tiene un estado y un bloqueador (si hay).'),T('Each row names what I\'d need from a PM/SME to finish.','Cada fila nombra qué necesitaría de un PM/SME para terminar.')] }
+      ]},
+    { num:'05', title:T('AI & automation','IA y automatización'),
+      jdQuote:T('"High proficiency using AI tools for content creation, rewriting, and scenario generation. Ability to design effective prompts and AI-assisted workflows. Experience using AI automations to accelerate content production."','"Alta competencia usando herramientas de IA para creación de contenido, reescritura y generación de escenarios. Capacidad de diseñar prompts eficaces y flujos asistidos por IA. Experiencia usando automatizaciones de IA para acelerar la producción."'),
+      projects:[
+        { jd:T('AI-assisted content creation & rewriting','Creación y reescritura de contenido asistida por IA'), name:T('The documented prompt workflow','El workflow de prompt documentado'), time:'30 min', tools:['Claude, ChatGPT, or any LLM','Plain doc'],
+          task:T('<p>Take the dense paragraph from Project 3. This time, do it with AI assistance — but document the workflow: your first prompt, what was wrong with the first output, your refinement prompt, and the final result. The deliverable is the <strong>process</strong>, not just the output.</p>','<p>Toma el párrafo denso del Proyecto 3. Esta vez hazlo con ayuda de IA — pero documenta el workflow: tu primer prompt, qué estaba mal en la primera salida, tu prompt de refinamiento y el resultado final. El deliverable es el <strong>proceso</strong>, no solo la salida.</p>'),
+          deliverable:T('A workflow log: Prompt 1 → Output 1 (flaw) → Prompt 2 (refinement) → Final, with one sentence on what you, the human, changed that the AI didn\'t get right.','Un log del workflow: Prompt 1 → Salida 1 (fallo) → Prompt 2 (refinamiento) → Final, con una frase sobre qué cambiaste tú, el humano, que la IA no acertó.'),
+          interview:T('The proof for "I treat AI output like a junior writer\'s draft — it needs pedagogical review." Bring the receipts.','La prueba de "trato la salida de IA como el borrador de un redactor junior — necesita revisión pedagógica." Lleva los recibos.'),
+          accept:[T('The log shows Prompt 1 → Output 1 (with its flaw) → Prompt 2 → Final.','El log muestra Prompt 1 → Salida 1 (con su fallo) → Prompt 2 → Final.'),T('The flaw in the first output is identified.','Se identifica el fallo de la primera salida.'),T('One sentence states what I (the human) changed that the AI got wrong.','Una frase enuncia qué cambié yo (el humano) que la IA no acertó.')] },
+        { jd:T('AI for scenario generation','IA para generación de escenarios'), name:T('Generate 3 scenario variants, pick the best','Genera 3 variantes de escenario, elige la mejor'), time:'25 min', tools:['Claude, ChatGPT, or any LLM'],
+          task:T('<p>Ask an AI tool to generate 3 different "wrong first action" branches for the troubleshooting scenario in Project 6. Evaluate all 3 against one standard: does this wrong path teach something real, or is it just "wrong for the sake of being wrong"? Pick the best — or none — and say why.</p>','<p>Pide a una IA que genere 3 ramas distintas de "primera acción incorrecta" para el escenario del Proyecto 6. Evalúa las 3 contra un estándar: ¿esta ruta incorrecta enseña algo real, o es solo "incorrecta por serlo"? Elige la mejor — o ninguna — y di por qué.</p>'),
+          deliverable:T('3 AI-generated scenario branches + your one-paragraph editorial judgment on which one (if any) is good enough, and why the others fail.','3 ramas de escenario generadas por IA + tu juicio editorial de un párrafo sobre cuál (si alguna) sirve, y por qué fallan las otras.'),
+          interview:T('Demonstrates "design effective prompts and AI-assisted workflows" AND that you don\'t accept AI output uncritically.','Demuestra "diseñar prompts eficaces y flujos asistidos por IA" Y que no aceptas la salida de IA sin criterio.'),
+          accept:[T('3 AI-generated wrong-path branches are shown.','Se muestran 3 ramas de ruta incorrecta generadas por IA.'),T('Each is judged against "teaches something real" vs "wrong for its own sake".','Cada una se juzga contra "enseña algo real" vs "incorrecta por serlo".'),T('I picked the best (or none) and said why the others fail.','Elegí la mejor (o ninguna) y dije por qué fallan las otras.')] }
+      ]}
+  ];
+
+  var PROJECTS=[]; GROUPS.forEach(function(g,gi){ g.projects.forEach(function(p,pi){ p._id='g'+gi+'p'+pi; p._group=g; PROJECTS.push(p); }); });
+  document.getElementById('ptotal').textContent=PROJECTS.length;
+
+  var PKEY='handson:v2';
+  var store={ done:{}, checks:{}, urls:{} };
+  try{ var raw=localStorage.getItem(PKEY); if(raw) store=Object.assign(store, JSON.parse(raw)); }catch(e){}
+  function save(){ try{ localStorage.setItem(PKEY, JSON.stringify(store)); }catch(e){} }
+  function validUrl(u){ if(!u) return false; u=u.trim(); return /^https?:\/\/[^\s.]+\.[^\s]{2,}/i.test(u); }
+  function isDone(id){ return !!store.done[id]; }
+  function accepted(p){ var all=true; p.accept.forEach(function(_,ai){ if(!(store.checks[p._id]&&store.checks[p._id][ai])) all=false; }); return all; }
+
+  var sprint=document.getElementById('sprint');
+  function render(){
+    sprint.innerHTML='';
+    GROUPS.forEach(function(g){
+      var gh=document.createElement('div'); gh.className='grouphead';
+      gh.innerHTML='<div class="gnum">'+g.num+'</div><h3>'+twin(g.title)+'</h3><div class="jdquote">'+twin(g.jdQuote)+'</div>';
+      sprint.appendChild(gh);
+      var wrap=document.createElement('div'); wrap.className='sprint'; wrap.style.padding='0';
+      g.projects.forEach(function(p){ wrap.appendChild(buildCard(p)); });
+      sprint.appendChild(wrap);
+    });
+    updateProgress();
+  }
+
+  function buildCard(p){
+    var done=isDone(p._id);
+    var card=document.createElement('div'); card.className='mod'+(done?' done':''); card.setAttribute('data-open','false');
+    var head=document.createElement('button'); head.type='button'; head.className='mod-head'; head.setAttribute('aria-expanded','false');
+    head.innerHTML='<span class="mod-num" aria-hidden="true">'+(done?'✓':'')+'</span>'+
+      '<span class="mod-main"><span class="mod-jd">'+twin(p.jd)+'</span><span class="mod-name">'+twin(p.name)+'</span>'+
+      '<span class="mod-tagline">'+p.time+' · '+p.tools.join(' · ')+'</span>'+
+      '<span class="mod-tags">'+(done?'<span class="tag shipped">'+twin(T('Accepted ✓','Aceptado ✓'))+'</span>':'')+'</span></span>'+
+      '<span class="mod-chev" aria-hidden="true">▾</span>';
+    var panel=document.createElement('div'); panel.className='mod-panel';
+    var task=document.createElement('div'); task.className='blk'; task.innerHTML='<div class="blk-label">'+twin(T('The task','La tarea'))+'</div><div class="task-body">'+twin(p.task)+'</div>'; panel.appendChild(task);
+    var dv=document.createElement('div'); dv.className='blk'; dv.innerHTML='<div class="blk-label">'+twin(T('Deliverable','Deliverable'))+'</div><div class="deliv">'+twin(p.deliverable)+'</div>'; panel.appendChild(dv);
+    var tp=document.createElement('div'); tp.className='blk'; tp.innerHTML='<div class="blk-label">'+twin(T('Why it matters in the interview','Por qué importa en la entrevista'))+'</div><div class="tip">'+twin(p.interview)+'</div>'; panel.appendChild(tp);
+    var acc=document.createElement('div'); acc.className='blk accept';
+    acc.innerHTML='<div class="blk-label">'+twin(T('Acceptance checklist — tick each to accept the artifact','Checklist de aceptación — marca cada criterio para aceptar el artefacto'))+'</div>';
+    p.accept.forEach(function(cr,ai){
+      var row=document.createElement('label'); row.className='step';
+      var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!(store.checks[p._id]&&store.checks[p._id][ai]);
+      cb.addEventListener('change',function(){ store.checks[p._id]=store.checks[p._id]||{}; store.checks[p._id][ai]=cb.checked; save(); sync(p,panel); });
+      var sp=document.createElement('span'); sp.className='step-text'; sp.innerHTML=twin(cr);
+      row.appendChild(cb); row.appendChild(sp); acc.appendChild(row);
+    });
+    panel.appendChild(acc);
+    var gate=document.createElement('div'); gate.className='gate-block';
+    gate.innerHTML='<div class="field-hint">'+twin(T('Shareable link (optional — paste it if this artifact has one)','Enlace compartible (opcional — pégalo si este artefacto lo tiene)'))+'</div>';
+    var row=document.createElement('div'); row.className='url-row';
+    var inp=document.createElement('input'); inp.type='url'; inp.className='url-input'; inp.placeholder='https://…'; inp.setAttribute('aria-label','Shareable artifact link'); inp.value=store.urls[p._id]||'';
+    var btn=document.createElement('button'); btn.type='button'; btn.className='complete-btn'; btn.setAttribute('data-complete',''); btn.innerHTML=twin(T('Mark artifact accepted','Marcar artefacto como aceptado'));
+    inp.addEventListener('input',function(){ store.urls[p._id]=inp.value; save(); });
+    btn.addEventListener('click',function(){ if(!accepted(p)) return; store.done[p._id]=true; save(); render(); });
+    row.appendChild(inp); row.appendChild(btn); gate.appendChild(row);
+    var msg=document.createElement('div'); msg.className='gate-msg'; msg.setAttribute('data-gatemsg',''); gate.appendChild(msg);
+    panel.appendChild(gate);
+    head.addEventListener('click',function(){ var open=card.getAttribute('data-open')==='true'; card.setAttribute('data-open',open?'false':'true'); head.setAttribute('aria-expanded',open?'false':'true'); });
+    card.appendChild(head); card.appendChild(panel);
+    setTimeout(function(){ sync(p,panel); },0);
+    return card;
+  }
+
+  function sync(p,panel){
+    var gate=panel.querySelector('.gate-block'); var btn=gate.querySelector('[data-complete]'); var msg=gate.querySelector('[data-gatemsg]');
+    var ok=accepted(p); btn.classList.toggle('ready',ok); gate.classList.toggle('ok',ok);
+    if(isDone(p._id)){ msg.className='gate-msg ok'; msg.innerHTML=twin(T('Accepted. Added to your portfolio index.','Aceptado. Añadido a tu índice de portafolio.')); }
+    else if(ok){ msg.className='gate-msg ok'; msg.innerHTML=twin(T('Ready — accept it.','Listo — acéptalo.')); }
+    else { msg.className='gate-msg'; msg.innerHTML=twin(T('Tick every acceptance criterion to accept this artifact.','Marca cada criterio de aceptación para aceptar este artefacto.')); }
+    updateProgress();
+  }
+
+  function updateProgress(){
+    var n=PROJECTS.filter(function(p){ return isDone(p._id); }).length;
+    document.getElementById('pcount').textContent=n;
+    document.getElementById('pfill').style.width=(n/PROJECTS.length*100)+'%';
+    var exp=document.getElementById('exportBtn'); if(exp) exp.disabled = n===0;
+    var pane=document.getElementById('pfPanel'); if(pane) pane.classList.toggle('full', n===PROJECTS.length);
+  }
+
+  document.getElementById('exportBtn').addEventListener('click',function(){
+    var idx={ artifact:'handson-portfolio-index', generated:new Date().toISOString(),
+      projects:PROJECTS.map(function(p){ return { group:p._group.title.en, name:p.name.en, jobLine:p.jd.en, accepted:isDone(p._id), shareableLink:store.urls[p._id]||null }; }),
+      accepted:PROJECTS.filter(function(p){return isDone(p._id);}).length+'/'+PROJECTS.length };
+    var blob=new Blob([JSON.stringify(idx,null,2)],{type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='handson-portfolio-index.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){ store={ done:{}, checks:{}, urls:{} }; save(); render(); });
+
+  render();
+})();
+</script>
 </body>
 </html>
