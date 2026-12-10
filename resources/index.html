@@ -155,8 +155,8 @@ footer{padding:24px 0 calc(32px + env(safe-area-inset-bottom,0px));border-top:1p
     <span class="lang-es">WCAG 2.2 AA — Guía de Auditoría</span>
   </span>
   <div class="nav-controls">
-    <button id="lang-btn" class="ctrl-btn" type="button" aria-label="Cambiar a español">ES</button>
-    <button id="theme-btn" class="ctrl-btn" type="button" aria-label="Currently dark. Click to switch to light.">Light</button>
+    <button id="lang-btn" class="ctrl-btn" type="button">ES</button>
+    <button id="theme-btn" class="ctrl-btn" type="button">Light</button>
   </div>
 </div>
 </nav>
@@ -445,8 +445,10 @@ footer{padding:24px 0 calc(32px + env(safe-area-inset-bottom,0px));border-top:1p
     root.setAttribute('lang', lang);
     var btn = document.getElementById('lang-btn');
     if(btn){
-      btn.textContent = lang === 'en' ? 'ES' : 'EN';
-      btn.setAttribute('aria-label', lang === 'en' ? 'Cambiar a español' : 'Switch to English');
+      var langVis = lang === 'en' ? 'ES' : 'EN';
+      btn.textContent = langVis;
+      /* Accessible name must contain the visible text (WCAG 2.5.3 Label in Name). */
+      btn.setAttribute('aria-label', langVis + ' — ' + (lang === 'en' ? 'Cambiar a español' : 'Switch to English'));
     }
     try { localStorage.setItem('oi-lang', lang); } catch(e){}
   }
@@ -476,8 +478,10 @@ footer{padding:24px 0 calc(32px + env(safe-area-inset-bottom,0px));border-top:1p
     if(t === 'system'){ root.removeAttribute('data-theme'); }
     else { root.setAttribute('data-theme', t); }
     var nextIdx = (cycle.indexOf(t) + 1) % cycle.length;
-    btn.textContent = labels[cycle[nextIdx]];
-    btn.setAttribute('aria-label', ariaLabels[t]);
+    var nextLabel = labels[cycle[nextIdx]];
+    btn.textContent = nextLabel;
+    /* Prefix with the visible text so the accessible name contains it (WCAG 2.5.3). */
+    btn.setAttribute('aria-label', nextLabel + ' — ' + ariaLabels[t]);
     try { localStorage.setItem('oi-theme', t); } catch(e){}
     current = t;
   }

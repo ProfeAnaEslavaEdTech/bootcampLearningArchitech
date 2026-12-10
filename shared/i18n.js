@@ -36,7 +36,14 @@
     });
 
     var btn = document.getElementById('oi-lang-btn');
-    if (btn) btn.textContent = l === 'en' ? 'ES' : 'EN';
+    if (btn) {
+      var lblText = l === 'en' ? 'ES' : 'EN';
+      btn.textContent = lblText;
+      /* Accessible name must contain the visible text (WCAG 2.5.3 Label in Name). */
+      btn.setAttribute('aria-label', lblText + ' · ' +
+        (l === 'en' ? 'Switch to Spanish / Cambiar a español'
+                    : 'Switch to English / Cambiar a inglés'));
+    }
   }
 
   window.setLang = applyLang;
@@ -47,8 +54,9 @@
       var langBtn = document.createElement('button');
       langBtn.id = 'oi-lang-btn';
       langBtn.className = 'oi-ctrl-btn';
-      langBtn.setAttribute('aria-label', 'Cambiar idioma / Switch language');
       langBtn.textContent = lang === 'en' ? 'ES' : 'EN';
+      /* aria-label is set in applyLang() so the accessible name always contains
+         the visible ES/EN text (WCAG 2.5.3 Label in Name). */
       langBtn.addEventListener('click', function () {
         applyLang(lang === 'en' ? 'es' : 'en');
       });

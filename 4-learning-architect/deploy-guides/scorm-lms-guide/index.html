@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SCORM → LMS Deploy Guide</title>
@@ -409,7 +411,7 @@ section.phase { margin-bottom: 1rem; }
   <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-back-btn" aria-label="Back to index">←</a>
   <span class="oi-site-title" data-i18n="site-title">Bootcamp · ProfeAnaEslavaEdTech</span>
   <div class="oi-ctrl-row">
-    <button id="oi-theme-btn" class="oi-ctrl-btn" onclick="(function(){var d=document.documentElement,t=d.getAttribute('data-theme');d.setAttribute('data-theme',t==='dark'?'light':t==='light'?'':t===''?'dark':'dark');localStorage.setItem('oi-theme',d.getAttribute('data-theme')||'');})()" aria-label="Toggle theme">◑</button>
+    <button id="oi-theme-btn" class="oi-ctrl-btn" onclick="(function(){var d=document.documentElement,t=d.getAttribute('data-theme');d.setAttribute('data-theme',t==='dark'?'light':t==='light'?'':t===''?'dark':'dark');localStorage.setItem('oi-theme',d.getAttribute('data-theme')||'');})()" aria-label="Colour theme"><span aria-hidden="true">◑</span></button>
   </div>
 </header>
 
@@ -586,7 +588,7 @@ section.phase { margin-bottom: 1rem; }
           <div class="mock-section-title">Destination</div>
           <div class="mock-row"><span class="mock-badge badge-blue">Moodle - My School ✓</span></div>
           <div class="mock-row" style="margin-top:.4rem;">
-            <input type="checkbox" checked disabled style="margin-right:.35rem;accent-color:#3B5BD6;">
+            <input type="checkbox" checked disabled aria-label="Hash all PII data in this dispatch" style="margin-right:.35rem;accent-color:#3B5BD6;">
             <span style="font-size:.75rem;color:var(--mock-muted);">Hash all PII data in this dispatch</span>
           </div>
           <div class="mock-btn" style="margin-top:.5rem;">Create</div>
@@ -1033,3 +1035,4 @@ window.PAGE_I18N = {
   }
 };
 </script>
+</html>
