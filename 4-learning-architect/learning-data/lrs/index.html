@@ -2,179 +2,194 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>LRS Architecture — B2C + B2B Hybrid Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LRS Architecture — B2C + B2B Hybrid — Ana Eslava Bootcamp</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../../shared/oi.css">
-<style>
-  :root{
-    --navy:#1A3A5C; --blue:#1D6FA4; --ink:#1D2433; --mist:#EEF4FB;
-    --paper:#FFFFFF; --gold:#C9A227; --ok:#2E7D4F; --no:#B3403A;
-    --line:#D6DCE8; --cyan:#0E7490; --cyan-soft:#E0F7FA;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{font-size:16px;}
-  body{
-    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
-    background:var(--mist);color:var(--ink);line-height:1.55;
-    min-height:100vh;display:flex;flex-direction:column;
-  }
-  .mono{font-family:'Consolas','SF Mono',Menlo,monospace;}
-  .display{font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;}
-
-  /* Header / progress rail */
-  header{
-    background:var(--navy);color:#fff;padding-top:14px;padding-bottom:18px;
-  padding-left:max(20px,env(safe-area-inset-left,0px));
-  padding-right:max(20px,env(safe-area-inset-right,0px));
-    position:sticky;top:0;z-index:10;
-  }
-  .head-row{display:flex;justify-content:space-between;align-items:baseline;max-width:800px;margin:0 auto 10px;}
-  .head-row h1{font-size:1rem;font-weight:600;letter-spacing:.02em;}
-  .xp{font-size:.85rem;color:var(--gold);font-weight:700;}
-  .rail{max-width:800px;margin:0 auto;display:flex;gap:4px;align-items:center;}
-  .rail .seg{flex:1;height:6px;background:rgba(255,255,255,.18);border-radius:3px;transition:background .4s;}
-  .rail .seg.done{background:var(--gold);}
-  .rail-labels{max-width:800px;margin:4px auto 0;display:flex;justify-content:space-between;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.7);}
-  .rail-labels span.now{color:var(--gold);font-weight:700;}
-
-  main{flex:1;width:100%;max-width:800px;margin:0 auto;padding:26px 20px 120px;}
-  .step{display:none;animation:rise .35s ease;}
-  .step.active{display:block;}
-  @keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-  @media(prefers-reduced-motion:reduce){.step{animation:none;}.rail .seg{transition:none;}}
-
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:26px 28px;margin-bottom:18px;}
-  .eyebrow{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:8px;}
-  h2{font-size:1.55rem;color:var(--navy);margin-bottom:14px;line-height:1.2;}
-  h3{font-size:1rem;color:var(--navy);margin:18px 0 6px;font-weight:700;}
-  p{margin-bottom:12px;}
-  ul,ol{margin:0 0 12px 20px;}
-  li{margin-bottom:6px;}
-  strong{color:var(--navy);}
-
-  .anchor{border-left:4px solid var(--gold);background:#FBF7EA;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:.94rem;}
-  .anchor b{color:var(--navy);}
-
-  .alert{border-left:4px solid var(--cyan);background:var(--cyan-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:.94rem;}
-
-  table{width:100%;border-collapse:collapse;font-size:.84rem;margin:12px 0;overflow-x:auto;display:block;}
-  th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600;}
-  td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;}
-  tr:nth-child(even) td{background:var(--mist);}
-
-  /* Code blocks */
-  pre{background:#0D1F2D;color:#C9D1D9;border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:.82rem;line-height:1.55;margin:14px 0;}
-  pre .c{color:#8B949E;} /* comment */
-  pre .k{color:#FF7B72;} /* keyword */
-  pre .s{color:#A5D6FF;} /* string */
-  pre .n{color:#79C0FF;} /* field name */
-  pre .v{color:#FFA657;} /* value/var */
-
-  /* ASCII diagram */
-  .diagram{background:#0D1F2D;color:#79C0FF;border-radius:8px;padding:16px 18px;font-size:.78rem;line-height:1.7;overflow-x:auto;margin:14px 0;white-space:pre;}
-
-  /* Quiz */
-  .quiz{border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0;background:#FAFBFE;}
-  .quiz .qq{font-weight:600;color:var(--navy);margin-bottom:10px;}
-  .opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);
-    border-radius:8px;padding:10px 14px;margin-bottom:8px;font:inherit;cursor:pointer;transition:border-color .15s;}
-  .opt:hover{border-color:var(--blue);}
-  .opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
-  .opt.right{border-color:var(--ok);background:#EAF4EE;font-weight:600;}
-  .opt.wrong{border-color:var(--no);background:#F9ECEB;}
-  .opt:disabled{cursor:default;opacity:.92;}
-  .fb{font-size:.9rem;margin-top:6px;display:none;}
-  .fb.show{display:block;}
-  .fb.good{color:var(--ok);font-weight:600;}
-  .fb.bad{color:var(--no);}
-  .fb .why{color:var(--ink);font-weight:400;display:block;margin-top:2px;}
-
-  details{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0;background:#fff;}
-  summary{cursor:pointer;font-weight:600;color:var(--blue);}
-  details[open]{background:#FAFBFE;}
-
-  /* Scenario cards */
-  .scenario{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
-  @media(max-width:600px){.scenario{grid-template-columns:1fr;}}
-  .sc-card{border-radius:10px;padding:18px;border:1.5px solid var(--line);}
-  .sc-card.b2c{background:#E8F5E9;border-color:#4CAF50;}
-  .sc-card.b2b{background:#E3F2FD;border-color:var(--blue);}
-  .sc-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;}
-  .sc-card.b2c .sc-label{color:#2E7D32;}
-  .sc-card.b2b .sc-label{color:var(--navy);}
-
-  /* Footer nav */
-  nav{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);padding:12px 20px;}
-  .nav-inner{max-width:800px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;}
-  .btn{font:inherit;font-weight:600;border-radius:8px;padding:11px 22px;cursor:pointer;border:1.5px solid var(--navy);}
-  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
-  .btn.primary{background:var(--navy);color:#fff;}
-  .btn.primary:hover{background:var(--blue);border-color:var(--blue);}
-  .btn.ghost{background:#fff;color:var(--navy);}
-  .btn.ghost:hover{background:var(--mist);}
-  .btn[disabled]{opacity:.35;cursor:not-allowed;}
-  .stepcount{font-size:.8rem;color:#66707F;}
-
-  .big-level{font-size:2.2rem;color:var(--navy);margin:6px 0;}
-  .score-line{font-size:1.05rem;margin-bottom:10px;}
-  .gold{color:var(--gold);font-weight:700;}
-</style>
-<style>/* OI token remap — applied after local tokens */
-:root{
-  --navy:var(--oi-primary-deep);
-  --blue:var(--oi-primary);
-  --ink:var(--oi-ink);
-  --mist:var(--oi-surface2);
-  --paper:var(--oi-surface);
-  --gold:var(--oi-accent);
-  --ok:var(--oi-berry);
-  --no:var(--oi-muted);
-  --line:var(--oi-line);
-  --cyan:var(--oi-primary);
-  --cyan-soft:var(--oi-surface2);
-}
-</style>
 <script src="../../../shared/i18n.js" defer></script>
+<style>
+:root {
+  --ink: #1C1E2E; --canvas: #F7F8FC; --surface: #FFFFFF; --surface-alt: #F0F2FA;
+  --line: #E6E8F2; --muted: #5B5F77; --primary: #3B5BD6; --primary-deep: #22307C;
+  --accent: #E8A33D; --accent-text: #9A5B00; --amber-bg: #FBF4E4;
+  --success: #0A7E5B; --success-soft: #E6FAF4; --success-ink: #0A7E5B; --focus-ring: #3B5BD6;
+  --font-display: 'Fraunces', Georgia, serif; --font-body: 'Inter', system-ui, sans-serif; --font-mono: 'IBM Plex Mono', monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark; --ink:#EEF0F8; --canvas:#0F1120; --surface:#171A2B; --surface-alt:#1E2238;
+  --line:#2A2D44; --muted:#A6ADC8; --primary:#9DB2FF; --primary-deep:#B9C8F6; --accent:#EEC272;
+  --accent-text:#EEC272; --amber-bg:rgba(238,194,114,0.14); --success:#34C98C; --success-soft:rgba(52,201,140,0.12); --success-ink:#5FE0AE; --focus-ring:#9DB2FF;
+}}
+:root[data-theme="dark"] {
+  color-scheme: dark; --ink:#EEF0F8; --canvas:#0F1120; --surface:#171A2B; --surface-alt:#1E2238;
+  --line:#2A2D44; --muted:#A6ADC8; --primary:#9DB2FF; --primary-deep:#B9C8F6; --accent:#EEC272;
+  --accent-text:#EEC272; --amber-bg:rgba(238,194,114,0.14); --success:#34C98C; --success-soft:rgba(52,201,140,0.12); --success-ink:#5FE0AE; --focus-ring:#9DB2FF;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--canvas); }
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+a { color: var(--primary); }
+code { font-family: var(--font-mono); font-size: 0.875em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; }
+ul, ol { padding-left: 20px; } li { line-height: 1.65; margin-bottom: 6px; }
+p { line-height: 1.65; margin-bottom: 10px; } p:last-child { margin-bottom: 0; }
+
+.lesson-hero { background:#22307C; color:#fff; padding:40px max(32px,env(safe-area-inset-left,0px)) 48px; padding-right:max(32px,env(safe-area-inset-right,0px)); }
+.hero-breadcrumb { display:inline-block; color:rgba(255,255,255,0.82); text-decoration:none; font-size:0.85rem; margin-bottom:20px; }
+.hero-breadcrumb:hover { color:#fff; }
+.hero-kicker { display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#F3C06B; margin-bottom:14px; }
+.lesson-hero h1 { font-family:var(--font-display); font-size:clamp(28px,4.5vw,46px); font-weight:700; color:#fff; line-height:1.1; letter-spacing:-0.025em; text-wrap:balance; margin-bottom:16px; max-width:680px; }
+.lesson-hero h1 em { font-style:italic; color:#F3C06B; }
+.hero-desc { font-size:17px; color:rgba(255,255,255,0.88); line-height:1.7; max-width:620px; margin-bottom:28px; }
+.meta-row { display:flex; gap:10px; flex-wrap:wrap; }
+.meta-pill { font-size:12px; font-weight:500; color:#fff; background:rgba(255,255,255,0.16); border-radius:20px; padding:4px 12px; }
+
+.progress-bar { position:sticky; top:0; z-index:30; background:var(--surface); border-bottom:1px solid var(--line); padding:10px max(16px,env(safe-area-inset-left,0px)); display:flex; align-items:center; gap:14px; }
+.progress-track { flex:1; height:8px; background:var(--surface-alt); border-radius:999px; overflow:hidden; border:1px solid var(--line); }
+.progress-fill { height:100%; width:0%; background:var(--primary); border-radius:999px; transition:width .35s ease; }
+.progress-label { font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap; }
+.progress-label b { color:var(--primary-deep); }
+
+.section { max-width:900px; margin:0 auto; padding:52px max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+.section + .section { border-top:1px solid var(--line); }
+.section-kicker { font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-text); margin-bottom:10px; }
+.section h2 { font-family:var(--font-display); font-size:clamp(22px,3vw,32px); font-weight:700; color:var(--primary-deep); letter-spacing:-0.02em; line-height:1.15; text-wrap:balance; margin-bottom:10px; }
+.section-sub { font-size:16px; color:var(--muted); line-height:1.7; max-width:620px; margin-bottom:0; }
+
+.card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:24px 26px; margin-top:22px; }
+.card h3 { font-family:var(--font-display); font-size:1.08rem; font-weight:600; color:var(--primary-deep); margin-bottom:10px; }
+.card h4 { font-weight:600; font-size:0.95rem; margin:16px 0 6px; color:var(--primary-deep); }
+:root[data-theme="dark"] .card h3, :root[data-theme="dark"] .card h4 { color:var(--primary); }
+.phase-label { display:inline-flex; align-items:center; gap:7px; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:6px; margin-bottom:14px; }
+.phase-label.teach { background:rgba(59,91,214,0.1); color:var(--primary); }
+.phase-label.doit  { background:var(--amber-bg); color:var(--accent-text); border:1px solid var(--accent); }
+
+.callout { border-left:3px solid var(--primary); padding:14px 16px; background:rgba(59,91,214,0.07); border-radius:0 8px 8px 0; margin:16px 0; font-size:14px; }
+.callout.success { border-color:var(--success); background:var(--success-soft); }
+.callout.amber { border-color:var(--accent); background:var(--amber-bg); }
+.callout strong { color:var(--primary-deep); font-weight:600; }
+:root[data-theme="dark"] .callout strong { color:var(--primary); }
+.callout.amber strong { color:var(--accent-text); }
+
+.code { font-family:var(--font-mono); font-size:12.5px; line-height:1.7; color:var(--ink); background:var(--surface-alt); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:14px 0; overflow-x:auto; white-space:pre; }
+.code .cm { color:var(--muted); }
+.code b { color:var(--primary-deep); font-weight:600; }
+:root[data-theme="dark"] .code b { color:var(--primary); }
+
+.vtable { width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px; }
+.vtable th { text-align:left; font-family:var(--font-mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); padding:8px 12px; border-bottom:1.5px solid var(--line); }
+.vtable td { padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.5; }
+.vtable code { font-size:0.95em; }
+
+/* B2C / B2B parallel cards */
+.split { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+@media (max-width:620px){ .split { grid-template-columns:1fr; } }
+.split-card { border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--surface-alt); }
+.split-card .sl { font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--primary); margin-bottom:8px; }
+:root[data-theme="dark"] .split-card .sl { color:var(--primary); }
+.split-card.b2b .sl { color:var(--accent-text); }
+.split-card ul { font-size:13px; margin:0; }
+
+/* practice engine */
+.practice { background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; padding:22px 24px; margin-top:22px; }
+.practice-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:4px; }
+.practice-status { font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:3px 10px; border-radius:999px; background:var(--surface-alt); color:var(--muted); white-space:nowrap; }
+.practice-status.done { background:var(--success-soft); color:var(--success-ink); }
+.practice-intro { font-size:14px; color:var(--muted); margin:6px 0 4px; }
+.q { padding:16px 0; border-top:1px solid var(--line); } .q:first-of-type { border-top:none; }
+.q-stem { font-size:14.5px; font-weight:600; color:var(--ink); margin-bottom:12px; }
+.q-stem code { font-weight:500; }
+.q-opts { display:grid; gap:8px; }
+.q-opt { display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left; font-family:inherit; font-size:14px; line-height:1.5; color:var(--ink); background:var(--surface); border:1.5px solid var(--line); border-radius:9px; padding:11px 14px; cursor:pointer; }
+.q-opt:hover:not(:disabled) { border-color:var(--primary); }
+.q-opt:disabled { cursor:default; }
+.q-opt .mk { flex-shrink:0; width:20px; height:20px; border-radius:50%; border:2px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; margin-top:1px; }
+.q-opt code { background:transparent; border:none; padding:0; font-size:0.92em; }
+.q-opt.correct { border-color:var(--success); background:var(--success-soft); }
+.q-opt.correct .mk { border-color:var(--success); background:var(--success); color:#fff; }
+.q-opt.wrong { border-color:var(--accent); background:var(--amber-bg); color:var(--accent-text); }
+.q-opt.wrong .mk { border-color:var(--accent); background:var(--accent); color:#1C1E2E; }
+.q-fb { margin-top:10px; font-size:13px; line-height:1.55; padding:10px 12px; border-radius:8px; display:none; }
+.q-fb.show { display:block; }
+.q-fb.ok { background:var(--success-soft); color:var(--ink); border-left:3px solid var(--success); }
+.q-fb.review { background:var(--amber-bg); color:var(--accent-text); border-left:3px solid var(--accent); }
+.q-fb .fbk { font-weight:700; }
+
+.gate { max-width:900px; margin:0 auto 10px; padding:0 max(16px,env(safe-area-inset-left,0px)); }
+.gate-panel { border:1.5px solid var(--line); border-radius:16px; padding:28px; background:var(--surface); }
+.gate-panel.open { border-color:var(--success); background:var(--success-soft); }
+.gate-h { font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--primary-deep); margin-bottom:6px; }
+:root[data-theme="dark"] .gate-h { color:var(--primary); }
+.gate-sub { font-size:14px; color:var(--muted); margin-bottom:18px; }
+.gate-checks { display:grid; gap:8px; margin-bottom:20px; }
+.gate-check { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--muted); }
+.gate-check .dot { width:22px; height:22px; border-radius:50%; border:2px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; flex-shrink:0; }
+.gate-check.on { color:var(--ink); } .gate-check.on .dot { border-color:var(--success); background:var(--success); color:#fff; }
+.gate-btn { display:inline-flex; align-items:center; gap:8px; font-family:inherit; font-size:15px; font-weight:700; padding:13px 26px; border-radius:11px; border:1.5px solid var(--line); background:var(--surface-alt); color:var(--muted); cursor:not-allowed; }
+.gate-btn.ready { background:var(--primary); border-color:var(--primary); color:#fff; cursor:pointer; }
+:root[data-theme="dark"] .gate-btn.ready { color:#0F1120; }
+.gate-btn.ready:hover { filter:brightness(1.07); }
+.gate-attempts { font-size:12px; color:var(--muted); margin-top:12px; }
+.mastery-badge { display:none; margin-top:18px; padding:16px 18px; border-radius:12px; background:var(--success-soft); border:1px solid var(--success); }
+.mastery-badge.show { display:block; }
+.mastery-badge .mb-h { font-weight:700; color:var(--success-ink); font-size:15px; margin-bottom:6px; }
+.mastery-badge .mb-p { font-size:13px; color:var(--ink); margin-bottom:10px; }
+.gate-actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.ghost-btn { font-family:inherit; font-size:13px; font-weight:600; padding:9px 16px; border-radius:9px; border:1.5px solid var(--line); background:transparent; color:var(--primary); cursor:pointer; text-decoration:none; }
+.ghost-btn:hover { border-color:var(--primary); }
+
+.ext-box { border:1.5px dashed var(--accent); border-radius:12px; padding:20px 22px; margin-top:18px; background:var(--amber-bg); }
+.ext-box h4 { color:var(--accent-text); margin-top:0; margin-bottom:8px; font-size:0.98rem; }
+.ext-box ol { margin:8px 0 0; font-size:14px; }
+
+.page-footer { border-top:1px solid var(--line); padding:40px max(16px,env(safe-area-inset-left,0px)) 56px; padding-right:max(16px,env(safe-area-inset-right,0px)); display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.btn-nav { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; padding:10px 20px; border-radius:10px; text-decoration:none; border:1.5px solid var(--line); background:var(--surface); color:var(--primary); }
+.btn-nav.filled { background:var(--primary); border-color:var(--primary); color:#fff; }
+:root[data-theme="dark"] .btn-nav.filled { color:#0F1120; }
+.btn-nav:hover { opacity:0.9; }
+
+@media (max-width:680px){ .lesson-hero { padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); } }
+
+/* ── oi.css override guard ── */
+.lesson-hero h1, .lesson-hero h1 a { color:#fff !important; }
+.lesson-hero h1 em { color:#F3C06B !important; }
+.hero-breadcrumb { color:rgba(255,255,255,0.82) !important; }
+.hero-breadcrumb:hover { color:#fff !important; }
+.hero-kicker { color:#F3C06B !important; }
+.hero-desc { color:rgba(255,255,255,0.88) !important; }
+.meta-pill { color:#fff !important; }
+.btn-nav { color:var(--primary) !important; }
+.btn-nav.filled { color:#fff !important; }
+:root[data-theme="dark"] .btn-nav.filled { color:#0F1120 !important; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .btn-nav.filled { color:#0F1120 !important; } }
+#lang-btn { display:none !important; }
+</style>
 
 <style id="portada-css">
   html[data-lang="en"] .i18n-es{ display:none !important; }
   html[data-lang="es"] .i18n-en{ display:none !important; }
   html:not([data-lang="es"]) .i18n-es{ display:none !important; }
   .oip[hidden]{ display:none !important; }
-  .oip{ position:fixed; inset:0; z-index:1000; overflow:auto;
-    background:var(--canvas, var(--oi-canvas, #F7F8FC));
-    font-family:'Inter', system-ui, -apple-system, sans-serif;
-    display:flex; align-items:flex-start; justify-content:center; padding:56px 24px; }
+  .oip{ position:fixed; inset:0; z-index:1000; overflow:auto; background:var(--canvas,#F7F8FC); font-family:'Inter',system-ui,-apple-system,sans-serif; display:flex; align-items:flex-start; justify-content:center; padding:56px 24px; }
   .oip-inner{ max-width:680px; width:100%; }
-  .oip-kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-    color:var(--primary, var(--oi-primary, #3B5BD6)); margin:0 0 18px; line-height:1.4; }
-  .oip-title{ font-family:'Fraunces','Palatino Linotype',Georgia,serif; font-weight:700;
-    color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.15;
-    font-size:clamp(28px, 5vw, 40px); letter-spacing:-.01em; margin:0 0 18px; }
-  .oip-lead{ color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.6; font-size:17px;
-    max-width:65ch; margin:0 0 22px; }
-  /* the single gold accent on the page: the relevance gate */
-  .oip-gate{ border-left:4px solid var(--accent, var(--oi-accent, #E8A33D));
-    background:color-mix(in srgb, var(--accent, #E8A33D) 8%, transparent);
-    padding:16px 18px; border-radius:0 10px 10px 0; }
-  .oip-a{ font-size:16px; line-height:1.55; color:var(--ink, var(--oi-ink, #1C1E2E)); margin:0; max-width:62ch; }
+  .oip-kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--primary,#3B5BD6); margin:0 0 18px; line-height:1.4; }
+  .oip-title{ font-family:'Fraunces','Palatino Linotype',Georgia,serif; font-weight:700; color:var(--ink,#1C1E2E); line-height:1.15; font-size:clamp(28px,5vw,40px); letter-spacing:-.01em; margin:0 0 18px; }
+  .oip-lead{ color:var(--ink,#1C1E2E); line-height:1.6; font-size:17px; max-width:65ch; margin:0 0 22px; }
+  .oip-gate{ border-left:4px solid var(--accent,#E8A33D); background:var(--amber-bg,#FBF4E4); padding:16px 18px; border-radius:0 10px 10px 0; }
+  .oip-a{ font-size:16px; line-height:1.55; color:var(--ink,#1C1E2E); margin:0; max-width:62ch; }
   .oip-a strong, .oip-lead strong{ font-weight:700; }
-  .oip-meta{ color:var(--muted, var(--oi-muted, #5B5F77)); font-size:13px; line-height:1.6; margin:22px 0; }
+  .oip-meta{ color:var(--muted,#5B5F77); font-size:13px; line-height:1.6; margin:22px 0; }
   .oip-actions{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-  .oip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    min-height:44px; padding:11px 22px; border-radius:10px; font-family:'Inter',sans-serif;
-    font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid transparent; }
-  .oip-btn-primary{ background:var(--oi-primary-btn, #3B5BD6); color:#FFFFFF; border-color:var(--oi-primary-btn, #3B5BD6); }
-  .oip-btn-primary:hover{ filter:brightness(1.07); }
-  .oip-btn-ghost{ background:transparent; color:var(--ink, var(--oi-ink, #1C1E2E));
-    border-color:var(--line, var(--oi-line, #E6E8F2)); }
-  .oip-btn-ghost:hover{ border-color:var(--ink, #1C1E2E); }
-  .oip-btn:focus-visible{ outline:3px solid var(--focus-ring, var(--oi-focus, #3B5BD6)); outline-offset:2px; }
-  @media (max-width:640px){ .oip{ padding:36px 18px; } .oip-lead{ font-size:17px; } }
+  .oip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:11px 22px; border-radius:10px; font-family:'Inter',sans-serif; font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid transparent; }
+  .oip-btn-primary{ background:#3B5BD6; color:#FFFFFF; border-color:#3B5BD6; } .oip-btn-primary:hover{ filter:brightness(1.07); }
+  .oip-btn-ghost{ background:transparent; color:var(--ink,#1C1E2E); border-color:var(--line,#E6E8F2); } .oip-btn-ghost:hover{ border-color:var(--ink,#1C1E2E); }
+  .oip-btn:focus-visible{ outline:3px solid var(--focus-ring,#3B5BD6); outline-offset:2px; }
+  @media (max-width:640px){ .oip{ padding:36px 18px; } }
 </style>
 </head>
 <body>
 <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px">Skip to content</a>
+
 <header class="oi-site-header">
   <div class="oi-brand">
     <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-brand-name">Ana Eslava-Graterol</a>
@@ -182,763 +197,479 @@
   </div>
   <div class="oi-ctrl-row">
     <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-ctrl-btn oi-back-btn" data-i18n="nav-back">Bootcamp</a>
+    <button id="lang-btn" class="oi-ctrl-btn">ES</button>
     <button id="oi-theme-btn" class="oi-ctrl-btn">Light</button>
   </div>
 </header>
-<header>
-  <div class="head-row">
-    <h1 class="display"><span class="lang-en">LRS Architecture · Hybrid B2C + B2B Platform</span><span class="lang-es">Arquitectura de LRS · Plataforma Híbrida B2C + B2B</span></h1>
+
+<div class="lesson-hero">
+  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="hero-breadcrumb" data-i18n="breadcrumb">← Bootcamp Hub</a>
+  <div class="hero-kicker" data-i18n="tag">Design the data architecture</div>
+  <h1 data-i18n="page-h1">Designing a <em>multi-tenant LRS</em></h1>
+  <p class="hero-desc" data-i18n="page-sub">A platform that serves retail learners (B2C) and corporate clients (B2B) at once can't use one flat endpoint. Here you make the architect's decisions — isolation, actor identity, scopes, delivery scenarios, reading the reports — practised with feedback until a mastery gate confirms you can design it, not just recognise it.</p>
+  <div class="meta-row">
+    <span class="meta-pill" data-i18n="meta1">4 design practices with feedback</span>
+    <span class="meta-pill" data-i18n="meta2">~40 min</span>
+    <span class="meta-pill" data-i18n="meta3">Mastery gate</span>
+    <span class="meta-pill" data-i18n="meta4">EN / ES</span>
   </div>
-  <div class="rail" aria-hidden="true">
-    <div class="seg" data-r="0"></div><div class="seg" data-r="1"></div>
-    <div class="seg" data-r="2"></div><div class="seg" data-r="3"></div>
-    <div class="seg" data-r="4"></div><div class="seg" data-r="5"></div><div class="seg" data-r="6"></div>
-  </div>
-  <div class="rail-labels" id="railLabels">
-    <span><span class="lang-en">Concept</span><span class="lang-es">Concepto</span></span><span><span class="lang-en">Structure</span><span class="lang-es">Estructura</span></span><span><span class="lang-en">Config</span><span class="lang-es">Config.</span></span><span><span class="lang-en">Scenarios</span><span class="lang-es">Escenarios</span></span><span><span class="lang-en">Code</span><span class="lang-es">Código</span></span><span><span class="lang-en">Measure</span><span class="lang-es">Medición</span></span><span><span class="lang-en">Architect</span><span class="lang-es">Arquitecto</span></span>
-  </div>
-</header>
+</div>
+
+<div class="progress-bar" role="status" aria-live="polite">
+  <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+  <span class="progress-label"><span data-i18n="prog-label">Mastery</span>: <b id="pcount">0</b>/4</span>
+</div>
 
 <main id="main-content">
 
-<!-- STEP 0 · Welcome -->
-<section class="step active" data-step="0">
-  <div class="card">
-    <div class="eyebrow">Micro-course · ~45 min · Test-Teach-Test</div>
-    <h2 class="display">LRS Architecture for a Hybrid B2C + B2B Learning Marketplace</h2>
-    <p>This module trains you to architect a Learning Record Store that simultaneously serves <strong>individual retail learners (B2C)</strong> and <strong>corporate clients (B2B)</strong> — a hybrid model that completely changes how you design your data layer.</p>
-    <div class="anchor"><b>Why this matters:</b> a single flat LRS endpoint fails the moment you mix private consumer data with corporate client data. Getting this architecture right is the difference between a toy prototype and a commercial-grade platform.</div>
-    <p>You will leave with a clear mental model of multi-tenancy, statement forwarding, dynamic Articulate launch, and the exact code patterns that connect them.</p>
-    <div class="scenario">
-      <div class="sc-card b2c">
-        <div class="sc-label">B2C</div>
-        <strong>Individual users</strong><br>Personal email · retail purchase · aggregated analytics
+  <!-- CONTEXT -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="ctx-kicker">Why this matters</p>
+    <h2 data-i18n="ctx-h2">A hybrid marketplace is a data-architecture problem</h2>
+    <p class="section-sub" data-i18n="ctx-sub">To go from prototype to commercial platform, your Learning Record Store must serve retail learners and corporate clients at the same time without mixing data — multi-tenancy, scopes, statement forwarding and dynamic Articulate launch. One flat endpoint fails the moment a corporate client asks "can our HR see only our employees?"</p>
+    <div class="callout" style="margin-top:18px;">
+      <strong data-i18n="ctx-cl-l">The honest frame:</strong> <span data-i18n="ctx-cl-t">A static page can rehearse every architecture decision — isolation, actor identity, scopes, Scenario A vs B, reading a report into a recommendation. What it can't do is stand up a production LRS. The judgment is practised here; the LRS Spaces, the dynamic launch and the one-page recommendation you build in your own tools.</span>
+    </div>
+  </section>
+
+  <!-- LEARN A: B2C vs B2B + 4 requirements -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="a-kicker">Foundation · isolation</p>
+    <h2 data-i18n="a-h2">B2C vs B2B — and the four architecture requirements</h2>
+    <p class="section-sub" data-i18n="a-sub">B2C is about the individual learner; B2B is about the organisation, which owns the right to see its employees' data without seeing anyone else's. The <code>tenant_id</code> is the architectural spine — every statement, filter, forwarding rule and launch URL traces back to it.</p>
+    <div class="card">
+      <span class="phase-label teach" data-i18n="ph-learn-a">Learn</span>
+      <div class="split">
+        <div class="split-card"><div class="sl" data-i18n="a-b2c-l">B2C — individual consumers</div><ul>
+          <li data-i18n="a-b2c-1">Buys with a personal email; tracks own progress and certificates</li>
+          <li data-i18n="a-b2c-2">Traffic: predictable, steady stream</li></ul></div>
+        <div class="split-card b2b"><div class="sl" data-i18n="a-b2b-l">B2B — corporate clients</div><ul>
+          <li data-i18n="a-b2b-1">Buys seat licences; HR sees only their employees, isolated from other firms</li>
+          <li data-i18n="a-b2b-2">Traffic: sudden spikes (e.g. 5,000 users by Friday)</li></ul></div>
       </div>
-      <div class="sc-card b2b">
-        <div class="sc-label">B2B</div>
-        <strong>Corporate clients</strong><br>Seat licences · isolated tenants · client dashboards or data piping
-      </div>
+      <h4 data-i18n="a-req-h">Four architecture requirements</h4>
+      <ol style="font-size:14px;">
+        <li data-i18n="a-r1"><strong>Multi-tenancy</strong> — each B2B client gets an isolated tenant at its own endpoint (<code>yourlrs.com/company-a/</code>) with a unique API key &amp; secret. Company A can never query Company B.</li>
+        <li data-i18n="a-r2"><strong>Actor identification</strong> — B2C by personal email; B2B must use corporate identifiers (account IDs, enterprise OpenIDs) that map to the employer's tenant roster.</li>
+        <li data-i18n="a-r3"><strong>Permission scoping (xAPI scopes)</strong> — B2C: <code>statements/write:own</code>; B2B manager: <code>statements/read</code> hard-filtered to their org; platform admin: full scope.</li>
+        <li data-i18n="a-r4"><strong>Auto-scaling ingestion</strong> — handle B2B bursts without dropping concurrent B2C statement packets.</li>
+      </ol>
     </div>
-  </div>
-</section>
 
-<!-- STEP 1 · Pre-test -->
-<section class="step" data-step="1">
-  <div class="card">
-    <div class="eyebrow">Phase 1 · Test · Baseline</div>
-    <h2 class="display">What do you already know?</h2>
-    <p>Answer from instinct — wrong answers cost nothing and show you where to focus.</p>
-
-    <div class="quiz" data-xp="10">
-      <p class="qq">1. Why can't you use a single flat LRS endpoint for both B2C users and B2B corporate clients?</p>
-      <button class="opt" data-ok="0">It is too slow for large volumes of statements</button>
-      <button class="opt" data-ok="1">You cannot mix private consumer data with corporate client data in the same unorganised bucket</button>
-      <button class="opt" data-ok="0">xAPI does not support multiple actor types in one store</button>
-      <p class="fb" aria-live="polite"></p>
+    <div class="practice" id="p1">
+      <div class="practice-head"><span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do1">Decide it</span><span class="practice-status" data-i18n="ps1">Not yet cleared</span></div>
+      <p class="practice-intro" data-i18n="p1-intro">Make the isolation decisions. Wrong picks turn amber — read why, then retry. No penalty.</p>
+      <div class="q-host"></div>
     </div>
-    <div class="quiz" data-xp="10">
-      <p class="qq">2. In a multi-tenant LRS, what does each B2B corporate client receive?</p>
-      <button class="opt" data-ok="1">Their own isolated Tenant Account with a unique API Key and Secret</button>
-      <button class="opt" data-ok="0">A filtered view of the global B2C database</button>
-      <button class="opt" data-ok="0">A separate physical server</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-    <div class="quiz" data-xp="10">
-      <p class="qq">3. What is "Statement Forwarding" (Scenario B)?</p>
-      <button class="opt" data-ok="0">Exporting CSV reports to email clients</button>
-      <button class="opt" data-ok="0">Archiving old statements to cold storage</button>
-      <button class="opt" data-ok="1">Your LRS automatically replicating statements in real-time to a client's external LRS/LMS endpoint</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-    <div class="quiz" data-xp="10">
-      <p class="qq">4. When publishing Articulate content for a hybrid marketplace, which format is preferable and why?</p>
-      <button class="opt" data-ok="0">SCORM 1.2 — widest compatibility with old LMS platforms</button>
-      <button class="opt" data-ok="1">cmi5 or xAPI — they support dynamic LRS launch strings via URL parameters</button>
-      <button class="opt" data-ok="0">PDF export — lightest file size</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- STEP 2 · B2C vs B2B Fundamentals -->
-<section class="step" data-step="2">
-  <div class="card">
-    <div class="eyebrow">Phase 2 · Teach · Concept 1 of 5</div>
-    <h2 class="display">The Structural Difference: B2C vs. B2B Tracking</h2>
-    <div class="scenario">
-      <div class="sc-card b2c">
-        <div class="sc-label">B2C — Individual Consumers</div>
-        <ul style="margin-left:16px;font-size:.9rem;">
-          <li>User buys course with personal email (user@gmail.com)</li>
-          <li>LRS tracks individual progress, certifications, achievements</li>
-          <li>Data used for personal portfolio + marketing analytics</li>
-          <li>Traffic: <strong>predictable, steady stream</strong></li>
-        </ul>
-      </div>
-      <div class="sc-card b2b">
-        <div class="sc-label">B2B — Corporate Clients</div>
-        <ul style="margin-left:16px;font-size:.9rem;">
-          <li>Company buys 500 seat licences for its employees</li>
-          <li>LRS must segment data so HR sees only their employees</li>
-          <li>Data strictly isolated from other businesses</li>
-          <li>Traffic: <strong>sudden spikes</strong> (e.g. 5,000 users by Friday)</li>
-        </ul>
-      </div>
-    </div>
-    <div class="anchor"><b>The key shift:</b> B2C is about the individual learner. B2B is about the organisation — and the organisation owns the right to see its employees' data without seeing anyone else's.</div>
-    <div class="quiz" data-xp="20">
-      <p class="qq">Quick check: a corporation mandates 5,000 employees complete a compliance course by Friday. Which infrastructure concern does this specifically create?</p>
-      <button class="opt" data-ok="0">The LRS will run out of storage space</button>
-      <button class="opt" data-ok="1">A massive sudden traffic spike that must not drop B2C statements running concurrently</button>
-      <button class="opt" data-ok="0">xAPI statements will conflict with existing SCORM data</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
-
-<!-- STEP 3 · Multi-Tenancy + Configuration -->
-<section class="step" data-step="3">
-  <div class="card">
-    <div class="eyebrow">Phase 2 · Teach · Concept 2 of 5</div>
-    <h2 class="display">Four Architecture Requirements</h2>
-
-    <h3>1. Multi-Tenancy (Critical for B2B)</h3>
-    <p>Your LRS must use <strong>virtual walls</strong> to separate data. Each corporate client gets an isolated Tenant Account at its own endpoint — e.g. <code class="mono">yourlrs.com/company-a/</code> — with its own unique API Key and Secret. Company A's admins can never query Company B's data.</p>
-
-    <h3>2. Advanced Actor Identification</h3>
-    <p>B2C actors: identified by personal email → <code class="mono">mailto:john@gmail.com</code><br>
-    B2B actors: must include <strong>corporate identifiers</strong> (account IDs, enterprise OpenIDs) so statements map cleanly to their employer's tenant roster.</p>
-
-    <h3>3. Strict Permission Scoping (xAPI Scopes)</h3>
-    <table>
-      <tr><th>Role</th><th>Scope Granted</th><th>Effect</th></tr>
-      <tr><td>B2C User</td><td><code class="mono">statements/write:own</code></td><td>Can only post their own data</td></tr>
-      <tr><td>B2B Client Manager</td><td><code class="mono">statements/read</code> (filtered)</td><td>Read-only, hard-filtered to their Organisation ID</td></tr>
-      <tr><td>Platform Admin</td><td>Full scope</td><td>Global access across all tenants</td></tr>
-    </table>
-
-    <h3>4. Auto-Scaling Ingestion</h3>
-    <p>Your ingestion endpoint must auto-scale elastically to handle B2B corporate bursts <strong>without dropping B2C statement packets</strong> that arrive concurrently.</p>
-
-    <div class="quiz" data-xp="20">
-      <p class="qq">Quick check: a B2B client manager logs into your LRS portal. What must the permission system guarantee?</p>
-      <button class="opt" data-ok="0">They can see all tenants but cannot edit statements</button>
-      <button class="opt" data-ok="1">They can only see data hard-filtered to their own organisation — never B2C users or other corporate clients</button>
-      <button class="opt" data-ok="0">They get read access to the global B2C bucket for benchmarking</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
-
-<!-- STEP 4 · LRS Platform Comparison -->
-<section class="step" data-step="4">
-  <div class="card">
-    <div class="eyebrow">Phase 2 · Teach · Concept 3 of 5</div>
-    <h2 class="display">Which LRS Handles the Hybrid Model Best?</h2>
-    <table>
-      <tr><th>Platform</th><th>Multi-Tenancy</th><th>Best For</th><th>Note</th></tr>
-      <tr><td><strong>Veracity LRS</strong></td><td>Native "LRS Spaces"</td><td>Hybrid B2C + B2B</td><td>Separate spaces under one master account — easiest for this architecture</td></tr>
-      <tr><td><strong>LearningLocker Enterprise</strong></td><td>Native org/sub-org filtering</td><td>B2B-heavy setups</td><td>Open-source version needs custom coding; Enterprise tier is production-ready</td></tr>
-      <tr><td><strong>Watershed LRS</strong></td><td>Advanced permission structures</td><td>Large enterprise B2B</td><td>Focused on external stakeholder dashboards per organisation</td></tr>
-    </table>
-    <div class="anchor"><b>Selection heuristic:</b> if you need to launch fast and balance both models today → <strong>Veracity</strong>. If your revenue is predominantly large enterprise → <strong>Watershed</strong>. If budget is constrained and you have dev resource → <strong>LearningLocker</strong> open-source + custom work.</div>
-    <div class="quiz" data-xp="20">
-      <p class="qq">Quick check: a client has offices in Paris, Berlin and Madrid and demands their data stays inside their own Cornerstone LMS. Which delivery scenario does this trigger?</p>
-      <button class="opt" data-ok="0">Scenario A — provision them a filtered sub-dashboard in your LRS</button>
-      <button class="opt" data-ok="1">Scenario B — configure a Statement Forwarding pipe to their Cornerstone endpoint</button>
-      <button class="opt" data-ok="0">Neither — export a CSV weekly</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
-
-<!-- STEP 5 · Scenario A vs B -->
-<section class="step" data-step="5">
-  <div class="card">
-    <div class="eyebrow">Phase 2 · Teach · Concept 4 of 5</div>
-    <h2 class="display">B2B Delivery: Scenario A vs. Scenario B</h2>
-
-    <h3>Scenario A — Client Dashboard (SMB)</h3>
-    <p>Target: small-to-medium businesses without an internal LRS. They want a turnkey login to see their employees' data.</p>
-    <ul>
-      <li>You provision a <strong>client admin account</strong> in your multi-tenant LRS</li>
-      <li>Scope: <code class="mono">statements/read</code> permanently filtered to their Organisation ID</li>
-      <li>They see: progress, test scores, video viewing — nothing from other tenants</li>
-      <li>Often white-labeled with their brand</li>
-      <li><strong>Monetisation:</strong> included in standard business packages</li>
-    </ul>
-
-    <h3>Scenario B — Statement Forwarding / "Firehose" (Enterprise)</h3>
-    <p>Target: Fortune 500s, government agencies, institutions that already own Cornerstone, Moodle, Canvas, Watershed, or their own LRS.</p>
-    <ul>
-      <li>Client provides: <strong>their LRS Endpoint URL + API Key + API Secret</strong></li>
-      <li>You configure a <strong>Forwarding Rule</strong> in your master LRS</li>
-      <li>Every statement matching that client's tenant ID is instantly replicated via HTTPS POST to their endpoint</li>
-      <li>No manual exports. No CSV. Real-time, automatic</li>
-      <li><strong>Monetisation:</strong> premium tier or integration fee — justified by the infrastructure cost</li>
-    </ul>
-    <div class="alert"><b>Competitive advantage:</b> offering both Scenario A and Scenario B removes the most common enterprise sales objection — "we can't give our data to an external platform."</div>
-    <div class="quiz" data-xp="20">
-      <p class="qq">A startup with 40 employees signs up. Their HR manager wants to log in each Monday and see a completion report. Which scenario?</p>
-      <button class="opt" data-ok="1">Scenario A — provision a filtered sub-dashboard, include it in their standard subscription</button>
-      <button class="opt" data-ok="0">Scenario B — set up a statement pipe to their external LRS</button>
-      <button class="opt" data-ok="0">Neither — send a weekly CSV via email</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
-
-<!-- STEP 6 · Full Architecture Diagram -->
-<section class="step" data-step="6">
-  <div class="card">
-    <div class="eyebrow">Phase 2 · Teach · Concept 5 of 5</div>
-    <h2 class="display">The Full Data Flow Architecture</h2>
-    <div class="diagram">[ Your Marketplace Content / Courses ]
-                 │
-                 ▼
-     [ Master LRS Ingestion ]  ◄── auto-scaling endpoint
-                 │
-        ┌────────┴────────┐
-        ▼                 ▼
-   [ B2C Storage ]   [ B2B Multi-Tenant Filter ]
-   (global bucket)        │ (tenant_id routing)
-                 ┌────────┴────────┐
-                 ▼                 ▼
-         [ Scenario A ]     [ Scenario B ]
-          Client Admins      Statement Pipe
-          log in via UI      → POST to client's
-          filtered view        external LRS / LMS</div>
-    <div class="anchor"><b>The tenant_id is the architectural spine.</b> Every statement, every permission filter, every forwarding rule, and every Articulate launch URL traces back to a single field: the <code class="mono">tenant_id</code> resolved at login.</div>
-    <details>
-      <summary>See the user login routing logic</summary>
-      <div class="diagram">[ User Logs In ]
-       │
-       ├── account_type = B2C ──► Global LRS credentials injected
-       │
-       └── account_type = B2B ──► tenant_id resolved
-                                      │
-                                      ├── Scenario A? ──► Client portal dashboard
-                                      │
-                                      └── Scenario B? ──► Statement Pipe fires
-                                                         to client's external endpoint</div>
-    </details>
-  </div>
-</section>
-
-<!-- STEP 7 · Code: Database Schema -->
-<section class="step" data-step="7">
-  <div class="card">
-    <div class="eyebrow">Phase 2 · Teach · Implementation 1 of 3</div>
-    <h2 class="display">Implementation Phase 1: Database Identity</h2>
-    <p>Your custom platform database (PostgreSQL or MongoDB) must map every user to their scope before any LRS call is made.</p>
-    <pre><span class="c">// User document — the routing decision lives here</span>
-{
-  <span class="n">"user_id"</span>:                <span class="s">"usr_98765"</span>,
-  <span class="n">"email"</span>:                   <span class="s">"employee@clientcompany.com"</span>,
-  <span class="n">"account_type"</span>:           <span class="s">"B2B"</span>,           <span class="c">// "B2C" | "B2B"</span>
-  <span class="n">"tenant_id"</span>:              <span class="s">"tenant_company_abc"</span>,   <span class="c">// null for B2C</span>
-  <span class="n">"lrs_forwarding_enabled"</span>: <span class="k">true</span>            <span class="c">// Scenario B flag</span>
-}</pre>
-    <h3>What each field does</h3>
-    <table>
-      <tr><th>Field</th><th>B2C value</th><th>B2B value</th><th>Used for</th></tr>
-      <tr><td><code class="mono">account_type</code></td><td>"B2C"</td><td>"B2B"</td><td>Routing at login</td></tr>
-      <tr><td><code class="mono">tenant_id</code></td><td>null</td><td>"tenant_company_abc"</td><td>Multi-tenant filter + Articulate launch URL</td></tr>
-      <tr><td><code class="mono">lrs_forwarding_enabled</code></td><td>false</td><td>true/false</td><td>Triggers Scenario B pipe</td></tr>
-    </table>
-    <div class="quiz" data-xp="20">
-      <p class="qq">Quick check: a user's <code class="mono">tenant_id</code> is null. What does this tell the platform at login?</p>
-      <button class="opt" data-ok="1">They are a B2C retail user — route to global LRS credentials</button>
-      <button class="opt" data-ok="0">They are an unverified user — block login</button>
-      <button class="opt" data-ok="0">They are a platform admin with full access</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
-
-<!-- STEP 8 · Code: xAPI Statement Generator -->
-<section class="step" data-step="8">
-  <div class="card">
-    <div class="eyebrow">Phase 2 · Teach · Implementation 2 of 3</div>
-    <h2 class="display">Implementation Phase 1: Dynamic xAPI Statement</h2>
-    <p>For custom UI interactions (video events, React quiz components, page-view tracking), your frontend must inject the <code class="mono">tenant_id</code> into the statement's <code class="mono">context.extensions</code>.</p>
-    <pre><span class="k">function</span> <span class="v">sendCustomXAPIStatement</span>(user, activityId, verbId, verbDisplay) {
-  <span class="k">const</span> statement = {
-    <span class="n">"actor"</span>: {
-      <span class="n">"name"</span>:  user.name,
-      <span class="n">"mbox"</span>:  <span class="s">`mailto:${user.email}`</span>
-    },
-    <span class="n">"verb"</span>: {
-      <span class="n">"id"</span>:      <span class="s">`http://adlnet.gov${verbId}`</span>,
-      <span class="n">"display"</span>: { <span class="s">"en-US"</span>: verbDisplay }
-    },
-    <span class="n">"object"</span>: {
-      <span class="n">"id"</span>: <span class="s">`https://yourmarketplace.com${activityId}`</span>
-    },
-    <span class="n">"context"</span>: {
-      <span class="n">"extensions"</span>: {
-        <span class="c">// ← This is what your LRS reads to route to the right tenant</span>
-        <span class="s">"https://yourmarketplace.com/tenant"</span>: user.tenant_id
-      }
-    }
-  };
-
-  <span class="c">// Never call LRS directly from frontend — route via your backend API</span>
-  <span class="k">return</span> <span class="v">fetch</span>(<span class="s">'/api/lrs/statements'</span>, {
-    method:  <span class="s">'POST'</span>,
-    headers: { <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span> },
-    body:    JSON.stringify(statement)
-  });
-}</pre>
-    <div class="alert"><b>Security note:</b> the frontend never holds LRS API keys. It sends statements to <code class="mono">/api/lrs/statements</code> — your backend validates the session, resolves the <code class="mono">tenant_id</code>, injects the correct credentials, and forwards to the LRS. The client browser never touches the LRS directly.</div>
-    <div class="quiz" data-xp="20">
-      <p class="qq">Why does the statement go to <code class="mono">/api/lrs/statements</code> instead of directly to the LRS endpoint?</p>
-      <button class="opt" data-ok="0">It is faster to route through the backend</button>
-      <button class="opt" data-ok="1">LRS API credentials must stay server-side — the frontend never holds secrets</button>
-      <button class="opt" data-ok="0">xAPI requires a proxy by specification</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
-
-<!-- STEP 9 · Code: Dynamic Articulate Launch -->
-<section class="step" data-step="9">
-  <div class="card">
-    <div class="eyebrow">Phase 2 · Teach · Implementation 3 of 3</div>
-    <h2 class="display">Implementation Phase 2: Dynamic Articulate Launch</h2>
-    <p>Articulate Storyline/Rise packages published as <strong>cmi5 or xAPI</strong> accept LRS credentials via URL parameters at launch time. This means <strong>one course file works for every tenant</strong> — no duplicate builds.</p>
-    <pre><span class="c">// B2C user — global LRS credentials</span>
-<span class="s">https://yourmarketplace.com/courses/course-id/index.html</span>
-  ?endpoint=<span class="v">https://yourlrs.com/b2c/</span>
-  &amp;auth=Basic <span class="v">BASE64_B2C_KEY_SECRET</span>
-  &amp;actor=<span class="s">{"name":"Jane Smith","mbox":"mailto:jane@gmail.com"}</span>
-
-<span class="c">// B2B user — tenant-specific credentials injected dynamically</span>
-<span class="s">https://yourmarketplace.com/courses/course-id/index.html</span>
-  ?endpoint=<span class="v">https://yourlrs.com/tenant_company_abc/</span>
-  &amp;auth=Basic <span class="v">BASE64_COMPANY_ABC_KEY</span>
-  &amp;actor=<span class="s">{"name":"John Doe","mbox":"mailto:john@company.com"}</span></pre>
-    <p>Articulate reads these URL parameters on initialisation, connects to the correct LRS tenant, and streams all slide views, quiz scores, and completions directly into the right bucket — automatically.</p>
-    <div class="anchor"><b>The operational rule:</b> your backend resolves <code class="mono">account_type</code> → if B2B, substitutes <code class="mono">DYNAMIC_TENANT_ID</code> and <code class="mono">DYNAMIC_BASE64_KEY</code> from a server-side tenant config map → builds the iframe src → client browser launches the course. The course file itself is identical for every user.</div>
-    <div class="quiz" data-xp="20">
-      <p class="qq">A client asks: "do we need a separate version of the course for each of our departments?" What is your answer?</p>
-      <button class="opt" data-ok="0">Yes — one build per department to ensure correct data routing</button>
-      <button class="opt" data-ok="1">No — one cmi5/xAPI build; the launch URL injects the correct tenant credentials dynamically at runtime</button>
-      <button class="opt" data-ok="0">Only if they use Storyline; Rise requires separate builds per tenant</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
-
-<!-- STEP 10 · Post-test -->
-<section class="step" data-step="10">
-  <div class="card">
-    <div class="eyebrow">Phase 3 · Test · Scored</div>
-    <h2 class="display">Architecture Certification Check</h2>
-    <p>Harder form of the same knowledge. First attempt counts toward your assessment summary.</p>
-
-    <div class="quiz" data-xp="30">
-      <p class="qq">1. A new corporate client signs a contract. What must you provision in your LRS before their employees begin training?</p>
-      <button class="opt" data-ok="0">A new physical server and database for that client</button>
-      <button class="opt" data-ok="1">An isolated Tenant Account with a unique API Key and Secret; configure a forwarding rule if they need Scenario B</button>
-      <button class="opt" data-ok="0">A shared admin login to your master LRS</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-    <div class="quiz" data-xp="30">
-      <p class="qq">2. What is the architectural role of <code class="mono">tenant_id</code>?</p>
-      <button class="opt" data-ok="0">A unique identifier for each individual learner</button>
-      <button class="opt" data-ok="1">The spine that connects the user record → LRS tenant endpoint → Articulate launch URL → forwarding rule</button>
-      <button class="opt" data-ok="0">The xAPI registration ID for a single course attempt</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-    <div class="quiz" data-xp="30">
-      <p class="qq">3. Why charge a premium for Scenario B (Statement Forwarding) vs. Scenario A (dashboard access)?</p>
-      <button class="opt" data-ok="0">It is technically simpler so you can justify a higher margin</button>
-      <button class="opt" data-ok="1">It requires custom integration infrastructure (forwarding rules, real-time piping, endpoint monitoring) that Scenario A does not</button>
-      <button class="opt" data-ok="0">Enterprise clients expect to pay more regardless of complexity</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-    <div class="quiz" data-xp="30">
-      <p class="qq">4. A junior developer says: "I'll store the LRS API secret in a JavaScript variable so the frontend can call the LRS directly." What is wrong?</p>
-      <button class="opt" data-ok="0">JavaScript variables are too slow for LRS calls</button>
-      <button class="opt" data-ok="0">The LRS does not accept calls from browsers, only from servers</button>
-      <button class="opt" data-ok="1">API secrets exposed in frontend code are readable by anyone — all LRS calls must be proxied through a server-side API route</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-    <div class="quiz" data-xp="30">
-      <p class="qq">5. Your auto-scaling ingestion endpoint exists specifically to handle what scenario?</p>
-      <button class="opt" data-ok="0">B2C users who upload large video files</button>
-      <button class="opt" data-ok="1">Sudden B2B traffic spikes (e.g. 5,000 employees mandated to complete a course by Friday) without dropping concurrent B2C statements</button>
-      <button class="opt" data-ok="0">Statement forwarding latency above 500ms</button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
-
-<!-- STEP 11 · Consulting Scenarios -->
-<section class="step" data-step="11">
-  <div class="card">
-    <div class="eyebrow">Phase 3 · Application · Consulting Scenarios</div>
-    <h2 class="display">The Architect's Decision Tree</h2>
-    <p>A prospect asks three questions during a sales call. Answer out loud before revealing.</p>
-
-    <h3>(a) "We have 300 employees. Our HR director wants to log in on Friday afternoons and see who completed what."</h3>
-    <details><summary>Reveal recommendation</summary>
-      <p><strong>Scenario A.</strong> Provision a Scenario A dashboard — filtered read-only access to their tenant in your LRS. White-label with their logo if needed. Include in the standard Business tier. No forwarding pipe required.</p>
-    </details>
-
-    <h3>(b) "We use Cornerstone for all our HR data. We need learning completions to appear there automatically."</h3>
-    <details><summary>Reveal recommendation</summary>
-      <p><strong>Scenario B.</strong> Configure a Statement Forwarding rule. Collect their Cornerstone LRS endpoint URL, API Key, and API Secret. All statements matching their <code class="mono">tenant_id</code> will be replicated in real-time via HTTPS POST. Charge the integration fee.</p>
-    </details>
-
-    <h3>(c) "We sell to both consumers online and to corporations. Can one platform handle both?"</h3>
-    <details><summary>Reveal recommendation</summary>
-      <p><strong>Yes — this is the B2X model.</strong> Route B2C users to a global tenant with aggregated analytics. Route each B2B corporate client to their own isolated tenant. Offer Scenario A dashboards in standard plans, Scenario B forwarding as a premium add-on. Veracity LRS or LearningLocker Enterprise recommended as the LRS layer.</p>
-    </details>
-  </div>
-</section>
-
-<!-- STEP 12 · Veracity LRS: Reading xAPI Metrics -->
-<section class="step" data-step="12">
-  <div class="card">
-    <div class="eyebrow">Phase 3 · Practical · Veracity LRS</div>
-    <h2 class="display">Uploading &amp; Reading xAPI Data in Veracity</h2>
-    <p>Veracity LRS (see Step 4) is the recommended platform for this hybrid architecture. This step covers the full read-cycle: how statements get in, and how to find the learner-behaviour signals that drive redesign decisions.</p>
-    <div class="anchor"><b>Portfolio evidence:</b> Ana Eslava-Graterol's two Veracity reels demonstrate this workflow live — LRS Space creation, statement ingestion via Articulate dynamic launch, and dashboard navigation to surface completion and engagement patterns. Use them as worked examples when studying Steps 3–4 of the walkthrough below.</div>
-
-    <h3>1. Create an LRS Space</h3>
-    <p>In Veracity, go to <strong>LRS Spaces → New Space</strong>. Name it after the deployment context (e.g. "B2C Main" or "ClientCo Training"). Each Space gets its own:</p>
-    <ul>
-      <li><strong>Endpoint URL:</strong> <code class="mono">https://lrs.io/[your-space-id]/</code></li>
-      <li><strong>Key</strong> and <strong>Secret</strong> (Basic auth credentials)</li>
-    </ul>
-    <p>Copy these — they are the values you inject into the Articulate dynamic launch URL (Step 9) or into the backend statement POST.</p>
-
-    <h3>2. Send Statements In</h3>
-    <div class="scenario">
-      <div class="sc-card b2b">
-        <div class="sc-label">Via Articulate (cmi5 / xAPI)</div>
-        Dynamic launch URL with <code class="mono">?endpoint=</code>, <code class="mono">&amp;auth=Basic [B64]</code>, and <code class="mono">&amp;actor=</code> — Articulate writes statements automatically as the learner navigates slides and interactions.
-      </div>
-      <div class="sc-card b2c">
-        <div class="sc-label">Via direct POST (custom events)</div>
-        Your backend calls <code class="mono">POST [endpoint]statements/</code> with Basic auth header and the JSON statement body — for video milestones, React quiz responses, or any event that Articulate does not generate.
+  <!-- LEARN B: compose the statement + actor identity + security -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="b-kicker">Core · identity &amp; the statement</p>
+    <h2 data-i18n="b-h2">Composing the statement: tenant routing and a GDPR-by-design actor</h2>
+    <p class="section-sub" data-i18n="b-sub">For custom UI events, your frontend injects the <code>tenant_id</code> into <code>context.extensions</code> — that's what the LRS reads to route to the right tenant. And the actor is identified by a pseudonymised account, not a personal email: GDPR-by-design, the way this track treats identity.</p>
+    <div class="card">
+      <span class="phase-label teach" data-i18n="ph-learn-b">Learn</span>
+      <div class="code" aria-label="xAPI statement with tenant routing">{
+  <span class="cm">// ACTOR — pseudonymised account, not a personal email (GDPR-by-design)</span>
+  <b>"actor"</b>: { "objectType": "Agent",
+             "account": { "homePage": "https://yourmarketplace.com/tenants/company_abc",
+                          "name": "usr_98765" } },
+  <span class="cm">// VERB + OBJECT as usual</span>
+  "verb":   { "id": "http://adlnet.gov/expapi/verbs/answered" },
+  "object": { "id": "https://yourmarketplace.com/quiz/module-3/q2" },
+  <span class="cm">// CONTEXT — the LRS reads this extension to route to the right tenant</span>
+  <b>"context"</b>: { "extensions": { "https://yourmarketplace.com/tenant": "tenant_company_abc" } }
+}</div>
+      <div class="callout amber" style="margin-top:14px;">
+        <strong data-i18n="b-cl-l">Security rule:</strong> <span data-i18n="b-cl-t">the frontend never holds LRS API keys. It POSTs to your own backend (<code>/api/lrs/statements</code>), which validates the session, resolves the <code>tenant_id</code>, injects the correct credentials, and forwards to the LRS. The browser never touches the LRS directly.</span>
       </div>
     </div>
 
-    <h3>3. Read the Dashboard</h3>
-    <p>Navigate <strong>Activity Reports</strong> for content-centric views and <strong>Actor Reports</strong> for learner-centric views.</p>
-    <table>
-      <tr><th>Report view</th><th>What it shows</th><th>Redesign signal</th></tr>
-      <tr><td><strong>Activity → Completion</strong></td><td>% completed per module, by date range</td><td>Completion below 60% → structural issue</td></tr>
-      <tr><td><strong>Activity → Score</strong></td><td>Score distribution histogram</td><td>Bimodal distribution → content clarity gap</td></tr>
-      <tr><td><strong>Actor → Progress</strong></td><td>Individual learner journeys</td><td>Consistent drop-off point → screen-level fix</td></tr>
-    </table>
-    <div class="alert"><b>Patterns point, they do not diagnose.</b> A drop-off at screen 7 is a hypothesis, not a verdict. The recommendation must cite the observed pattern AND propose a next investigation step.</div>
-
-    <h3>4. Write the One-Page Redesign Recommendation</h3>
-    <p>The TLO for this track requires a <strong>one-page redesign recommendation</strong>. Structure it as:</p>
-    <ol>
-      <li><strong>Pattern observed:</strong> cite verb + activity + date range from Veracity (e.g. "23 actors <code class="mono">attempted</code> module 3; 14 never sent <code class="mono">completed</code>")</li>
-      <li><strong>Hypothesis:</strong> one sentence explaining why (e.g. "screen 7 presents four simultaneous concepts — cognitive load issue")</li>
-      <li><strong>Recommendation:</strong> one specific design change</li>
-      <li><strong>Measurement:</strong> the xAPI event that would confirm improvement (e.g. a rise in <code class="mono">completed</code> statements for activity 3 within 30 days of the change)</li>
-    </ol>
-
-    <div class="quiz" data-xp="20">
-      <p class="qq">40% of actors who sent an <code class="mono">attempted</code> statement for module 2 never sent a <code class="mono">completed</code> statement. What is the correct next step?</p>
-      <button class="opt" data-ok="0">Rewrite the entire module immediately</button>
-      <button class="opt" data-ok="1">Form a hypothesis about where in module 2 the drop-off occurs, then investigate the specific screens or interactions at that point</button>
-      <button class="opt" data-ok="0">Raise the passing score threshold to force learners to re-attempt</button>
-      <p class="fb" aria-live="polite"></p>
+    <div class="practice" id="p2">
+      <div class="practice-head"><span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do2">Build it</span><span class="practice-status" data-i18n="ps2">Not yet cleared</span></div>
+      <p class="practice-intro" data-i18n="p2-intro">Compose the statement for a B2B corporate learner — pick the right identity, routing and send path.</p>
+      <div class="q-host"></div>
     </div>
-    <div class="quiz" data-xp="20">
-      <p class="qq">Which Veracity report view best reveals whether a specific screen is causing drop-off (rather than a module-wide issue)?</p>
-      <button class="opt" data-ok="0">Activity → Completion (overall module completion rate only)</button>
-      <button class="opt" data-ok="1">Actor → Progress cross-referenced with Activity → Score for actors who did not complete</button>
-      <button class="opt" data-ok="0">The raw statement export CSV sorted by timestamp</button>
-      <p class="fb" aria-live="polite"></p>
+  </section>
+
+  <!-- LEARN C: Scenario A/B + dynamic launch -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="c-kicker">Delivery · Scenario A vs B</p>
+    <h2 data-i18n="c-h2">Two B2B delivery models, and one course file for all tenants</h2>
+    <p class="section-sub" data-i18n="c-sub">Scenario A is a filtered read-only dashboard inside your LRS (SMB, standard tier). Scenario B forwards every statement matching the tenant to the client's own LRS in real time (enterprise, premium). And cmi5/xAPI publishing means one course file works for every tenant — the launch URL injects the credentials.</p>
+    <div class="card">
+      <span class="phase-label teach" data-i18n="ph-learn-c">Learn</span>
+      <div class="split">
+        <div class="split-card"><div class="sl" data-i18n="c-a-l">Scenario A — client dashboard</div><ul>
+          <li data-i18n="c-a-1">Filtered read-only access to their tenant; often white-labelled</li>
+          <li data-i18n="c-a-2">Scope: <code>statements/read</code> hard-filtered to their org</li>
+          <li data-i18n="c-a-3">Included in standard business plans</li></ul></div>
+        <div class="split-card b2b"><div class="sl" data-i18n="c-b-l">Scenario B — statement forwarding</div><ul>
+          <li data-i18n="c-b-1">Client gives their LRS endpoint + key + secret</li>
+          <li data-i18n="c-b-2">Every matching statement replicated via real-time HTTPS POST</li>
+          <li data-i18n="c-b-3">Premium / integration fee — custom infrastructure</li></ul></div>
+      </div>
+      <div class="code" aria-label="Dynamic Articulate launch URL" style="margin-top:16px;"><span class="cm"># One cmi5/xAPI build; the launch URL injects the tenant's credentials</span>
+https://yourmarketplace.com/courses/course-id/index.html
+  ?endpoint=<b>https://yourlrs.com/tenant_company_abc/</b>
+  &amp;auth=Basic BASE64_COMPANY_ABC_KEY
+  &amp;actor={...}</div>
     </div>
-  </div>
-</section>
 
-<!-- STEP 13 · SCORM Cloud: Reading SCORM Reports -->
-<section class="step" data-step="13">
-  <div class="card">
-    <div class="eyebrow">Phase 3 · Practical · SCORM Cloud</div>
-    <h2 class="display">SCORM Package on SCORM Cloud: Upload to Report</h2>
-    <p>SCORM Cloud (by Rustici Software — the company that maintained the SCORM specification) is the industry-standard platform for hosting and testing SCORM packages. It also accepts xAPI and cmi5, making it a neutral testing ground for any standard.</p>
-    <div class="anchor"><b>Portfolio evidence:</b> Ana Eslava-Graterol's SCORM Cloud case demonstrates upload → registration → report-reading for a production SCORM module, alongside the equivalent xAPI data from Veracity, to compare data richness directly.</div>
-
-    <h3>1. Upload Your Package</h3>
-    <ol>
-      <li>Publish your Articulate Rise or Storyline module → <strong>LMS → SCORM 1.2</strong> (or SCORM 2004) → export .zip</li>
-      <li>In SCORM Cloud: <strong>Courses → Add Course → Upload .zip</strong></li>
-      <li>SCORM Cloud validates the manifest (<code class="mono">imsmanifest.xml</code>) and reports any import errors before you deploy to production</li>
-      <li>The course is now hosted at a unique URL — share it or embed it in your LMS via the standard launch link</li>
-    </ol>
-
-    <h3>2. Create a Registration and Launch</h3>
-    <p>Each learner attempt is a <strong>Registration</strong> in SCORM Cloud. For testing your own package:</p>
-    <ul>
-      <li>Select the course → <strong>Launch for preview</strong> (creates a test registration for you)</li>
-      <li>Complete the module — SCORM Cloud records all cmi data exactly as a production LMS would</li>
-      <li>Return to the registration detail page to read the report</li>
-    </ul>
-
-    <h3>3. Read the Registration Report</h3>
-    <table>
-      <tr><th>SCORM field</th><th>SCORM 1.2 path</th><th>What it means</th></tr>
-      <tr><td>Completion</td><td><code class="mono">cmi.core.lesson_status</code></td><td>"passed", "failed", "completed", "incomplete", "not attempted"</td></tr>
-      <tr><td>Score</td><td><code class="mono">cmi.core.score.raw</code></td><td>Numeric score (0–100 by convention)</td></tr>
-      <tr><td>Time</td><td><code class="mono">cmi.core.session_time</code></td><td>HH:MM:SS — total time in content</td></tr>
-      <tr><td>Interaction detail</td><td><code class="mono">cmi.interactions.n.*</code></td><td>Per-question: id, type, response, result, latency</td></tr>
-    </table>
-    <div class="anchor"><b>SCORM 2004</b> separates completion from pass/fail: <code class="mono">cmi.completion_status</code> ("completed" / "incomplete") and <code class="mono">cmi.success_status</code> ("passed" / "failed") are independent fields. Score uses <code class="mono">cmi.score.scaled</code> (0–1 range). Time uses ISO 8601 duration. The split is SCORM 2004's most important structural change.</div>
-
-    <h3>4. When SCORM Cloud Beats Your LMS for Diagnosis</h3>
-    <ul>
-      <li>Your LMS reports "failed" but learners say they answered correctly — SCORM Cloud shows the raw <code class="mono">cmi.interactions</code> per question, so you can see exactly what response the SCORM package recorded</li>
-      <li>Suspect a publish error — SCORM Cloud's import validator flags manifest or packaging issues before production</li>
-      <li>Comparing standards — test the same content as SCORM 1.2, then as cmi5, to see the data richness difference</li>
-    </ul>
-
-    <h3>5. xAPI vs SCORM: Data Richness Comparison</h3>
-    <table>
-      <tr><th>Dimension</th><th>SCORM (via SCORM Cloud)</th><th>xAPI (via Veracity LRS)</th></tr>
-      <tr><td>Granularity</td><td>Module-level + discrete interactions</td><td>Any event — video pause, page hover, chat message</td></tr>
-      <tr><td>Actor context</td><td>Logged-in LMS user only</td><td>Any actor, any device, offline via queue</td></tr>
-      <tr><td>Verb vocabulary</td><td>Fixed (passed / failed / completed)</td><td>Open — ADL registry + custom extensions</td></tr>
-      <tr><td>Analysis</td><td>Built-in reports</td><td>Query language over raw statements</td></tr>
-    </table>
-
-    <div class="quiz" data-xp="20">
-      <p class="qq">A SCORM module shows "failed" in your LMS, but learners say they answered correctly. What does SCORM Cloud give you that your LMS does not?</p>
-      <button class="opt" data-ok="0">The ability to override the completion status directly</button>
-      <button class="opt" data-ok="1">Raw <code class="mono">cmi.interactions</code> data showing exactly which question was marked incorrect and what response the package recorded</button>
-      <button class="opt" data-ok="0">An automatic re-grade with a different passing threshold</button>
-      <p class="fb" aria-live="polite"></p>
+    <div class="practice" id="p3">
+      <div class="practice-head"><span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do3">Advise it</span><span class="practice-status" data-i18n="ps3">Not yet cleared</span></div>
+      <p class="practice-intro" data-i18n="p3-intro">A prospect asks three questions on a sales call. Pick the right recommendation.</p>
+      <div class="q-host"></div>
     </div>
-    <div class="quiz" data-xp="20">
-      <p class="qq">In SCORM 2004, which field tells you a learner finished the content — independent of whether they passed the assessment?</p>
-      <button class="opt" data-ok="0"><code class="mono">cmi.success_status</code></button>
-      <button class="opt" data-ok="1"><code class="mono">cmi.completion_status</code></button>
-      <button class="opt" data-ok="0"><code class="mono">cmi.core.lesson_status</code></button>
-      <p class="fb" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- STEP 14 · Completion -->
-<section class="step" data-step="14">
-  <div class="card" style="text-align:center;">
-    <div class="eyebrow">Module Complete</div>
-    <h2 class="display">Assessment Summary</h2>
-    <p style="font-size:1.1rem;margin-bottom:8px;">Questions correct: <strong id="finalScore">—</strong></p>
-    <p id="finalMsg" style="margin:8px 0 20px;color:var(--navy);"></p>
-    <div class="anchor" style="text-align:left;">
-      <b>Next actions:</b>
-      <ul style="margin:8px 0 0 18px;">
-        <li>Open Veracity LRS (free tier), create two LRS Spaces (B2C + one test B2B tenant), and work through the Step 12 walkthrough — produce a one-page redesign recommendation from real statement data</li>
-        <li>Upload a SCORM module to SCORM Cloud and inspect the raw <code class="mono">cmi.interactions</code> data as shown in Step 13</li>
-        <li>Publish one Articulate Rise module as cmi5 and test the dynamic launch URL with both tenant credentials</li>
-        <li>Write the backend <code class="mono">/api/lrs/statements</code> route in your framework of choice</li>
-        <li>Configure one Statement Forwarding rule to a second LRS Space to simulate Scenario B end-to-end</li>
-      </ul>
+  <!-- LEARN D: reading reports → recommendation -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="d-kicker">Evidence · report to recommendation</p>
+    <h2 data-i18n="d-h2">Reading the reports into a one-page redesign recommendation</h2>
+    <p class="section-sub" data-i18n="d-sub">Patterns point, they do not diagnose. A drop-off at screen 7 is a hypothesis, not a verdict. The one-page recommendation cites the observed pattern, states a hypothesis, proposes one design change, and names the xAPI event that would confirm it worked.</p>
+    <div class="card">
+      <span class="phase-label teach" data-i18n="ph-learn-d">Learn</span>
+      <h4 data-i18n="d-rec-h">The one-page recommendation — four lines</h4>
+      <ol style="font-size:14px;">
+        <li data-i18n="d-rec-1"><strong>Pattern observed</strong> — verb + activity + date range (e.g. "23 actors <code>attempted</code> module 3; 14 never sent <code>completed</code>").</li>
+        <li data-i18n="d-rec-2"><strong>Hypothesis</strong> — one sentence of why (e.g. "screen 7 presents four concepts at once — cognitive load").</li>
+        <li data-i18n="d-rec-3"><strong>Recommendation</strong> — one specific design change.</li>
+        <li data-i18n="d-rec-4"><strong>Measurement</strong> — the xAPI event that would confirm it (e.g. a rise in <code>completed</code> for activity 3 within 30 days).</li>
+      </ol>
+      <div class="callout" style="margin-top:14px;">
+        <strong data-i18n="d-cl-l">SCORM 2004 split:</strong> <span data-i18n="d-cl-t">SCORM 2004 separates finishing from passing — <code>cmi.completion_status</code> ("completed"/"incomplete") is independent of <code>cmi.success_status</code> ("passed"/"failed"). xAPI goes further: any event, any device, open verbs, queryable raw statements.</span>
+      </div>
     </div>
-  </div>
-</section>
+
+    <div class="practice" id="p4">
+      <div class="practice-head"><span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do4">Read it</span><span class="practice-status" data-i18n="ps4">Not yet cleared</span></div>
+      <p class="practice-intro" data-i18n="p4-intro">Three report readings. Pick the correct next step.</p>
+      <div class="q-host"></div>
+    </div>
+  </section>
+
+  <!-- MASTERY GATE -->
+  <section class="gate">
+    <div class="gate-panel" id="gatePanel">
+      <div class="gate-h" data-i18n="gate-h">Mastery gate</div>
+      <p class="gate-sub" data-i18n="gate-sub">Completing is not passing. This gate opens only when your architecture decisions are right in all four practices — it counts real correctness, not attempts. Retry as often as you need — no penalty.</p>
+      <div class="gate-checks" id="gateChecks"></div>
+      <button class="gate-btn" id="gateBtn" type="button" aria-disabled="true" disabled><span data-i18n="gate-btn-wait">Pass the four practices to unlock</span></button>
+      <p class="gate-attempts" data-i18n="gate-attempts">Attempts are logged but never counted against you.</p>
+      <div class="mastery-badge" id="masteryBadge" role="status" aria-live="polite">
+        <div class="mb-h" data-i18n="mb-h">✓ Mastery reached — you can design a multi-tenant LRS</div>
+        <p class="mb-p" data-i18n="mb-p">This proves Kirkpatrick Level 2 (learning): you can isolate tenants, compose a GDPR-by-design statement, advise Scenario A vs B, and read a report into a recommendation. Level 3 — a live LRS with Spaces, dynamic launch and a published recommendation — is the deliverable you build in your own tools. The export below is a real, spec-valid xAPI statement generated from your run with a pseudonymised actor: the page instruments itself exactly as the track teaches.</p>
+        <div class="gate-actions">
+          <button class="ghost-btn" id="exportBtn" type="button" data-i18n="mb-export">⭳ Download my xAPI statement (JSON)</button>
+          <a class="ghost-btn" href="https://profeanaeslavaedtech.github.io/portofolio/" data-i18n="mb-portfolio">Portfolio →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFLINE DELIVERABLE -->
+  <section class="section" style="padding-top:34px;">
+    <p class="section-kicker" data-i18n="ext-kicker">Production deliverable · off-screen</p>
+    <h2 data-i18n="ext-h2">Stand up the LRS and write the recommendation</h2>
+    <p class="section-sub" data-i18n="ext-sub">A page can verify every decision; the artefact that proves the skill is a live hybrid LRS and a published recommendation. Build this in your own tools and verify it in Veracity and SCORM Cloud.</p>
+    <div class="ext-box">
+      <h4 data-i18n="ext-box-h">Build this, then verify:</h4>
+      <ol>
+        <li data-i18n="ext1">In <strong>Veracity</strong>, create two <strong>LRS Spaces</strong> ("B2C Main" and "ClientCo"); note each endpoint, key and secret.</li>
+        <li data-i18n="ext2">Publish one Articulate course as <strong>cmi5/xAPI</strong> and launch it with each Space's dynamic URL — confirm statements land in the right Space only.</li>
+        <li data-i18n="ext3">Upload the same content as <strong>SCORM</strong> to <strong>SCORM Cloud</strong>; read the registration report and compare data richness with the xAPI view.</li>
+        <li data-i18n="ext4">Write the <strong>one-page redesign recommendation</strong> — pattern → hypothesis → change → measurement — from a real Veracity report.</li>
+      </ol>
+    </div>
+    <div class="callout amber" style="margin-top:18px;">
+      <strong data-i18n="ext-honest-l">Why it's off-screen:</strong> <span data-i18n="ext-honest-t">A static page cannot provision tenants, forward statements, or persist to a real LRS. The honest design verifies the architecture judgment here and emits one real pseudonymised statement to a file; the live platform you build and test in Veracity and SCORM Cloud.</span>
+    </div>
+    <p class="section-sub" style="margin-top:16px;font-size:13.5px;" data-i18n="ext-note">A guided walkthrough (LRS Space setup, forwarding-rule config, recommendation template in Ocean Ink) is planned as a follow-up and is not built yet.</p>
+  </section>
 
 </main>
 
-<nav>
-  <div class="nav-inner">
-    <button class="btn ghost" id="back" disabled>Back</button>
-    <span class="stepcount" id="count">Step 1 of 13</span>
-    <button class="btn primary" id="next">Begin</button>
-  </div>
-</nav>
+<footer class="page-footer">
+  <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="btn-nav" data-i18n="footer-back">← Bootcamp</a>
+  <a href="https://profeanaeslavaedtech.github.io/portofolio/" class="btn-nav filled" data-i18n="footer-portfolio">Portfolio →</a>
+</footer>
 
-<script>
-(function(){
-  var steps = document.querySelectorAll('.step');
-  var total = steps.length;
-  var i = 0;
-  var backBtn = document.getElementById('back');
-  var nextBtn = document.getElementById('next');
-  var countEl = document.getElementById('count');
-  var segs = document.querySelectorAll('.rail .seg');
-  var labels = document.getElementById('railLabels').children;
-
-  function buildXAPIStmt(qEl, responseText, correct, maxXP){
-    var allQ = document.querySelectorAll('.quiz');
-    var idx = Array.prototype.indexOf.call(allQ, qEl) + 1;
-    var qqEl = qEl.querySelector('.qq');
-    var desc = qqEl ? qqEl.textContent.replace(/\s+/g,' ').trim() : '';
-    if(desc.length > 80) desc = desc.substring(0,77) + '…';
-    return {
-      actor: { name: 'Learner', mbox: 'mailto:learner@example.com' },
-      verb: {
-        id: 'http://adlnet.gov/expapi/verbs/answered',
-        display: { 'en-US': 'answered' }
-      },
-      object: {
-        id: 'https://bootcamp.profeanaeslavaedtech.com/lrs/quiz/q' + idx,
-        definition: {
-          type: 'http://adlnet.gov/expapi/activities/cmi.interaction',
-          interactionType: 'choice',
-          description: { 'en-US': desc }
-        }
-      },
-      result: {
-        success: correct,
-        score: { scaled: correct ? 1.0 : 0.0, raw: correct ? 1 : 0, min: 0, max: 1 },
-        response: responseText.replace(/\s+/g,' ').trim().substring(0, 100)
-      },
-      timestamp: new Date().toISOString()
-    };
-  }
-
-  function show(n){
-    steps[i].classList.remove('active');
-    i = n;
-    steps[i].classList.add('active');
-    window.scrollTo({top:0,behavior:'auto'});
-    backBtn.disabled = (i === 0);
-    nextBtn.textContent = i === 0 ? 'Begin' : (i === total-1 ? 'Restart' : 'Continue');
-    countEl.textContent = 'Step ' + (i+1) + ' of ' + total;
-    var r = Math.min(6, Math.floor(i * 7 / total));
-    segs.forEach(function(s,k){ s.classList.toggle('done', k <= r && i > 0); });
-    for(var k=0;k<labels.length;k++){ labels[k].classList.toggle('now', k===r && i>0); }
-    if(i === total-1) finish();
-  }
-
-  nextBtn.addEventListener('click', function(){
-    if(i === total-1){ location.reload(); return; }
-    show(i+1);
-  });
-  backBtn.addEventListener('click', function(){ if(i>0) show(i-1); });
-
-  document.querySelectorAll('.quiz').forEach(function(q){
-    var opts = q.querySelectorAll('.opt');
-    var fb = q.querySelector('.fb');
-    var award = parseInt(q.getAttribute('data-xp'),10)||0;
-    var done = false;
-    opts.forEach(function(o){
-      o.addEventListener('click',function(){
-        if(done) return;
-        done = true;
-        var ok = o.getAttribute('data-ok') === '1';
-        opts.forEach(function(x){
-          x.disabled = true;
-          if(x.getAttribute('data-ok')==='1') x.classList.add('right');
-        });
-        if(ok){
-          fb.className='fb show good';
-          fb.textContent='Correct';
-        } else {
-          o.classList.add('wrong');
-          fb.className='fb show bad';
-          fb.innerHTML='Not quite — the highlighted answer is the keeper.<span class="why">Re-read the card above before the post-test.</span>';
-        }
-        var stmt = buildXAPIStmt(q, o.textContent, ok, award);
-        var det = document.createElement('details');
-        det.style.marginTop = '10px';
-        var sum = document.createElement('summary');
-        sum.style.fontSize = '.8rem';
-        sum.textContent = '↳ xAPI statement generated';
-        var pre = document.createElement('pre');
-        pre.style.marginTop = '8px';
-        pre.textContent = JSON.stringify(stmt, null, 2);
-        det.appendChild(sum);
-        det.appendChild(pre);
-        q.appendChild(det);
-      });
-    });
-  });
-
-  function finish(){
-    var quizzes = document.querySelectorAll('.quiz');
-    var correct = 0;
-    quizzes.forEach(function(q){
-      var rightBtn = q.querySelector('.opt.right');
-      if(rightBtn) correct++;
-    });
-    var total_q = quizzes.length;
-    document.getElementById('finalScore').textContent = correct + ' / ' + total_q;
-    var pct = total_q > 0 ? correct / total_q : 0;
-    var msg;
-    if(pct >= 0.85){ msg = 'Strong performance — you can design and defend this system in a client conversation.'; }
-    else if(pct >= 0.65){ msg = 'Solid understanding. One more pass through the implementation steps and you are ready to present this architecture.'; }
-    else { msg = 'Good start. Run the module again — revisit the cards on any question you missed.'; }
-    document.getElementById('finalMsg').textContent = msg;
-  }
-
-  show(0);
-})();
-</script>
 <script>
 window.PAGE_I18N = {
-  en: { 'brand-role': 'LXD · LQA · AI Governance', 'nav-back': 'Bootcamp' },
-  es: { 'brand-role': 'LXD · LQA · Gobernanza de IA', 'nav-back': 'Bootcamp' }
-};
-</script>
-<script>
-(function(){
-  var btn=document.getElementById('oi-theme-btn');
-  if(!btn)return;
-  var root=document.documentElement;
-  var cycle=['dark','light','system'];
-  var nextLabel={dark:'Light',light:'Auto',system:'Dark'};
-  var saved=localStorage.getItem('oi-theme')||'dark';
-  function apply(t){
-    if(t==='system') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme',t);
-    var ni=(cycle.indexOf(t)+1)%cycle.length;
-    btn.textContent=nextLabel[cycle[ni]];
-    localStorage.setItem('oi-theme',t);
-    saved=t;
+  en: {
+    'brand-role':'LXD · LQA · AI Governance','nav-back':'Bootcamp','breadcrumb':'← Bootcamp Hub',
+    'tag':'Design the data architecture','page-h1':'Designing a <em>multi-tenant LRS</em>',
+    'page-sub':'A platform that serves retail learners (B2C) and corporate clients (B2B) at once can\'t use one flat endpoint. Here you make the architect\'s decisions — isolation, actor identity, scopes, delivery scenarios, reading the reports — practised with feedback until a mastery gate confirms you can design it, not just recognise it.',
+    'meta1':'4 design practices with feedback','meta2':'~40 min','meta3':'Mastery gate','meta4':'EN / ES','prog-label':'Mastery',
+    'ctx-kicker':'Why this matters','ctx-h2':'A hybrid marketplace is a data-architecture problem',
+    'ctx-sub':'To go from prototype to commercial platform, your Learning Record Store must serve retail learners and corporate clients at the same time without mixing data — multi-tenancy, scopes, statement forwarding and dynamic Articulate launch. One flat endpoint fails the moment a corporate client asks "can our HR see only our employees?"',
+    'ctx-cl-l':'The honest frame:','ctx-cl-t':'A static page can rehearse every architecture decision — isolation, actor identity, scopes, Scenario A vs B, reading a report into a recommendation. What it can\'t do is stand up a production LRS. The judgment is practised here; the LRS Spaces, the dynamic launch and the one-page recommendation you build in your own tools.',
+    'a-kicker':'Foundation · isolation','a-h2':'B2C vs B2B — and the four architecture requirements',
+    'a-sub':'B2C is about the individual learner; B2B is about the organisation, which owns the right to see its employees\' data without seeing anyone else\'s. The <code>tenant_id</code> is the architectural spine — every statement, filter, forwarding rule and launch URL traces back to it.',
+    'ph-learn-a':'Learn','a-b2c-l':'B2C — individual consumers','a-b2c-1':'Buys with a personal email; tracks own progress and certificates','a-b2c-2':'Traffic: predictable, steady stream',
+    'a-b2b-l':'B2B — corporate clients','a-b2b-1':'Buys seat licences; HR sees only their employees, isolated from other firms','a-b2b-2':'Traffic: sudden spikes (e.g. 5,000 users by Friday)',
+    'a-req-h':'Four architecture requirements',
+    'a-r1':'<strong>Multi-tenancy</strong> — each B2B client gets an isolated tenant at its own endpoint (<code>yourlrs.com/company-a/</code>) with a unique API key & secret. Company A can never query Company B.',
+    'a-r2':'<strong>Actor identification</strong> — B2C by personal email; B2B must use corporate identifiers (account IDs, enterprise OpenIDs) that map to the employer\'s tenant roster.',
+    'a-r3':'<strong>Permission scoping (xAPI scopes)</strong> — B2C: <code>statements/write:own</code>; B2B manager: <code>statements/read</code> hard-filtered to their org; platform admin: full scope.',
+    'a-r4':'<strong>Auto-scaling ingestion</strong> — handle B2B bursts without dropping concurrent B2C statement packets.',
+    'ph-do1':'Decide it','ps1':'Not yet cleared','p1-intro':'Make the isolation decisions. Wrong picks turn amber — read why, then retry. No penalty.',
+    'b-kicker':'Core · identity & the statement','b-h2':'Composing the statement: tenant routing and a GDPR-by-design actor',
+    'b-sub':'For custom UI events, your frontend injects the <code>tenant_id</code> into <code>context.extensions</code> — that\'s what the LRS reads to route to the right tenant. And the actor is identified by a pseudonymised account, not a personal email: GDPR-by-design, the way this track treats identity.',
+    'ph-learn-b':'Learn','b-cl-l':'Security rule:','b-cl-t':'the frontend never holds LRS API keys. It POSTs to your own backend (<code>/api/lrs/statements</code>), which validates the session, resolves the <code>tenant_id</code>, injects the correct credentials, and forwards to the LRS. The browser never touches the LRS directly.',
+    'ph-do2':'Build it','ps2':'Not yet cleared','p2-intro':'Compose the statement for a B2B corporate learner — pick the right identity, routing and send path.',
+    'c-kicker':'Delivery · Scenario A vs B','c-h2':'Two B2B delivery models, and one course file for all tenants',
+    'c-sub':'Scenario A is a filtered read-only dashboard inside your LRS (SMB, standard tier). Scenario B forwards every statement matching the tenant to the client\'s own LRS in real time (enterprise, premium). And cmi5/xAPI publishing means one course file works for every tenant — the launch URL injects the credentials.',
+    'ph-learn-c':'Learn','c-a-l':'Scenario A — client dashboard','c-a-1':'Filtered read-only access to their tenant; often white-labelled','c-a-2':'Scope: <code>statements/read</code> hard-filtered to their org','c-a-3':'Included in standard business plans',
+    'c-b-l':'Scenario B — statement forwarding','c-b-1':'Client gives their LRS endpoint + key + secret','c-b-2':'Every matching statement replicated via real-time HTTPS POST','c-b-3':'Premium / integration fee — custom infrastructure',
+    'ph-do3':'Advise it','ps3':'Not yet cleared','p3-intro':'A prospect asks three questions on a sales call. Pick the right recommendation.',
+    'd-kicker':'Evidence · report to recommendation','d-h2':'Reading the reports into a one-page redesign recommendation',
+    'd-sub':'Patterns point, they do not diagnose. A drop-off at screen 7 is a hypothesis, not a verdict. The one-page recommendation cites the observed pattern, states a hypothesis, proposes one design change, and names the xAPI event that would confirm it worked.',
+    'ph-learn-d':'Learn','d-rec-h':'The one-page recommendation — four lines',
+    'd-rec-1':'<strong>Pattern observed</strong> — verb + activity + date range (e.g. "23 actors <code>attempted</code> module 3; 14 never sent <code>completed</code>").',
+    'd-rec-2':'<strong>Hypothesis</strong> — one sentence of why (e.g. "screen 7 presents four concepts at once — cognitive load").',
+    'd-rec-3':'<strong>Recommendation</strong> — one specific design change.',
+    'd-rec-4':'<strong>Measurement</strong> — the xAPI event that would confirm it (e.g. a rise in <code>completed</code> for activity 3 within 30 days).',
+    'd-cl-l':'SCORM 2004 split:','d-cl-t':'SCORM 2004 separates finishing from passing — <code>cmi.completion_status</code> ("completed"/"incomplete") is independent of <code>cmi.success_status</code> ("passed"/"failed"). xAPI goes further: any event, any device, open verbs, queryable raw statements.',
+    'ph-do4':'Read it','ps4':'Not yet cleared','p4-intro':'Three report readings. Pick the correct next step.',
+    'gate-h':'Mastery gate','gate-sub':'Completing is not passing. This gate opens only when your architecture decisions are right in all four practices — it counts real correctness, not attempts. Retry as often as you need — no penalty.',
+    'gate-btn-wait':'Pass the four practices to unlock','gate-attempts':'Attempts are logged but never counted against you.',
+    'mb-h':'✓ Mastery reached — you can design a multi-tenant LRS',
+    'mb-p':'This proves Kirkpatrick Level 2 (learning): you can isolate tenants, compose a GDPR-by-design statement, advise Scenario A vs B, and read a report into a recommendation. Level 3 — a live LRS with Spaces, dynamic launch and a published recommendation — is the deliverable you build in your own tools. The export below is a real, spec-valid xAPI statement generated from your run with a pseudonymised actor: the page instruments itself exactly as the track teaches.',
+    'mb-export':'⭳ Download my xAPI statement (JSON)','mb-portfolio':'Portfolio →',
+    'ext-kicker':'Production deliverable · off-screen','ext-h2':'Stand up the LRS and write the recommendation',
+    'ext-sub':'A page can verify every decision; the artefact that proves the skill is a live hybrid LRS and a published recommendation. Build this in your own tools and verify it in Veracity and SCORM Cloud.',
+    'ext-box-h':'Build this, then verify:',
+    'ext1':'In <strong>Veracity</strong>, create two <strong>LRS Spaces</strong> ("B2C Main" and "ClientCo"); note each endpoint, key and secret.',
+    'ext2':'Publish one Articulate course as <strong>cmi5/xAPI</strong> and launch it with each Space\'s dynamic URL — confirm statements land in the right Space only.',
+    'ext3':'Upload the same content as <strong>SCORM</strong> to <strong>SCORM Cloud</strong>; read the registration report and compare data richness with the xAPI view.',
+    'ext4':'Write the <strong>one-page redesign recommendation</strong> — pattern → hypothesis → change → measurement — from a real Veracity report.',
+    'ext-honest-l':'Why it\'s off-screen:','ext-honest-t':'A static page cannot provision tenants, forward statements, or persist to a real LRS. The honest design verifies the architecture judgment here and emits one real pseudonymised statement to a file; the live platform you build and test in Veracity and SCORM Cloud.',
+    'ext-note':'A guided walkthrough (LRS Space setup, forwarding-rule config, recommendation template in Ocean Ink) is planned as a follow-up and is not built yet.',
+    'footer-back':'← Bootcamp','footer-portfolio':'Portfolio →'
+  },
+  es: {
+    'brand-role':'LXD · LQA · Gobernanza de IA','nav-back':'Bootcamp','breadcrumb':'← Centro del Bootcamp',
+    'tag':'Diseña la arquitectura de datos','page-h1':'Diseñar un <em>LRS multicliente</em>',
+    'page-sub':'Una plataforma que sirve a la vez a aprendices de retail (B2C) y a clientes corporativos (B2B) no puede usar un endpoint plano. Aquí tomas las decisiones del arquitecto — aislamiento, identidad del actor, scopes, escenarios de entrega, leer los informes — practicadas con feedback hasta que un candado de dominio confirme que sabes diseñarlo, no solo reconocerlo.',
+    'meta1':'4 prácticas de diseño con feedback','meta2':'~40 min','meta3':'Candado de dominio','meta4':'EN / ES','prog-label':'Dominio',
+    'ctx-kicker':'Por qué importa','ctx-h2':'Un marketplace híbrido es un problema de arquitectura de datos',
+    'ctx-sub':'Para pasar de prototipo a plataforma comercial, tu Learning Record Store debe servir a la vez a aprendices de retail y a clientes corporativos sin mezclar datos — multi-tenancy, scopes, statement forwarding y lanzamiento dinámico de Articulate. Un endpoint plano falla en cuanto un cliente corporativo pregunta "¿puede nuestro RR. HH. ver solo a nuestros empleados?"',
+    'ctx-cl-l':'El marco honesto:','ctx-cl-t':'Una página estática puede ensayar cada decisión de arquitectura — aislamiento, identidad del actor, scopes, Scenario A vs B, leer un informe hasta una recomendación. Lo que no puede es levantar un LRS de producción. El criterio se practica aquí; los LRS Spaces, el lanzamiento dinámico y la recomendación de una página los construyes en tus propias herramientas.',
+    'a-kicker':'Fundamento · aislamiento','a-h2':'B2C vs B2B — y los cuatro requisitos de arquitectura',
+    'a-sub':'B2C va del aprendiz individual; B2B va de la organización, que tiene derecho a ver los datos de sus empleados sin ver los de nadie más. El <code>tenant_id</code> es la columna vertebral — cada enunciado, filtro, regla de reenvío y URL de lanzamiento vuelve a él.',
+    'ph-learn-a':'Aprende','a-b2c-l':'B2C — consumidores individuales','a-b2c-1':'Compra con un correo personal; rastrea su propio progreso y certificados','a-b2c-2':'Tráfico: flujo predecible y constante',
+    'a-b2b-l':'B2B — clientes corporativos','a-b2b-1':'Compra licencias por asiento; RR. HH. ve solo a sus empleados, aislado de otras empresas','a-b2b-2':'Tráfico: picos repentinos (p. ej. 5.000 usuarios para el viernes)',
+    'a-req-h':'Cuatro requisitos de arquitectura',
+    'a-r1':'<strong>Multi-tenancy</strong> — cada cliente B2B tiene un tenant aislado en su propio endpoint (<code>yourlrs.com/company-a/</code>) con una API key y secret únicos. La empresa A nunca puede consultar a la empresa B.',
+    'a-r2':'<strong>Identificación del actor</strong> — B2C por correo personal; B2B debe usar identificadores corporativos (account IDs, enterprise OpenIDs) que mapean al roster del tenant del empleador.',
+    'a-r3':'<strong>Scoping de permisos (xAPI scopes)</strong> — B2C: <code>statements/write:own</code>; manager B2B: <code>statements/read</code> filtrado en duro a su organización; admin de plataforma: scope completo.',
+    'a-r4':'<strong>Ingesta con auto-scaling</strong> — absorber los picos B2B sin perder paquetes de enunciados B2C concurrentes.',
+    'ph-do1':'Decídelo','ps1':'Aún sin superar','p1-intro':'Toma las decisiones de aislamiento. Las opciones erróneas se ponen ámbar — lee por qué y reintenta. Sin penalización.',
+    'b-kicker':'Núcleo · identidad y el enunciado','b-h2':'Componer el enunciado: ruteo por tenant y un actor GDPR-by-design',
+    'b-sub':'Para eventos de UI a medida, tu frontend inyecta el <code>tenant_id</code> en <code>context.extensions</code> — eso es lo que el LRS lee para rutear al tenant correcto. Y el actor se identifica por una cuenta pseudonimizada, no por un correo personal: GDPR-by-design, como este track trata la identidad.',
+    'ph-learn-b':'Aprende','b-cl-l':'Regla de seguridad:','b-cl-t':'el frontend nunca guarda las API keys del LRS. Hace POST a tu propio backend (<code>/api/lrs/statements</code>), que valida la sesión, resuelve el <code>tenant_id</code>, inyecta las credenciales correctas y reenvía al LRS. El navegador nunca toca el LRS directamente.',
+    'ph-do2':'Constrúyelo','ps2':'Aún sin superar','p2-intro':'Compón el enunciado para un aprendiz corporativo B2B — elige la identidad, el ruteo y la ruta de envío correctos.',
+    'c-kicker':'Entrega · Scenario A vs B','c-h2':'Dos modelos de entrega B2B, y un solo archivo de curso para todos los tenants',
+    'c-sub':'El Scenario A es un dashboard de solo lectura filtrado dentro de tu LRS (PYME, plan estándar). El Scenario B reenvía cada enunciado que coincide con el tenant al propio LRS del cliente en tiempo real (empresa, premium). Y publicar en cmi5/xAPI significa que un solo archivo de curso sirve para cada tenant — la URL de lanzamiento inyecta las credenciales.',
+    'ph-learn-c':'Aprende','c-a-l':'Scenario A — dashboard del cliente','c-a-1':'Acceso de solo lectura filtrado a su tenant; a menudo con marca blanca','c-a-2':'Scope: <code>statements/read</code> filtrado en duro a su organización','c-a-3':'Incluido en los planes de negocio estándar',
+    'c-b-l':'Scenario B — reenvío de enunciados','c-b-1':'El cliente da su endpoint de LRS + key + secret','c-b-2':'Cada enunciado coincidente se replica vía POST HTTPS en tiempo real','c-b-3':'Tarifa premium / de integración — infraestructura a medida',
+    'ph-do3':'Asesóralo','ps3':'Aún sin superar','p3-intro':'Un prospecto hace tres preguntas en una llamada de ventas. Elige la recomendación correcta.',
+    'd-kicker':'Evidencia · del informe a la recomendación','d-h2':'Leer los informes hasta una recomendación de rediseño de una página',
+    'd-sub':'Los patrones señalan, no diagnostican. Un drop-off en la pantalla 7 es una hipótesis, no un veredicto. La recomendación de una página cita el patrón observado, plantea una hipótesis, propone un cambio de diseño y nombra el evento xAPI que confirmaría que funcionó.',
+    'ph-learn-d':'Aprende','d-rec-h':'La recomendación de una página — cuatro líneas',
+    'd-rec-1':'<strong>Patrón observado</strong> — verbo + actividad + rango de fechas (p. ej. "23 actores <code>attempted</code> el módulo 3; 14 nunca enviaron <code>completed</code>").',
+    'd-rec-2':'<strong>Hipótesis</strong> — una frase del porqué (p. ej. "la pantalla 7 presenta cuatro conceptos a la vez — carga cognitiva").',
+    'd-rec-3':'<strong>Recomendación</strong> — un cambio de diseño específico.',
+    'd-rec-4':'<strong>Medición</strong> — el evento xAPI que lo confirmaría (p. ej. una subida de <code>completed</code> para la actividad 3 en 30 días).',
+    'd-cl-l':'La separación de SCORM 2004:','d-cl-t':'SCORM 2004 separa terminar de aprobar — <code>cmi.completion_status</code> ("completed"/"incomplete") es independiente de <code>cmi.success_status</code> ("passed"/"failed"). xAPI va más allá: cualquier evento, cualquier dispositivo, verbos abiertos, enunciados en crudo consultables.',
+    'ph-do4':'Léelo','ps4':'Aún sin superar','p4-intro':'Tres lecturas de informe. Elige el siguiente paso correcto.',
+    'gate-h':'Candado de dominio','gate-sub':'Completar no es aprobar. Este candado abre solo cuando tus decisiones de arquitectura son correctas en las cuatro prácticas — cuenta aciertos reales, no intentos. Reintenta tantas veces como necesites — sin penalización.',
+    'gate-btn-wait':'Supera las cuatro prácticas para desbloquear','gate-attempts':'Los intentos se registran pero nunca cuentan en tu contra.',
+    'mb-h':'✓ Dominio alcanzado — sabes diseñar un LRS multicliente',
+    'mb-p':'Esto prueba el nivel 2 de Kirkpatrick (aprendizaje): sabes aislar tenants, componer un enunciado GDPR-by-design, asesorar Scenario A vs B y leer un informe hasta una recomendación. El nivel 3 — un LRS en vivo con Spaces, lanzamiento dinámico y una recomendación publicada — es el entregable que construyes en tus propias herramientas. El export de abajo es un enunciado xAPI real y válido generado de tu recorrido con un actor pseudonimizado: la página se instrumenta a sí misma justo como enseña el track.',
+    'mb-export':'⭳ Descargar mi enunciado xAPI (JSON)','mb-portfolio':'Portafolio →',
+    'ext-kicker':'Entregable de producción · fuera de pantalla','ext-h2':'Levanta el LRS y escribe la recomendación',
+    'ext-sub':'Una página puede verificar cada decisión; el artefacto que prueba la habilidad es un LRS híbrido en vivo y una recomendación publicada. Constrúyelo en tus propias herramientas y verifícalo en Veracity y SCORM Cloud.',
+    'ext-box-h':'Construye esto y luego verifica:',
+    'ext1':'En <strong>Veracity</strong>, crea dos <strong>LRS Spaces</strong> ("B2C Main" y "ClientCo"); anota cada endpoint, key y secret.',
+    'ext2':'Publica un curso de Articulate como <strong>cmi5/xAPI</strong> y lánzalo con la URL dinámica de cada Space — confirma que los enunciados caen solo en el Space correcto.',
+    'ext3':'Sube el mismo contenido como <strong>SCORM</strong> a <strong>SCORM Cloud</strong>; lee el informe de registro y compara la riqueza de datos con la vista xAPI.',
+    'ext4':'Escribe la <strong>recomendación de rediseño de una página</strong> — patrón → hipótesis → cambio → medición — a partir de un informe real de Veracity.',
+    'ext-honest-l':'Por qué va fuera de pantalla:','ext-honest-t':'Una página estática no puede aprovisionar tenants, reenviar enunciados ni persistir en un LRS real. El diseño honesto verifica el criterio de arquitectura aquí y emite un enunciado real pseudonimizado a un archivo; la plataforma en vivo la construyes y pruebas en Veracity y SCORM Cloud.',
+    'ext-note':'Un recorrido guiado (configuración de LRS Spaces, regla de reenvío, plantilla de recomendación en Ocean Ink) está planificado como continuación y aún no está construido.',
+    'footer-back':'← Bootcamp','footer-portfolio':'Portafolio →'
   }
-  apply(saved);
-  btn.addEventListener('click',function(){apply(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
-})();
+};
 </script>
 
 <div id="brgCover" class="oip" role="region" aria-label="Why this training matters" data-pkey="lrs">
   <div class="oip-inner">
-    <p class="oip-kicker"><span class="i18n-en">Motivation layer · LRS Architecture</span><span class="i18n-es">Capa de motivación · Arquitectura de LRS</span></p>
+    <p class="oip-kicker"><span class="i18n-en">Design layer · LRS architecture</span><span class="i18n-es">Capa de diseño · arquitectura de LRS</span></p>
     <h1 class="oip-title"><span class="i18n-en">Designing a multi-tenant LRS is data architecture.</span><span class="i18n-es">Diseñar un LRS multicliente es arquitectura de datos.</span></h1>
-    <p class="oip-lead"><span class="i18n-en"><strong>From</strong> a hybrid B2C + B2B marketplace, <strong>you’ll learn to design</strong> a multi-tenant LRS with its identity schema, <strong>to generate</strong> dynamic xAPI statements, and <strong>to read</strong> the reports to write a one-page redesign recommendation.</span><span class="i18n-es"><strong>A partir de</strong> un marketplace híbrido B2C + B2B, <strong>aprenderás a diseñar</strong> un LRS multicliente con su esquema de identidad, <strong>a generar</strong> enunciados xAPI dinámicos y <strong>a leer</strong> los informes para escribir una recomendación de rediseño de una página.</span></p>
+    <p class="oip-lead"><span class="i18n-en">Here you make the architect's <strong>decisions</strong> — tenant isolation, a GDPR-by-design actor, scopes, Scenario A vs B, reading a report into a recommendation — with amber feedback and retries, until a <strong>mastery gate</strong> confirms you can design one. The live LRS and the published recommendation you build in your own tools.</span><span class="i18n-es">Aquí tomas las <strong>decisiones</strong> del arquitecto — aislamiento de tenants, un actor GDPR-by-design, scopes, Scenario A vs B, leer un informe hasta una recomendación — con feedback ámbar y reintentos, hasta que un <strong>candado de dominio</strong> confirma que sabes diseñar uno. El LRS en vivo y la recomendación publicada los construyes en tus propias herramientas.</span></p>
     <div class="oip-gate">
-      <p class="oip-a"><span class="i18n-en"><strong>This training is for you if</strong> you architect learning data and need one store to serve retail and corporate learners at once. If now isn’t your moment, that’s fine.</span><span class="i18n-es"><strong>Este training es para ti si</strong> diseñas la arquitectura de datos de aprendizaje y necesitas un solo almacén para clientes individuales y corporativos a la vez. Si ahora no es tu momento, no pasa nada.</span></p>
+      <p class="oip-a"><span class="i18n-en"><strong>This training is for you if</strong> you want to take a learning platform from prototype to commercial, serving B2C and B2B without mixing their data. If now isn't your moment, that's fine.</span><span class="i18n-es"><strong>Este training es para ti si</strong> quieres llevar una plataforma de aprendizaje de prototipo a comercial, sirviendo a B2C y B2B sin mezclar sus datos. Si ahora no es tu momento, no pasa nada.</span></p>
     </div>
-    <p class="oip-meta"><span class="i18n-en">15 steps · ~45 min · EN/ES</span><span class="i18n-es">15 pasos · ~45 min · EN/ES</span></p>
+    <p class="oip-meta"><span class="i18n-en">4 design practices · ~40 min · EN/ES · mastery gate</span><span class="i18n-es">4 prácticas de diseño · ~40 min · EN/ES · candado de dominio</span></p>
     <div class="oip-actions">
-      <button class="oip-btn oip-btn-primary" type="button" id="brgStart"><span class="i18n-en">Start the training →</span><span class="i18n-es">Empezar la formación →</span></button>
-      <a class="oip-btn oip-btn-ghost" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">I don’t need it</span><span class="i18n-es">No lo necesito</span></a>
+      <button class="oip-btn oip-btn-primary" type="button" id="brgStart"><span class="i18n-en">Start designing →</span><span class="i18n-es">Empezar a diseñar →</span></button>
+      <a class="oip-btn oip-btn-ghost" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">I don't need it</span><span class="i18n-es">No lo necesito</span></a>
     </div>
   </div>
 </div>
+
 <script>
+/* theme toggle */
+(function(){
+  var tb=document.getElementById('oi-theme-btn'); if(!tb)return;
+  var root=document.documentElement, cycle=['dark','light','system'], nextLabel={dark:'Light',light:'Auto',system:'Dark'}, saved;
+  try{saved=localStorage.getItem('oi-theme')||'dark';}catch(e){saved='dark';}
+  function applyTheme(t){ if(t==='system')root.removeAttribute('data-theme'); else root.setAttribute('data-theme',t);
+    tb.textContent=nextLabel[cycle[(cycle.indexOf(t)+1)%cycle.length]]; try{localStorage.setItem('oi-theme',t);}catch(e){} saved=t; }
+  applyTheme(saved); tb.addEventListener('click',function(){applyTheme(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
+})();
+</script>
+<script>
+/* cover */
 (function(){
   var c=document.getElementById('brgCover'); if(!c) return;
   var key='portada-seen:'+(c.getAttribute('data-pkey')||location.pathname);
   try{ if(sessionStorage.getItem(key)==='1'){ c.setAttribute('hidden',''); return; } }catch(e){}
-  function go(){
-    c.setAttribute('hidden','');
-    try{ sessionStorage.setItem(key,'1'); }catch(e){}
-    window.scrollTo(0,0);
-    var h=document.querySelector('h1:not(.oip-title)');
-    if(h){ h.setAttribute('tabindex','-1'); h.focus(); }
-    document.removeEventListener('keydown', onKey);
-  }
+  function go(){ c.setAttribute('hidden',''); try{ sessionStorage.setItem(key,'1'); }catch(e){} window.scrollTo(0,0);
+    var h=document.querySelector('h1:not(.oip-title)'); if(h){ h.setAttribute('tabindex','-1'); h.focus(); } document.removeEventListener('keydown', onKey); }
   function onKey(e){ if(e.key==='Escape') go(); }
   var s=document.getElementById('brgStart');
   if(s){ s.addEventListener('click',go); setTimeout(function(){ try{ s.focus(); }catch(e){} },60); }
   document.addEventListener('keydown', onKey);
 })();
 </script>
+<script>
+/* practice engine */
+(function(){
+  var T={ done:{en:'Cleared ✓',es:'Superada ✓'}, pending:{en:'Not yet cleared',es:'Aún sin superar'},
+    good:{en:'Correct.',es:'Correcto.'}, review:{en:'Needs review.',es:'Revisa.'} };
+  function twin(o){ return '<span class="i18n-en">'+o.en+'</span><span class="i18n-es">'+o.es+'</span>'; }
 
+  var DATA={
+    /* P1 — isolation decisions */
+    p1:{ items:[
+      { stem:{en:'Why can\'t you use one flat LRS endpoint for both B2C users and B2B corporate clients?',es:'¿Por qué no puedes usar un endpoint de LRS plano para los usuarios B2C y los clientes corporativos B2B a la vez?'},
+        options:[{en:'A flat endpoint is too slow for high statement volume',es:'Un endpoint plano es demasiado lento para gran volumen de enunciados'},{en:'You can\'t mix private consumer data with corporate client data in one unorganised bucket',es:'No puedes mezclar datos privados de consumidores con datos de clientes corporativos en un mismo bucket sin organizar'},{en:'xAPI forbids more than one actor type per store',es:'xAPI prohíbe más de un tipo de actor por almacén'}], correct:1,
+        why:{en:'Isolation is the point: a corporate client must see only its own employees. Volume is handled by auto-scaling, not by the flat/structured choice.',es:'El aislamiento es la clave: un cliente corporativo debe ver solo a sus empleados. El volumen se resuelve con auto-scaling, no con la elección plano/estructurado.'} },
+      { stem:{en:'A new corporate client signs. What must you provision before their employees start?',es:'Firma un nuevo cliente corporativo. ¿Qué debes aprovisionar antes de que empiecen sus empleados?'},
+        options:[{en:'A new physical server and database for that client',es:'Un nuevo servidor físico y base de datos para ese cliente'},{en:'An isolated tenant account with its own API key and secret',es:'Un tenant aislado con su propia API key y secret'},{en:'A shared admin login to your master LRS',es:'Un acceso de admin compartido a tu LRS maestro'}], correct:1,
+        why:{en:'Multi-tenancy means an isolated tenant per client — own endpoint, own key/secret — not separate hardware and never a shared master login.',es:'Multi-tenancy significa un tenant aislado por cliente — endpoint propio, key/secret propios — no hardware aparte ni un acceso maestro compartido.'} },
+      { stem:{en:'A user\'s <code>tenant_id</code> is <code>null</code>. What does that tell the platform at login?',es:'El <code>tenant_id</code> de un usuario es <code>null</code>. ¿Qué le dice eso a la plataforma al iniciar sesión?'},
+        options:[{en:'They are a B2C retail user — route to global LRS credentials',es:'Es un usuario B2C de retail — rutea a las credenciales del LRS global'},{en:'They are unverified — block the login',es:'No está verificado — bloquea el acceso'},{en:'They are a platform admin with full access',es:'Es un admin de plataforma con acceso completo'}], correct:0,
+        why:{en:'null tenant_id = B2C → global LRS. account_type and tenant_id drive the routing decision at login.',es:'tenant_id null = B2C → LRS global. account_type y tenant_id deciden el ruteo al iniciar sesión.'} },
+      { stem:{en:'A client mandates 5,000 employees finish a course by Friday. Which requirement does this stress?',es:'Un cliente obliga a 5.000 empleados a terminar un curso para el viernes. ¿Qué requisito pone a prueba?'},
+        options:[{en:'Multi-tenancy isolation',es:'El aislamiento multi-tenant'},{en:'Auto-scaling ingestion — absorb the B2B spike without dropping concurrent B2C statements',es:'La ingesta con auto-scaling — absorber el pico B2B sin perder enunciados B2C concurrentes'},{en:'Statement forwarding to an external LRS',es:'El reenvío de enunciados a un LRS externo'}], correct:1,
+        why:{en:'A sudden burst is the exact case auto-scaling ingestion exists for — keep B2C statements flowing while B2B spikes.',es:'Un pico repentino es justo el caso para el que existe la ingesta con auto-scaling — mantener los enunciados B2C mientras B2B se dispara.'} }
+    ]},
+    /* P2 — compose the statement (identity, routing, security) */
+    p2:{ items:[
+      { stem:{en:'Composing a statement for a B2B corporate learner, how should the <code>actor</code> be identified (GDPR-by-design)?',es:'Al componer un enunciado para un aprendiz corporativo B2B, ¿cómo debe identificarse el <code>actor</code> (GDPR-by-design)?'},
+        options:[{en:'<code>mbox: mailto:</code> their personal email',es:'<code>mbox: mailto:</code> su correo personal'},{en:'A pseudonymised <code>account</code> (tenant homePage + opaque user id)',es:'Una <code>account</code> pseudonimizada (homePage del tenant + id de usuario opaco)'},{en:'Their full name as a plain string',es:'Su nombre completo como cadena de texto'}], correct:1,
+        why:{en:'A pseudonymised account keeps the actor identifiable to the tenant without exposing a personal email — the GDPR-by-design identity this track uses.',es:'Una account pseudonimizada mantiene al actor identificable para el tenant sin exponer un correo personal — la identidad GDPR-by-design que usa este track.'} },
+      { stem:{en:'Where does the <code>tenant_id</code> go so the LRS can route the statement to the right tenant?',es:'¿Dónde va el <code>tenant_id</code> para que el LRS rutee el enunciado al tenant correcto?'},
+        options:[{en:'Into <code>context.extensions</code>',es:'En <code>context.extensions</code>'},{en:'Into the <code>verb.display</code> field',es:'En el campo <code>verb.display</code>'},{en:'Into the actor\'s name',es:'En el nombre del actor'}], correct:0,
+        why:{en:'The tenant extension in context.extensions is what the LRS reads to route — verb and actor carry no routing meaning.',es:'La extensión de tenant en context.extensions es lo que el LRS lee para rutear — verb y actor no cargan ruteo.'} },
+      { stem:{en:'A junior dev wants to put the LRS API secret in a JavaScript variable so the frontend calls the LRS directly. What\'s wrong?',es:'Un dev junior quiere poner el secret de la API del LRS en una variable de JavaScript para que el frontend llame al LRS directamente. ¿Qué está mal?'},
+        options:[{en:'JS variables are too slow for LRS calls',es:'Las variables JS son demasiado lentas para llamar al LRS'},{en:'Secrets in frontend code are readable by anyone — all LRS calls must be proxied through a server-side route',es:'Los secrets en código de frontend los puede leer cualquiera — todas las llamadas al LRS deben pasar por una ruta de servidor'},{en:'The LRS only accepts calls from servers, never browsers',es:'El LRS solo acepta llamadas de servidores, nunca de navegadores'}], correct:1,
+        why:{en:'Exposed secrets are the security hole. The frontend POSTs to /api/lrs/statements; the backend holds the credentials and forwards.',es:'Los secrets expuestos son el agujero de seguridad. El frontend hace POST a /api/lrs/statements; el backend guarda las credenciales y reenvía.'} },
+      { stem:{en:'A client asks: "do we need a separate course build per department for correct data routing?"',es:'Un cliente pregunta: "¿necesitamos un build de curso por departamento para rutear bien los datos?"'},
+        options:[{en:'Yes — one build per department',es:'Sí — un build por departamento'},{en:'No — one cmi5/xAPI build; the launch URL injects the tenant credentials at runtime',es:'No — un build cmi5/xAPI; la URL de lanzamiento inyecta las credenciales del tenant en tiempo de ejecución'},{en:'Only with Storyline; Rise needs one build per tenant',es:'Solo con Storyline; Rise necesita un build por tenant'}], correct:1,
+        why:{en:'One cmi5/xAPI file serves every tenant — the dynamic launch URL supplies endpoint, auth and actor per user. No duplicate builds.',es:'Un archivo cmi5/xAPI sirve a cada tenant — la URL de lanzamiento dinámica aporta endpoint, auth y actor por usuario. Sin builds duplicados.'} }
+    ]},
+    /* P3 — Scenario A/B advice */
+    p3:{ items:[
+      { stem:{en:'"We have 300 employees; our HR director wants to log in Fridays and see who completed what." Which scenario?',es:'"Tenemos 300 empleados; nuestra directora de RR. HH. quiere entrar los viernes y ver quién completó qué." ¿Qué escenario?'},
+        options:[{en:'Scenario A — a filtered read-only dashboard in your LRS, in the standard tier',es:'Scenario A — un dashboard de solo lectura filtrado en tu LRS, en el plan estándar'},{en:'Scenario B — a statement-forwarding pipe to their external LRS',es:'Scenario B — un pipe de reenvío de enunciados a su LRS externo'},{en:'Neither — email a weekly CSV',es:'Ninguno — enviar un CSV semanal por correo'}], correct:0,
+        why:{en:'They have no internal LRS and just want a login view — Scenario A, no forwarding pipe required.',es:'No tienen LRS interno y solo quieren una vista con login — Scenario A, sin pipe de reenvío.'} },
+      { stem:{en:'"We use Cornerstone for all HR data; learning completions must appear there automatically." Which scenario?',es:'"Usamos Cornerstone para todos los datos de RR. HH.; las finalizaciones deben aparecer allí automáticamente." ¿Qué escenario?'},
+        options:[{en:'Scenario A — provision them a sub-dashboard',es:'Scenario A — darles un sub-dashboard'},{en:'Scenario B — configure statement forwarding to their Cornerstone endpoint',es:'Scenario B — configurar reenvío de enunciados a su endpoint de Cornerstone'},{en:'Neither — they must drop Cornerstone',es:'Ninguno — deben abandonar Cornerstone'}], correct:1,
+        why:{en:'They own an external LRS/LMS and want real-time replication — Scenario B: collect their endpoint, key and secret, charge the integration fee.',es:'Tienen un LRS/LMS externo y quieren replicación en tiempo real — Scenario B: recoge su endpoint, key y secret, y cobra la tarifa de integración.'} },
+      { stem:{en:'What scope must a B2B client manager\'s portal access be limited to?',es:'¿A qué scope debe limitarse el acceso al portal de un manager de cliente B2B?'},
+        options:[{en:'Full scope across all tenants for benchmarking',es:'Scope completo en todos los tenants para hacer benchmark'},{en:'<code>statements/read</code> hard-filtered to their own organisation',es:'<code>statements/read</code> filtrado en duro a su propia organización'},{en:'<code>statements/write:own</code> like a B2C user',es:'<code>statements/write:own</code> como un usuario B2C'}], correct:1,
+        why:{en:'A client manager gets read-only, hard-filtered to their org — never other tenants or the B2C bucket.',es:'Un manager de cliente obtiene solo lectura, filtrada en duro a su organización — nunca otros tenants ni el bucket B2C.'} }
+    ]},
+    /* P4 — read report → recommendation */
+    p4:{ items:[
+      { stem:{en:'40% of actors who sent <code>attempted</code> for module 2 never sent <code>completed</code>. Correct next step?',es:'El 40% de los actores que enviaron <code>attempted</code> del módulo 2 nunca enviaron <code>completed</code>. ¿Siguiente paso correcto?'},
+        options:[{en:'Rewrite the entire module immediately',es:'Reescribir el módulo entero de inmediato'},{en:'Form a hypothesis about where the drop-off occurs, then investigate those specific screens',es:'Plantear una hipótesis de dónde ocurre el drop-off y luego investigar esas pantallas concretas'},{en:'Raise the passing score to force re-attempts',es:'Subir la nota de corte para forzar reintentos'}], correct:1,
+        why:{en:'Patterns point, they don\'t diagnose. A drop-off is a hypothesis — investigate the specific screens before changing anything.',es:'Los patrones señalan, no diagnostican. Un drop-off es una hipótesis — investiga las pantallas concretas antes de cambiar nada.'} },
+      { stem:{en:'Which view best reveals whether a specific screen (not the whole module) causes the drop-off?',es:'¿Qué vista revela mejor si una pantalla concreta (no todo el módulo) causa el drop-off?'},
+        options:[{en:'Activity → Completion (overall module rate only)',es:'Activity → Completion (solo la tasa global del módulo)'},{en:'Actor → Progress cross-referenced with Activity → Score for non-completers',es:'Actor → Progress cruzado con Activity → Score para quienes no completaron'},{en:'The raw statement CSV sorted by timestamp',es:'El CSV de enunciados en crudo ordenado por timestamp'}], correct:1,
+        why:{en:'Screen-level drop-off shows in individual journeys (Actor → Progress) cross-referenced with scores — the module rate alone can\'t localise it.',es:'El drop-off a nivel de pantalla aparece en los recorridos individuales (Actor → Progress) cruzados con las notas — la tasa del módulo sola no lo localiza.'} },
+      { stem:{en:'In SCORM 2004, which field tells you a learner finished the content — independent of whether they passed?',es:'En SCORM 2004, ¿qué campo te dice que un aprendiz terminó el contenido — independiente de si aprobó?'},
+        options:[{en:'<code>cmi.success_status</code>',es:'<code>cmi.success_status</code>'},{en:'<code>cmi.completion_status</code>',es:'<code>cmi.completion_status</code>'},{en:'<code>cmi.core.lesson_status</code>',es:'<code>cmi.core.lesson_status</code>'}], correct:1,
+        why:{en:'SCORM 2004 splits them: completion_status = finished; success_status = passed/failed. lesson_status is the single SCORM 1.2 field it replaced.',es:'SCORM 2004 los separa: completion_status = terminó; success_status = aprobó/suspendió. lesson_status es el único campo de SCORM 1.2 que sustituyó.'} }
+    ]}
+  };
+
+  var state={p1:[],p2:[],p3:[],p4:[]}, attempts=0, PR=['p1','p2','p3','p4'];
+  function buildItem(pid,idx,item,options){
+    var q=document.createElement('div'); q.className='q';
+    var stem=document.createElement('div'); stem.className='q-stem'; stem.innerHTML=twin(item.stem); q.appendChild(stem);
+    var opts=document.createElement('div'); opts.className='q-opts';
+    var fb=document.createElement('div'); fb.className='q-fb';
+    options.forEach(function(opt,oi){
+      var b=document.createElement('button'); b.type='button'; b.className='q-opt';
+      b.innerHTML='<span class="mk" aria-hidden="true"></span><span>'+twin(opt)+'</span>';
+      b.addEventListener('click',function(){
+        if(b.classList.contains('correct')) return; attempts++;
+        if(oi===item.correct){ b.classList.add('correct'); b.querySelector('.mk').textContent='✓';
+          Array.prototype.forEach.call(opts.children,function(x){ x.disabled=true; });
+          fb.className='q-fb show ok'; fb.innerHTML='<span class="fbk">'+twin(T.good)+'</span> '+twin(item.why);
+          state[pid][idx]=true; refresh();
+        } else { b.classList.add('wrong'); b.disabled=true; b.querySelector('.mk').textContent='–';
+          fb.className='q-fb show review'; fb.innerHTML='<span class="fbk">'+twin(T.review)+'</span> '+twin(item.why); }
+      });
+      opts.appendChild(b);
+    });
+    q.appendChild(opts); q.appendChild(fb); return q;
+  }
+  PR.forEach(function(pid){ var d=DATA[pid], host=document.querySelector('#'+pid+' .q-host'); if(!host)return;
+    d.items.forEach(function(item,idx){ state[pid][idx]=false; host.appendChild(buildItem(pid,idx,item,d.options?d.options:item.options)); }); });
+
+  var checksHost=document.getElementById('gateChecks');
+  var CL={ p1:{en:'Tenant isolation',es:'Aislamiento de tenants'}, p2:{en:'Compose the statement',es:'Componer el enunciado'}, p3:{en:'Scenario A vs B',es:'Scenario A vs B'}, p4:{en:'Read report → recommendation',es:'Informe → recomendación'} };
+  PR.forEach(function(pid){ var row=document.createElement('div'); row.className='gate-check'; row.id='gc-'+pid; row.innerHTML='<span class="dot" aria-hidden="true"></span>'+twin(CL[pid]); checksHost.appendChild(row); });
+
+  var gateBtn=document.getElementById('gateBtn'), gatePanel=document.getElementById('gatePanel'), badge=document.getElementById('masteryBadge'), pfill=document.getElementById('pfill'), pcount=document.getElementById('pcount');
+  function cleared(pid){ return state[pid].length>0 && state[pid].every(Boolean); }
+  function refresh(){ var n=0;
+    PR.forEach(function(pid){ var c=cleared(pid); if(c)n++;
+      var st=document.querySelector('#'+pid+' .practice-status'); if(st){ st.classList.toggle('done',c); st.innerHTML=c?twin(T.done):twin(T.pending); }
+      var gc=document.getElementById('gc-'+pid); if(gc) gc.classList.toggle('on',c); });
+    pcount.textContent=n; pfill.style.width=(n/4*100)+'%';
+    if(n===4){ gateBtn.classList.add('ready'); gateBtn.disabled=false; gateBtn.setAttribute('aria-disabled','false'); gateBtn.querySelector('span').innerHTML=twin({en:'Mark training complete',es:'Marcar training como completo'}); }
+  }
+  gateBtn.addEventListener('click',function(){ if(gateBtn.disabled)return; gatePanel.classList.add('open'); badge.classList.add('show');
+    gateBtn.querySelector('span').innerHTML=twin({en:'✓ Completed',es:'✓ Completado'}); badge.setAttribute('tabindex','-1'); try{badge.focus();}catch(e){} });
+
+  /* Honest instrumentation: a real, spec-valid xAPI statement with a pseudonymised actor (GDPR-by-design). */
+  var exportBtn=document.getElementById('exportBtn');
+  if(exportBtn) exportBtn.addEventListener('click',function(){
+    var cle=PR.reduce(function(s,p){ return s+state[p].filter(Boolean).length; },0);
+    var tot=PR.reduce(function(s,p){ return s+state[p].length; },0);
+    var statement={
+      actor:{ objectType:'Agent', account:{ homePage:'https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/tenants/demo', name:'anon_learner' } },
+      verb:{ id:'http://adlnet.gov/expapi/verbs/passed', display:{ 'en-US':'passed', 'es':'aprobó' } },
+      object:{ objectType:'Activity', id:'https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/4-learning-architect/learning-data/lrs',
+        definition:{ name:{ 'en-US':'Designing a multi-tenant LRS', 'es':'Diseñar un LRS multicliente' }, type:'http://adlnet.gov/expapi/activities/course' } },
+      result:{ success:PR.every(cleared), completion:PR.every(cleared), score:{ scaled: tot? +(cle/tot).toFixed(2):0, raw:cle, min:0, max:tot }, extensions:{ 'https://profeanaeslavaedtech.github.io/ext/attempts': attempts } },
+      context:{ extensions:{ 'https://profeanaeslavaedtech.github.io/tenant':'demo', 'https://profeanaeslavaedtech.github.io/ext/kirkpatrick':'L2-learning' } },
+      timestamp:new Date().toISOString()
+    };
+    var blob=new Blob([JSON.stringify(statement,null,2)],{type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='lrs-xapi-statement.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+  refresh();
+})();
+</script>
 </body>
 </html>
