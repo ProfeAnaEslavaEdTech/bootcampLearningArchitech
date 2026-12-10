@@ -186,11 +186,11 @@ footer .ai-note { font-size: 10.5px; margin-top: 6px; }
   </div>
   <div class="oi-ctrl-row">
     <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="oi-ctrl-btn oi-back-btn" data-i18n="nav-back">Bootcamp</a>
-    <button id="oi-theme-btn" class="oi-ctrl-btn" aria-label="Theme">Light</button>
+    <button id="oi-theme-btn" class="oi-ctrl-btn">Light</button>
   </div>
 </header>
 <a href="#main" class="skip-link">Skip to content</a>
-<button id="theme-btn" aria-label="Colour theme: system. Click to switch."></button>
+<button id="theme-btn" aria-label="Colour theme"></button>
 
 <div class="top-bar" data-i18n-sec="sec-topbar">
   <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="back-link">← All tracks</a>
@@ -293,7 +293,7 @@ const LEVELS = [
     fields: [
       {
         label: "What makes a trigger condition precise vs vague — and why does it matter?",
-        hint: "Compare these two trigger clauses: (A) 'Use when the user asks about learning.' (B) 'Use when the user asks to design, redesign, or architect a language-learning product, course, curriculum, lesson flow, MVP, or learning experience — or says "let\\'s design a new project" / "diseñemos un nuevo proyecto."' What is the practical difference in a production system where 3 skills all deal with language learning?",
+        hint: "Compare these two trigger clauses: (A) 'Use when the user asks about learning.' (B) 'Use when the user asks to design, redesign, or architect a language-learning product, course, curriculum, lesson flow, MVP, or learning experience — or says \"let\\'s design a new project\" / \"diseñemos un nuevo proyecto.\"' What is the practical difference in a production system where 3 skills all deal with language learning?",
         model: "<strong>Trigger A ('asks about learning') is dangerously vague</strong> in a 3-skill system. Any of the three custom skills could plausibly respond — the course designer designs learning, the metrics architect measures learning, the career kit mentions learning credentials. The model must pick one, and without specificity, it picks the one whose description it most recently encountered or whose surface keywords match — neither of which is the right criterion.<br><br><strong>Trigger B is precise</strong> because it routes by deliverable type, not by topic. The deliverable 'a language-learning product design' is different from 'a metrics system for that product' even when both prompts use the word 'learning'.<br><br><strong>The production test for a trigger:</strong> Can a request activate two skills at once under this trigger? If yes, the trigger is too broad. The trigger should be satisfiable only when the deliverable type matches this skill's domain.<br><br><strong>AI SKILLS 2.0 governance rule:</strong> Route by deliverable, not by keyword. Trigger clauses must describe the deliverable the user will receive, not the topic they are asking about. This is the fix for finding F1 (trigger collision on 'assessment') in the AI Skills 2.0 audit — the collision happened because the metrics skill triggered on a keyword ('assessing') that also appears in course design contexts."
       },
       {

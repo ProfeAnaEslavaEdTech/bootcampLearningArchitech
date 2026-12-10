@@ -572,8 +572,8 @@ footer a:hover { text-decoration: underline; }
     <span class="site-brand-role">LXD · LQA · AI Governance</span>
   </div>
   <div class="site-controls">
-    <button id="lang-btn" class="ctrl-btn" aria-label="Cambiar a español">ES</button>
-    <button id="theme-btn" class="ctrl-btn" aria-label="Colour theme: dark. Click to switch.">Light</button>
+    <button id="lang-btn" class="ctrl-btn">ES</button>
+    <button id="theme-btn" class="ctrl-btn">Light</button>
   </div>
 </header>
 
@@ -2428,8 +2428,10 @@ footer a:hover { text-decoration: underline; }
     /* Update lang button — shows the OTHER language */
     var btn = document.getElementById('lang-btn');
     if (btn) {
-      btn.textContent = lang === 'en' ? 'ES' : 'EN';
-      btn.setAttribute('aria-label', lang === 'en' ? 'Cambiar a español' : 'Switch to English');
+      var langVis = lang === 'en' ? 'ES' : 'EN';
+      btn.textContent = langVis;
+      /* Accessible name must contain the visible text (WCAG 2.5.3 Label in Name). */
+      btn.setAttribute('aria-label', langVis + ' — ' + (lang === 'en' ? 'Cambiar a español' : 'Switch to English'));
     }
 
     try { localStorage.setItem('oi-lang', lang); } catch (e) {}
@@ -2464,8 +2466,10 @@ footer a:hover { text-decoration: underline; }
     if (t === 'system') { root.removeAttribute('data-theme'); }
     else { root.setAttribute('data-theme', t); }
     var nextIdx = (cycle.indexOf(t) + 1) % cycle.length;
-    btn.textContent = labels_text[cycle[nextIdx]];
-    btn.setAttribute('aria-label', aria[t]);
+    var nextLabel = labels_text[cycle[nextIdx]];
+    btn.textContent = nextLabel;
+    /* Prefix with the visible text so the accessible name contains it (WCAG 2.5.3). */
+    btn.setAttribute('aria-label', nextLabel + ' — ' + aria[t]);
     localStorage.setItem('oi-theme', t);
     current = t;
   }
