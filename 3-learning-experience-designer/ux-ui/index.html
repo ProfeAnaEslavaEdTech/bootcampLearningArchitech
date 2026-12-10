@@ -20,9 +20,11 @@
   --primary-deep: #22307C;
   --on-primary: #FFFFFF;
   --accent: #E8A33D;
-  --accent-text: #9A5B00;
+  --accent-text: #9A5B00;    /* amber ink — never red */
+  --amber-bg: #FBF4E4;
   --success: #0A7E5B;
   --success-soft: #E6FAF4;
+  --success-ink: #0A7E5B;
   --focus-ring: #3B5BD6;
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -32,346 +34,181 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --ink: #EEF0F8;
-    --canvas: #0F1120;
-    --surface: #171A2B;
-    --surface-alt: #1E2238;
-    --line: #2A2D44;
-    --muted: #A6ADC8;
-    --primary: #9DB2FF;
-    --primary-deep: #B9C8F6;
-    --on-primary: #131A44;
-    --accent: #EEC272;
-    --accent-text: #EEC272;
-    --success: #34C98C;
-    --success-soft: rgba(52,201,140,0.12);
-    --focus-ring: #9DB2FF;
+    --ink: #EEF0F8; --canvas: #0F1120; --surface: #171A2B; --surface-alt: #1E2238;
+    --line: #2A2D44; --muted: #A6ADC8; --primary: #9DB2FF; --primary-deep: #B9C8F6;
+    --on-primary: #131A44; --accent: #EEC272; --accent-text: #EEC272; --amber-bg: rgba(238,194,114,0.14);
+    --success: #34C98C; --success-soft: rgba(52,201,140,0.12); --success-ink: #5FE0AE; --focus-ring: #9DB2FF;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #EEF0F8;
-  --canvas: #0F1120;
-  --surface: #171A2B;
-  --surface-alt: #1E2238;
-  --line: #2A2D44;
-  --muted: #A6ADC8;
-  --primary: #9DB2FF;
-  --primary-deep: #B9C8F6;
-  --on-primary: #131A44;
-  --accent: #EEC272;
-  --accent-text: #EEC272;
-  --success: #34C98C;
-  --success-soft: rgba(52,201,140,0.12);
-  --focus-ring: #9DB2FF;
+  --ink: #EEF0F8; --canvas: #0F1120; --surface: #171A2B; --surface-alt: #1E2238;
+  --line: #2A2D44; --muted: #A6ADC8; --primary: #9DB2FF; --primary-deep: #B9C8F6;
+  --on-primary: #131A44; --accent: #EEC272; --accent-text: #EEC272; --amber-bg: rgba(238,194,114,0.14);
+  --success: #34C98C; --success-soft: rgba(52,201,140,0.12); --success-ink: #5FE0AE; --focus-ring: #9DB2FF;
 }
 
 /* ── RESET ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--ink);
-  background: var(--canvas);
-}
-:focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
+body { font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--canvas); }
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
 a { color: var(--primary); }
-code {
-  font-family: var(--font-mono);
-  font-size: 0.875em;
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 2px 6px;
-}
+code { font-family: var(--font-mono); font-size: 0.875em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; }
 ul, ol { padding-left: 20px; }
 li { line-height: 1.65; margin-bottom: 6px; }
 p { line-height: 1.65; margin-bottom: 10px; }
 p:last-child { margin-bottom: 0; }
 
 /* ── HERO HEADER ── */
-.hero-header {
-  background: var(--primary-deep);
-  color: #fff;
-  padding: 40px max(32px, env(safe-area-inset-left,0px)) 48px;
-  padding-right: max(32px, env(safe-area-inset-right,0px));
-}
-.hero-breadcrumb {
-  display: inline-block;
-  color: rgba(255,255,255,0.65);
-  text-decoration: none;
-  font-size: 0.85rem;
-  margin-bottom: 20px;
-}
+.ux-hero { background: #22307C; color: #fff; padding: 40px max(32px, env(safe-area-inset-left,0px)) 48px; padding-right: max(32px, env(safe-area-inset-right,0px)); }
+.hero-breadcrumb { display: inline-block; color: rgba(255,255,255,0.72); text-decoration: none; font-size: 0.85rem; margin-bottom: 20px; }
 .hero-breadcrumb:hover { color: #fff; }
-.hero-kicker {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 14px;
-}
-.hero-header h1 {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 4.5vw, 46px);
-  font-weight: 700;
-  color: #fff;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-  margin-bottom: 16px;
-  max-width: 640px;
-}
-.hero-header h1 em { font-style: italic; color: var(--accent); }
-.hero-desc {
-  font-size: 17px;
-  color: rgba(255,255,255,0.75);
-  line-height: 1.7;
-  max-width: 560px;
-  margin-bottom: 28px;
-}
+.hero-kicker { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #F3C06B; margin-bottom: 14px; }
+.ux-hero h1 { font-family: var(--font-display); font-size: clamp(28px, 4.5vw, 46px); font-weight: 700; color: #fff; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; margin-bottom: 16px; max-width: 640px; }
+.ux-hero h1 em { font-style: italic; color: #F3C06B; }
+.hero-desc { font-size: 17px; color: rgba(255,255,255,0.82); line-height: 1.7; max-width: 580px; margin-bottom: 28px; }
 .meta-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.meta-pill {
-  font-size: 12px;
-  font-weight: 500;
-  color: rgba(255,255,255,0.75);
-  background: rgba(255,255,255,0.12);
-  border-radius: 20px;
-  padding: 4px 12px;
-}
+.meta-pill { font-size: 12px; font-weight: 500; color: #fff; background: rgba(255,255,255,0.16); border-radius: 20px; padding: 4px 12px; }
+
+/* ── STICKY PROGRESS ── */
+.progress-bar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px max(16px,env(safe-area-inset-left,0px)); display: flex; align-items: center; gap: 14px; }
+.progress-track { flex: 1; height: 8px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+.progress-fill { height: 100%; width: 0%; background: var(--primary); border-radius: 999px; transition: width .35s ease; }
+.progress-label { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.progress-label b { color: var(--primary-deep); }
 
 /* ── SECTION ── */
-.section {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 60px max(16px, env(safe-area-inset-left,0px));
-  padding-right: max(16px, env(safe-area-inset-right,0px));
-}
+.section { max-width: 900px; margin: 0 auto; padding: 56px max(16px, env(safe-area-inset-left,0px)); padding-right: max(16px, env(safe-area-inset-right,0px)); }
 .section + .section { border-top: 1px solid var(--line); }
-.section-kicker {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  margin-bottom: 10px;
-}
-.section h2 {
-  font-family: var(--font-display);
-  font-size: clamp(22px, 3vw, 32px);
-  font-weight: 700;
-  color: var(--primary-deep);
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  text-wrap: balance;
-  margin-bottom: 10px;
-}
-.section-sub {
-  font-size: 16px;
-  color: var(--muted);
-  line-height: 1.7;
-  max-width: 540px;
-  margin-bottom: 0;
-}
+.section-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 10px; }
+.section h2 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 32px); font-weight: 700; color: var(--primary-deep); letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; margin-bottom: 10px; }
+.section-sub { font-size: 16px; color: var(--muted); line-height: 1.7; max-width: 580px; margin-bottom: 0; }
 
 /* ── EVIDENCE GRID ── */
-.ev-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 12px;
-  margin-top: 32px;
-}
-.ev-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 22px 24px;
-}
-.ev-score {
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 5px;
-  margin-bottom: 12px;
-}
+.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 28px; }
+.ev-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+.ev-score { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 5px; margin-bottom: 12px; }
 .ev-score.public  { background: var(--success); color: #fff; }
 .ev-score.private { background: var(--primary-deep); color: #fff; }
 .ev-score.system  { background: var(--accent); color: #1C1E2E; }
-:root[data-theme="dark"] .ev-score.system { color: #1C1E2E; }
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .ev-score.system { color:#1C1E2E; } }
+:root[data-theme="dark"] .ev-score.public, :root[data-theme="dark"] .ev-score.private { color: #0F1120 !important; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .ev-score.public, :root:not([data-theme="light"]) .ev-score.private { color:#0F1120 !important; } }
 .ev-title { font-family: var(--font-display); font-weight: 600; font-size: 1rem; color: var(--primary-deep); margin-bottom: 6px; }
 .ev-meta { font-size: 13px; color: var(--muted); line-height: 1.6; }
 
-/* ── MODULE NAV ── */
-.module-nav {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 32px;
-  margin-bottom: 36px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-}
-.module-btn {
-  font-size: 13px;
-  font-weight: 500;
-  padding: 7px 14px;
-  border-radius: 8px;
-  border: 1.5px solid var(--line);
-  background: var(--surface);
-  color: var(--muted);
-  cursor: default;
-  text-decoration: none;
-}
-.module-btn.active {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #fff;
-}
-:root[data-theme="dark"] .module-btn.active { color: #fff; }
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .module-btn.active { color:#fff; } }
-
-/* ── CONTENT CARD ── */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 28px;
-  margin-bottom: 20px;
-}
-.card h3 {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--primary-deep);
-  margin-bottom: 10px;
-}
+/* ── CARD ── */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px; margin-bottom: 20px; }
+.card h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--primary-deep); margin-bottom: 10px; }
 .card h4 { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; margin-top: 16px; }
 
-/* ── TLO BOX ── */
-.tlo-box {
-  background: rgba(59,91,214,0.07);
-  border: 1px solid rgba(59,91,214,0.2);
-  border-radius: 10px;
-  padding: 16px 18px;
-  font-style: italic;
-  font-size: 0.95rem;
-  color: var(--primary-deep);
-  margin-bottom: 20px;
-}
-:root[data-theme="dark"] .tlo-box { color: #A5B4FC; border-color: rgba(157,178,255,0.25); background: rgba(157,178,255,0.08); }
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .tlo-box { color:#A5B4FC; border-color:rgba(157,178,255,0.25); background:rgba(157,178,255,0.08); } }
+/* ── TEACH / DO LABELS ── */
+.phase-label { display:inline-flex; align-items:center; gap:7px; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:6px; margin-bottom:14px; }
+.phase-label.teach { background: rgba(59,91,214,0.1); color: var(--primary); }
+.phase-label.doit  { background: var(--amber-bg); color: var(--accent-text); border:1px solid var(--accent); }
 
 /* ── CALLOUT ── */
-.callout {
-  border-left: 3px solid var(--primary);
-  padding: 14px 16px;
-  background: rgba(59,91,214,0.07);
-  border-radius: 0 8px 8px 0;
-  margin: 16px 0;
-  font-size: 14px;
-}
+.callout { border-left: 3px solid var(--primary); padding: 14px 16px; background: rgba(59,91,214,0.07); border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
 .callout.success { border-color: var(--success); background: var(--success-soft); }
+.callout.amber { border-color: var(--accent); background: var(--amber-bg); }
 .callout strong { color: var(--primary-deep); font-weight: 600; }
-.callout.success strong { color: var(--success); }
 :root[data-theme="dark"] .callout strong { color: var(--primary); }
-:root[data-theme="dark"] .callout.success strong { color: var(--success); }
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .callout strong { color:var(--primary); } :root:not([data-theme="light"]) .callout.success strong { color:var(--success); } }
+.callout.amber strong { color: var(--accent-text); }
 
 /* ── STEP LIST ── */
 .step-list { list-style: none; padding: 0; counter-reset: steps; }
-.step-list li {
-  counter-increment: steps;
-  padding: 10px 0 10px 36px;
-  position: relative;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-}
+.step-list li { counter-increment: steps; padding: 10px 0 10px 36px; position: relative; border-bottom: 1px solid var(--line); font-size: 14px; }
 .step-list li:last-child { border-bottom: none; }
-.step-list li::before {
-  content: counter(steps);
-  position: absolute;
-  left: 0; top: 10px;
-  width: 24px; height: 24px;
-  background: var(--accent);
-  color: #1C1E2E;
-  border-radius: 50%;
-  font-size: 11px; font-weight: 700;
-  display: flex; align-items: center; justify-content: center;
-}
-
-/* ── SKILL TABLE ── */
-.skill-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 16px; }
-.skill-table th {
-  text-align: left;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line);
-}
-.skill-table td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.skill-table tr:last-child td { border-bottom: none; }
+.step-list li::before { content: counter(steps); position: absolute; left: 0; top: 10px; width: 24px; height: 24px; background: var(--accent); color: #1C1E2E; border-radius: 50%; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 
 /* ── TOKEN SWATCHES ── */
 .token-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.token-swatch {
-  display: flex; align-items: center; gap: 8px;
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: 8px; padding: 8px 12px; font-size: 12px;
-}
-.swatch { width: 18px; height: 18px; border-radius: 4px; flex-shrink: 0; }
+.token-swatch { display: flex; align-items: center; gap: 8px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 12px; }
+.swatch { width: 18px; height: 18px; border-radius: 4px; flex-shrink: 0; border:1px solid rgba(0,0,0,0.12); }
 
-/* ── STATUS PILLS ── */
-.status-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.pill {
-  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px;
-  background: var(--success-soft); color: var(--success);
-}
-.pill.blue { background: rgba(59,91,214,0.1); color: var(--primary); }
-:root[data-theme="dark"] .pill.blue { color: var(--primary); }
+/* ══════ PRACTICE ENGINE ══════ */
+.practice { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 22px 24px; margin-top: 22px; }
+.practice-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom: 4px; }
+.practice-status { font-size: 11px; font-weight: 700; letter-spacing:.05em; text-transform:uppercase; padding:3px 10px; border-radius:999px; background: var(--surface-alt); color: var(--muted); white-space:nowrap; }
+.practice-status.done { background: var(--success-soft); color: var(--success-ink); }
+.practice-intro { font-size: 14px; color: var(--muted); margin: 6px 0 4px; }
+.q { padding: 16px 0; border-top: 1px solid var(--line); }
+.q:first-of-type { border-top: none; }
+.q-stem { font-size: 14.5px; font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+.q-stem .chip { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:13px; background:var(--surface-alt); border:1px solid var(--line); border-radius:7px; padding:4px 10px; }
+.q-opts { display: grid; gap: 8px; }
+.q-opt { display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left; font-family:inherit; font-size:14px; line-height:1.5; color:var(--ink); background:var(--surface); border:1.5px solid var(--line); border-radius:9px; padding:11px 14px; cursor:pointer; }
+.q-opt:hover:not(:disabled) { border-color: var(--primary); }
+.q-opt:disabled { cursor: default; }
+.q-opt .mk { flex-shrink:0; width:20px; height:20px; border-radius:50%; border:2px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; margin-top:1px; }
+.q-opt.correct { border-color: var(--success); background: var(--success-soft); }
+.q-opt.correct .mk { border-color: var(--success); background: var(--success); color:#fff; }
+.q-opt.wrong { border-color: var(--accent); background: var(--amber-bg); color: var(--accent-text); }
+.q-opt.wrong .mk { border-color: var(--accent); background: var(--accent); color:#1C1E2E; }
+.q-fb { margin-top: 10px; font-size: 13px; line-height:1.55; padding: 10px 12px; border-radius: 8px; display:none; }
+.q-fb.show { display:block; }
+.q-fb.ok { background: var(--success-soft); color: var(--ink); border-left:3px solid var(--success); }
+.q-fb.review { background: var(--amber-bg); color: var(--accent-text); border-left:3px solid var(--accent); }
+.q-fb .fbk { font-weight:700; }
 
-/* ── DELIVERABLE BOX ── */
-.deliverable-box {
-  border: 1.5px dashed var(--accent);
-  border-radius: 12px;
-  padding: 20px 22px;
-  margin-top: 16px;
-}
-.deliverable-box h4 { color: var(--accent-text); margin-top: 0; }
+/* ══════ MASTERY GATE ══════ */
+.gate { max-width: 900px; margin: 0 auto 10px; padding: 0 max(16px,env(safe-area-inset-left,0px)); }
+.gate-panel { border: 1.5px solid var(--line); border-radius: 16px; padding: 28px; background: var(--surface); }
+.gate-panel.open { border-color: var(--success); background: var(--success-soft); }
+.gate-h { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--primary-deep); margin-bottom: 6px; }
+.gate-sub { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+.gate-checks { display: grid; gap: 8px; margin-bottom: 20px; }
+.gate-check { display:flex; align-items:center; gap:10px; font-size:14px; color: var(--muted); }
+.gate-check .dot { width:22px; height:22px; border-radius:50%; border:2px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; flex-shrink:0; }
+.gate-check.on { color: var(--ink); }
+.gate-check.on .dot { border-color: var(--success); background: var(--success); color:#fff; }
+.gate-btn { display:inline-flex; align-items:center; gap:8px; font-family:inherit; font-size:15px; font-weight:700; padding:13px 26px; border-radius:11px; border:1.5px solid var(--line); background: var(--surface-alt); color: var(--muted); cursor: not-allowed; }
+.gate-btn.ready { background: var(--primary); border-color: var(--primary); color: #fff; cursor: pointer; }
+:root[data-theme="dark"] .gate-btn.ready { color: #0F1120; }
+.gate-btn.ready:hover { filter: brightness(1.07); }
+.gate-attempts { font-size: 12px; color: var(--muted); margin-top: 12px; }
+.mastery-badge { display:none; margin-top:18px; padding:16px 18px; border-radius:12px; background: var(--success-soft); border:1px solid var(--success); }
+.mastery-badge.show { display:block; }
+.mastery-badge .mb-h { font-weight:700; color: var(--success-ink); font-size:15px; margin-bottom:6px; }
+.mastery-badge .mb-p { font-size:13px; color: var(--ink); margin-bottom:10px; }
+.gate-actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.ghost-btn { font-family:inherit; font-size:13px; font-weight:600; padding:9px 16px; border-radius:9px; border:1.5px solid var(--line); background:transparent; color:var(--primary); cursor:pointer; text-decoration:none; }
+.ghost-btn:hover { border-color: var(--primary); }
+
+/* ── PORTFOLIO EXTENSION (honest, offline) ── */
+.ext-box { border: 1.5px dashed var(--accent); border-radius: 12px; padding: 20px 22px; margin-top: 18px; background: var(--amber-bg); }
+.ext-box h4 { color: var(--accent-text); margin-top: 0; margin-bottom:8px; font-size:0.98rem; }
+.ext-box ul { margin:8px 0 0; font-size:14px; }
 
 /* ── FOOTER ── */
-.page-footer {
-  border-top: 1px solid var(--line);
-  padding: 40px max(16px, env(safe-area-inset-left,0px)) 56px;
-  padding-right: max(16px, env(safe-area-inset-right,0px));
-  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
-}
-.btn-nav {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 14px; font-weight: 600; padding: 10px 20px;
-  border-radius: 10px; text-decoration: none;
-  border: 1.5px solid var(--line); background: var(--surface);
-  color: var(--primary);
-}
+.page-footer { border-top: 1px solid var(--line); padding: 40px max(16px, env(safe-area-inset-left,0px)) 56px; padding-right: max(16px, env(safe-area-inset-right,0px)); display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.btn-nav { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; padding: 10px 20px; border-radius: 10px; text-decoration: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--primary); }
 .btn-nav.filled { background: var(--primary); border-color: var(--primary); color: #fff; }
-:root[data-theme="dark"] .btn-nav.filled { color: #fff; }
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .btn-nav.filled { color:#fff; } }
-.btn-nav:hover { opacity: 0.85; }
+:root[data-theme="dark"] .btn-nav.filled { color: #0F1120; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .btn-nav.filled { color:#0F1120; } }
+.btn-nav:hover { opacity: 0.9; }
 
-/* ── RESPONSIVE ── */
 @media (max-width: 680px) {
-  .hero-header { padding-left: max(16px, env(safe-area-inset-left,0px)); padding-right: max(16px, env(safe-area-inset-right,0px)); }
-  .skill-table th:nth-child(3), .skill-table td:nth-child(3) { display: none; }
+  .ux-hero { padding-left: max(16px, env(safe-area-inset-left,0px)); padding-right: max(16px, env(safe-area-inset-right,0px)); }
 }
+
+/* ── oi.css override guard ──
+   The shared oi.css applies a{color:var(--primary)!important} and recolours
+   headings/links. These rules are the single source of truth for the navy hero
+   band and the filled footer button, in both themes. Kept self-contained so the
+   page renders correctly whatever version of oi.css is live (main, PR #113, merged). */
+.ux-hero h1, .ux-hero h1 a { color:#fff !important; }
+.ux-hero h1 em { color:#F3C06B !important; }
+.hero-breadcrumb { color:rgba(255,255,255,0.82) !important; }
+.hero-breadcrumb:hover { color:#fff !important; }
+.hero-kicker { color:#F3C06B !important; }
+.hero-desc { color:rgba(255,255,255,0.88) !important; }
+.meta-pill { color:#fff !important; }
+.btn-nav { color: var(--primary) !important; }
+.btn-nav.filled { color:#fff !important; }
+/* the shared i18n.js injects #oi-lang-btn; hide this page's duplicate toggle */
+#lang-btn { display:none !important; }
+:root[data-theme="dark"] .btn-nav.filled { color:#0F1120 !important; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .btn-nav.filled { color:#0F1120 !important; } }
 </style>
 
 <style id="portada-css">
@@ -379,36 +216,24 @@ p:last-child { margin-bottom: 0; }
   html[data-lang="es"] .i18n-en{ display:none !important; }
   html:not([data-lang="es"]) .i18n-es{ display:none !important; }
   .oip[hidden]{ display:none !important; }
-  .oip{ position:fixed; inset:0; z-index:1000; overflow:auto;
-    background:var(--canvas, var(--oi-canvas, #F7F8FC));
-    font-family:'Inter', system-ui, -apple-system, sans-serif;
-    display:flex; align-items:flex-start; justify-content:center; padding:56px 24px; }
+  .oip{ position:fixed; inset:0; z-index:1000; overflow:auto; background:var(--canvas, #F7F8FC);
+    font-family:'Inter', system-ui, -apple-system, sans-serif; display:flex; align-items:flex-start; justify-content:center; padding:56px 24px; }
   .oip-inner{ max-width:680px; width:100%; }
-  .oip-kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-    color:var(--primary, var(--oi-primary, #3B5BD6)); margin:0 0 18px; line-height:1.4; }
-  .oip-title{ font-family:'Fraunces','Palatino Linotype',Georgia,serif; font-weight:700;
-    color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.15;
-    font-size:clamp(28px, 5vw, 40px); letter-spacing:-.01em; margin:0 0 18px; }
-  .oip-lead{ color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.6; font-size:17px;
-    max-width:65ch; margin:0 0 22px; }
-  /* the single gold accent on the page: the relevance gate */
-  .oip-gate{ border-left:4px solid var(--accent, var(--oi-accent, #E8A33D));
-    background:color-mix(in srgb, var(--accent, #E8A33D) 8%, transparent);
-    padding:16px 18px; border-radius:0 10px 10px 0; }
-  .oip-a{ font-size:16px; line-height:1.55; color:var(--ink, var(--oi-ink, #1C1E2E)); margin:0; max-width:62ch; }
+  .oip-kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--primary, #3B5BD6); margin:0 0 18px; line-height:1.4; }
+  .oip-title{ font-family:'Fraunces','Palatino Linotype',Georgia,serif; font-weight:700; color:var(--ink, #1C1E2E); line-height:1.15; font-size:clamp(28px, 5vw, 40px); letter-spacing:-.01em; margin:0 0 18px; }
+  .oip-lead{ color:var(--ink, #1C1E2E); line-height:1.6; font-size:17px; max-width:65ch; margin:0 0 22px; }
+  .oip-gate{ border-left:4px solid var(--accent, #E8A33D); background:var(--amber-bg, #FBF4E4); padding:16px 18px; border-radius:0 10px 10px 0; }
+  .oip-a{ font-size:16px; line-height:1.55; color:var(--ink, #1C1E2E); margin:0; max-width:62ch; }
   .oip-a strong, .oip-lead strong{ font-weight:700; }
-  .oip-meta{ color:var(--muted, var(--oi-muted, #5B5F77)); font-size:13px; line-height:1.6; margin:22px 0; }
+  .oip-meta{ color:var(--muted, #5B5F77); font-size:13px; line-height:1.6; margin:22px 0; }
   .oip-actions{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-  .oip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    min-height:44px; padding:11px 22px; border-radius:10px; font-family:'Inter',sans-serif;
-    font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid transparent; }
-  .oip-btn-primary{ background:var(--oi-primary-btn, #3B5BD6); color:#FFFFFF; border-color:var(--oi-primary-btn, #3B5BD6); }
+  .oip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:11px 22px; border-radius:10px; font-family:'Inter',sans-serif; font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid transparent; }
+  .oip-btn-primary{ background:#3B5BD6; color:#FFFFFF; border-color:#3B5BD6; }
   .oip-btn-primary:hover{ filter:brightness(1.07); }
-  .oip-btn-ghost{ background:transparent; color:var(--ink, var(--oi-ink, #1C1E2E));
-    border-color:var(--line, var(--oi-line, #E6E8F2)); }
+  .oip-btn-ghost{ background:transparent; color:var(--ink, #1C1E2E); border-color:var(--line, #E6E8F2); }
   .oip-btn-ghost:hover{ border-color:var(--ink, #1C1E2E); }
-  .oip-btn:focus-visible{ outline:3px solid var(--focus-ring, var(--oi-focus, #3B5BD6)); outline-offset:2px; }
-  @media (max-width:640px){ .oip{ padding:36px 18px; } .oip-lead{ font-size:17px; } }
+  .oip-btn:focus-visible{ outline:3px solid var(--focus-ring, #3B5BD6); outline-offset:2px; }
+  @media (max-width:640px){ .oip{ padding:36px 18px; } }
 </style>
 </head>
 <body>
@@ -428,26 +253,32 @@ p:last-child { margin-bottom: 0; }
 </header>
 
 <!-- Hero -->
-<div class="hero-header">
+<div class="ux-hero">
   <a href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/" class="hero-breadcrumb" data-i18n="breadcrumb">← Bootcamp Hub</a>
-  <div class="hero-kicker" data-i18n="tag">Design evidence</div>
+  <div class="hero-kicker" data-i18n="tag">Practise your UX judgment</div>
   <h1 data-i18n="page-h1">UX/UI Design <em>for Learning</em></h1>
-  <p class="hero-desc" data-i18n="page-sub">Evidence-based UX: wireframes, usability testing (AWJ 10/10), the Ocean Ink design system, and the learner-experience layer of TK CoachAI for Talketika.</p>
+  <p class="hero-desc" data-i18n="page-sub">Four decisions a UX designer makes every day — triage usability findings by severity, tell a task from an instruction, map design tokens to purpose, and judge WCAG contrast — practised here with feedback, until your judgment is right.</p>
   <div class="meta-row">
-    <span class="meta-pill" data-i18n="meta1">4 modules</span>
-    <span class="meta-pill" data-i18n="meta2">~45 min</span>
-    <span class="meta-pill" data-i18n="meta3">3 public evidence pieces</span>
-    <span class="meta-pill" data-i18n="meta4">1 private documented case</span>
+    <span class="meta-pill" data-i18n="meta1">4 practices with feedback</span>
+    <span class="meta-pill" data-i18n="meta2">~25 min</span>
+    <span class="meta-pill" data-i18n="meta3">Mastery gate</span>
+    <span class="meta-pill" data-i18n="meta4">EN / ES</span>
   </div>
+</div>
+
+<!-- Sticky progress -->
+<div class="progress-bar" role="status" aria-live="polite">
+  <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+  <span class="progress-label"><span data-i18n="prog-label">Mastery</span>: <b id="pcount">0</b>/4</span>
 </div>
 
 <main id="main-content">
 
-  <!-- MODULE 1 — Evidence map -->
+  <!-- ORIENTATION — Evidence map (reading, honestly framed) -->
   <section class="section">
-    <p class="section-kicker" data-i18n="m1-kicker">Module 1 · Evidence map</p>
+    <p class="section-kicker" data-i18n="m1-kicker">Orientation · Evidence map</p>
     <h2 data-i18n="m1-h2">What counts as UX/UI evidence in a learning portfolio</h2>
-    <p class="section-sub" data-i18n="m1-sub">Four existing artefacts — AWJ, TK CoachAI, Ocean Ink, the bootcamp hub — each closes a specific evidence gap.</p>
+    <p class="section-sub" data-i18n="m1-sub">Four real artefacts — AWJ, TK CoachAI, Ocean Ink, the bootcamp hub — each closes a specific evidence gap. This is the material your judgment is tested against below.</p>
 
     <div class="ev-grid">
       <div class="ev-card">
@@ -463,172 +294,156 @@ p:last-child { margin-bottom: 0; }
       <div class="ev-card">
         <span class="ev-score system">Design system · Public</span>
         <div class="ev-title" data-i18n="ev3-title">Ocean Ink Design System</div>
-        <div class="ev-meta" data-i18n="ev3-meta">CSS token file, dual theme, WCAG-measured contrast ratios, component library applied across 25+ bootcamp pages. Competency: design system architecture — tokens → components → product cohesion.</div>
+        <div class="ev-meta" data-i18n="ev3-meta">CSS token file, dual theme, WCAG-measured contrast ratios, component library applied across 25+ bootcamp pages. Competency: design system architecture.</div>
       </div>
       <div class="ev-card">
         <span class="ev-score system">IA artefact · Public</span>
         <div class="ev-title" data-i18n="ev4-title">Bootcamp Hub — Information Architecture</div>
-        <div class="ev-meta" data-i18n="ev4-meta">6-sector hierarchy, 24 skill pages, bilingual toggle, tabbed navigation, WCAG 2.2 AA. Competency: information architecture for large-scale eLearning hubs — hierarchy, wayfinding, accessibility.</div>
+        <div class="ev-meta" data-i18n="ev4-meta">6-sector hierarchy, 24 skill pages, bilingual toggle, tabbed navigation, WCAG 2.2 AA. Competency: information architecture for large-scale eLearning hubs.</div>
       </div>
     </div>
 
-    <div class="callout success" style="margin-top:24px;">
-      <strong data-i18n="ev-callout-label">Key principle:</strong> <span data-i18n="ev-callout-text">Many L&D UX gaps are <em>evidence labelling gaps</em>, not skill gaps. AWJ is a live, WCAG-compliant, usability-tested product — it needs to be named as a UX artefact, not only an instructional design project.</span>
-    </div>
-
-    <div class="status-row">
-      <span class="pill" data-i18n="pill1">AWJ wireframes → deployed site ✓</span>
-      <span class="pill" data-i18n="pill2">Usability testing protocol ✓</span>
-      <span class="pill" data-i18n="pill3">Ocean Ink documented ✓</span>
-      <span class="pill" data-i18n="pill4">TK CoachAI LX layer documented ✓</span>
-    </div>
-
-    <!-- module nav -->
-    <nav class="module-nav" aria-label="Modules">
-      <span class="module-btn active" data-i18n="mod1">Module 1 · Evidence map</span>
-      <span class="module-btn" data-i18n="mod2">Module 2 · Wireframing</span>
-      <span class="module-btn" data-i18n="mod3">Module 3 · Usability testing</span>
-      <span class="module-btn" data-i18n="mod4">Module 4 · Design systems</span>
-    </nav>
-  </section>
-
-  <!-- MODULE 2 — Wireframing -->
-  <section class="section">
-    <p class="section-kicker" data-i18n="m2-kicker">Module 2 · Wireframing for L&amp;D</p>
-    <h2 data-i18n="m2-h2">Lo-fi to hi-fi — wireframing eLearning interactions</h2>
-    <p class="section-sub" data-i18n="m2-sub">Three canonical eLearning wireframe types cover 80% of what appears in job postings.</p>
-
-    <div class="card" style="margin-top:28px;">
-      <div class="tlo-box" data-i18n="m2-tlo">By the end of this module you can produce an annotated wireframe for each of the three canonical eLearning interaction types, applying WCAG constraints from the lo-fi stage and generating a handoff-ready specification document.</div>
-
-      <table class="skill-table">
-        <thead>
-          <tr>
-            <th data-i18n="tbl-h1">Interaction</th>
-            <th data-i18n="tbl-h2">What to wireframe</th>
-            <th data-i18n="tbl-h3">AWJ worked example</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong data-i18n="t1-type">Branching scenario</strong></td>
-            <td data-i18n="t1-what">Decision node → 2–3 branches → consequence screen → re-entry point. Label feedback type (corrective / elaborative).</td>
-            <td data-i18n="t1-ex">Hedging-language choice → over-hedged / under-hedged / correct → model answer screen.</td>
-          </tr>
-          <tr>
-            <td><strong data-i18n="t2-type">Knowledge check</strong></td>
-            <td data-i18n="t2-what">Question stem → response options → answer feedback layer → progress indicator. WCAG: keyboard navigable, error state, focus ring.</td>
-            <td data-i18n="t2-ex">Single-best-answer on metadiscourse markers → highlight correct + explain distractor.</td>
-          </tr>
-          <tr>
-            <td><strong data-i18n="t3-type">Dashboard / progress</strong></td>
-            <td data-i18n="t3-what">Learner state at a glance: modules completed, score, next step, mastery gate. Data density first.</td>
-            <td data-i18n="t3-ex">TK CoachAI for Talketika: session score, MLLDE gate status (<em>"Measure, Not Decide"</em>), next recommended session.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="card">
-      <h3 data-i18n="m2-process-h">Lo-fi → hi-fi process (AWJ as the worked example)</h3>
-      <ol class="step-list">
-        <li data-i18n="m2-s1"><strong>Sketch (lo-fi):</strong> boxes for content zones, arrows for navigation flow, labels only — no colour, no fonts. Validate the logic, not the look.</li>
-        <li data-i18n="m2-s2"><strong>Annotate interactions:</strong> every element that does something — click target, hover state, keyboard trigger. Label feedback type (corrective, confirmatory, elaborative).</li>
-        <li data-i18n="m2-s3"><strong>Apply WCAG constraints early:</strong> minimum tap target 44×44px, focus order marked, error states labelled, contrast ratio noted. Fixing WCAG at wireframe stage costs zero rework.</li>
-        <li data-i18n="m2-s4"><strong>Hi-fi pass:</strong> apply Ocean Ink tokens (<code>--primary</code>, <code>--accent</code>, <code>--canvas</code>). Fraunces headings, Inter body. The wireframe becomes a spec sheet.</li>
-        <li data-i18n="m2-s5"><strong>Handoff document:</strong> colour tokens (hex + purpose), font sizes, spacing grid, interaction states, WCAG notes. This is the portfolio artefact.</li>
-      </ol>
-      <div class="callout" style="margin-top:16px;">
-        <strong data-i18n="m2-callout-label">Portfolio move:</strong> <span data-i18n="m2-callout-text">Export two frames from the AWJ wireframing process — lo-fi and hi-fi — annotated with the design decisions. That two-frame artefact answers "can you wireframe?" in one image.</span>
-      </div>
+    <div class="callout success" style="margin-top:22px;">
+      <strong data-i18n="ev-callout-label">Key principle:</strong> <span data-i18n="ev-callout-text">Many L&amp;D UX gaps are <em>evidence-labelling gaps</em>, not skill gaps. AWJ is a live, WCAG-compliant, usability-tested product — it needs to be named as a UX artefact, not only an instructional-design project.</span>
     </div>
   </section>
 
-  <!-- MODULE 3 — Usability testing -->
+  <!-- PRACTICE 1 — Usability severity triage -->
   <section class="section">
-    <p class="section-kicker" data-i18n="m3-kicker">Module 3 · Usability testing</p>
-    <h2 data-i18n="m3-h2">The AWJ usability test — method and findings</h2>
-    <p class="section-sub" data-i18n="m3-sub">Think-aloud protocol applied to AWJ before final submission. Graded 10/10 at the UPV Master's programme.</p>
+    <p class="section-kicker" data-i18n="m3-kicker">Usability testing · the judgment that matters</p>
+    <h2 data-i18n="m3-h2">Triage findings by severity</h2>
+    <p class="section-sub" data-i18n="m3-sub">A think-aloud test produces a pile of findings. The skill reviewers test is whether you can rank them — because you fix Critical before Minor. Learn the rule, then prove it.</p>
 
-    <div class="card" style="margin-top:28px;">
-      <div class="tlo-box" data-i18n="m3-tlo">Conduct a five-user think-aloud usability test: recruit participants, write task scenarios, record observations, categorise findings by severity, and produce a before/after revision report that closes the WCAG and usability gaps identified.</div>
-
-      <h3 data-i18n="m3-protocol-h">Think-aloud protocol — five steps</h3>
-      <ol class="step-list">
-        <li data-i18n="m3-s1"><strong>Recruit 5 participants:</strong> 5 is the threshold at which 85% of usability issues surface (Nielsen, 1993). For AWJ: peers from the master's programme — same academic writing context as the target learner.</li>
-        <li data-i18n="m3-s2"><strong>Give the task, not the instructions:</strong> "Use the site to find the section on hedging language and complete the first exercise." Never say "click on…"</li>
-        <li data-i18n="m3-s3"><strong>Record think-aloud observations:</strong> note hesitations, wrong clicks, re-reads, and verbal expressions of confusion — exact quotes. These become the finding statements.</li>
-        <li data-i18n="m3-s4"><strong>Categorise by severity:</strong> Critical (blocks task completion) · Major (significant delay) · Minor (cosmetic). AWJ had 0 critical issues post-revision.</li>
-        <li data-i18n="m3-s5"><strong>Report with before/after:</strong> each finding gets: screenshot of the problem → revision applied → rationale. The revision log is the portfolio artefact.</li>
-      </ol>
-
-      <div class="callout success" style="margin-top:16px;">
-        <strong data-i18n="m3-result-label">AWJ result:</strong> <span data-i18n="m3-result-text">10/10 · WCAG 2.1 AA compliant · 0 critical usability issues post-revision.</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3 data-i18n="m3-wcag-h">WCAG as a systematic usability audit method</h3>
-      <p data-i18n="m3-wcag-p1">Running a WCAG 2.2 AA audit alongside a think-aloud test surfaces issues that typical usability tests miss: keyboard-only navigation, screen-reader label completeness, focus ring visibility, colour contrast under different display conditions.</p>
-      <p data-i18n="m3-wcag-p2">For AWJ, every WCAG checkpoint was verified before submission. This is documented evidence of accessibility competence as part of the UX process — not as a separate compliance exercise.</p>
-      <div class="callout">
-        <strong data-i18n="m3-gap-label">Common gap in portfolios:</strong> <span data-i18n="m3-gap-text">L&D professionals list "WCAG" as a skill but have no artefact that shows the process — no audit report, no before/after comparison. The AWJ revision log closes that gap with real evidence.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- MODULE 4 — Design systems -->
-  <section class="section">
-    <p class="section-kicker" data-i18n="m4-kicker">Module 4 · Design systems for L&amp;D</p>
-    <h2 data-i18n="m4-h2">Ocean Ink — building a design system for a learning portfolio</h2>
-    <p class="section-sub" data-i18n="m4-sub">Make visual decisions once; apply them consistently. Reviewers see a coherent designer, not a collection of disconnected experiments.</p>
-
-    <div class="card" style="margin-top:28px;">
-      <div class="tlo-box" data-i18n="m4-tlo">Document Ocean Ink as a shareable design system artefact: token table, type scale with use cases, one component (button or feedback banner) in light + dark mode, and a paragraph explaining the WCAG rationale behind each choice.</div>
-
-      <h3 data-i18n="m4-tokens-h">Token architecture</h3>
-      <p data-i18n="m4-tokens-p">Every colour is a CSS custom property with a defined purpose, a light value, and a dark value. WCAG contrast ratios are pre-measured:</p>
-      <div class="token-row">
-        <div class="token-swatch">
-          <div class="swatch" style="background:#3B5BD6"></div>
-          <span><code>--primary</code> #3B5BD6 · links, active, button fills</span>
-        </div>
-        <div class="token-swatch">
-          <div class="swatch" style="background:#22307C"></div>
-          <span><code>--primary-deep</code> #22307C · headings, hero bands (light)</span>
-        </div>
-        <div class="token-swatch">
-          <div class="swatch" style="background:#E8A33D"></div>
-          <span><code>--accent</code> #E8A33D · gold, single CTAs, labels</span>
-        </div>
-        <div class="token-swatch">
-          <div class="swatch" style="background:#F7F8FC; border:1px solid #DDE1EE"></div>
-          <span><code>--canvas</code> (light) #F7F8FC</span>
-        </div>
-        <div class="token-swatch">
-          <div class="swatch" style="background:#0F1120; border:1px solid #2A2D45"></div>
-          <span><code>--canvas</code> (dark) #0F1120</span>
-        </div>
-      </div>
-
-      <h4 data-i18n="m4-type-h">Type scale — Fraunces + Inter + IBM Plex Mono</h4>
+    <div class="card" style="margin-top:26px;">
+      <span class="phase-label teach" data-i18n="ph-learn">Learn</span>
+      <h3 data-i18n="m3-rule-h">The severity rule</h3>
       <ul style="font-size:14px;">
-        <li data-i18n="m4-t1"><strong>Fraunces 600–700</strong> — display, H1–H2. Optical-size variable font. Carries the senior, editorial register.</li>
-        <li data-i18n="m4-t2"><strong>Inter 400–600</strong> — body, UI, H3, kicker labels. Chosen for readability at small sizes on screen — a deliberate legibility decision, not "generic sans".</li>
-        <li data-i18n="m4-t3"><strong>IBM Plex Mono 400–500</strong> — code, timestamps, metadata labels. Signals precision without monospace overuse.</li>
+        <li data-i18n="m3-r1"><strong>Critical</strong> — the issue <em>blocks</em> task completion (a keyboard trap, an unreachable submit, a dead end). Nothing ships until it's fixed.</li>
+        <li data-i18n="m3-r2"><strong>Major</strong> — the task is still possible but costs real time or effort (confusing wayfinding, a missing state a screen reader needs). Significant, not blocking.</li>
+        <li data-i18n="m3-r3"><strong>Minor</strong> — cosmetic: it doesn't affect completion (a 1px label, an off-brand hover). Fix when there's time.</li>
+      </ul>
+      <p style="font-size:13px;color:var(--muted);margin-top:10px;" data-i18n="m3-r-src">Three-tier severity + the five-user think-aloud threshold (Nielsen, 1993) are the method behind the AWJ test graded 10/10 at the UPV Master's.</p>
+    </div>
+
+    <div class="practice" id="p1">
+      <div class="practice-head">
+        <span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do">Do it</span>
+        <span class="practice-status" data-i18n="ps-pending">Not yet cleared</span>
+      </div>
+      <p class="practice-intro" data-i18n="p1-intro">Five real findings from the AWJ test. Assign each a severity. Wrong picks turn amber — read why, then try again. No penalty.</p>
+      <div class="q-host"></div>
+    </div>
+  </section>
+
+  <!-- PRACTICE 2 — Task vs instruction -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="m3b-kicker">Usability testing · writing the test</p>
+    <h2 data-i18n="m3b-h2">A task, not an instruction</h2>
+    <p class="section-sub" data-i18n="m3b-sub">A think-aloud test only works if you give the user a goal and watch them find the path. The moment you say "click here", you've tested nothing. Spot the real task.</p>
+
+    <div class="card" style="margin-top:26px;">
+      <span class="phase-label teach" data-i18n="ph-learn2">Learn</span>
+      <h3 data-i18n="m3b-rule-h">The difference</h3>
+      <p style="font-size:14px;" data-i18n="m3b-rule-p">An <strong>instruction</strong> names the clicks ("open the Modules menu, press Next"). A <strong>task</strong> names the goal and lets the interface reveal whether it's findable ("find where the course explains wireframing and open the first activity"). Tasks surface wayfinding problems; instructions hide them.</p>
+    </div>
+
+    <div class="practice" id="p2">
+      <div class="practice-head">
+        <span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do2">Do it</span>
+        <span class="practice-status" data-i18n="ps-pending2">Not yet cleared</span>
+      </div>
+      <p class="practice-intro" data-i18n="p2-intro">For each pair, pick the one phrased as a usability task.</p>
+      <div class="q-host"></div>
+    </div>
+  </section>
+
+  <!-- PRACTICE 3 — Token to purpose -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="m4-kicker">Design systems · Ocean Ink</p>
+    <h2 data-i18n="m4-h2">Map each token to its purpose</h2>
+    <p class="section-sub" data-i18n="m4-sub">A design system works when every colour has one defined job. Decide once, apply everywhere. Match the Ocean Ink tokens to what they're for.</p>
+
+    <div class="card" style="margin-top:26px;">
+      <span class="phase-label teach" data-i18n="ph-learn3">Learn</span>
+      <h3 data-i18n="m4-tokens-h">Ocean Ink token roles</h3>
+      <div class="token-row">
+        <div class="token-swatch"><div class="swatch" style="background:#3B5BD6"></div><span><code>--primary</code> #3B5BD6</span></div>
+        <div class="token-swatch"><div class="swatch" style="background:#22307C"></div><span><code>--primary-deep</code> #22307C</span></div>
+        <div class="token-swatch"><div class="swatch" style="background:#E8A33D"></div><span><code>--accent</code> #E8A33D</span></div>
+        <div class="token-swatch"><div class="swatch" style="background:#F7F8FC"></div><span><code>--canvas</code> #F7F8FC</span></div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:12px;" data-i18n="m4-tokens-p">Each colour is a CSS custom property with one purpose, a light value and a dark value, and a pre-measured WCAG contrast ratio.</p>
+    </div>
+
+    <div class="practice" id="p3">
+      <div class="practice-head">
+        <span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do3">Do it</span>
+        <span class="practice-status" data-i18n="ps-pending3">Not yet cleared</span>
+      </div>
+      <p class="practice-intro" data-i18n="p3-intro">Pick the purpose that belongs to each token.</p>
+      <div class="q-host"></div>
+    </div>
+  </section>
+
+  <!-- PRACTICE 4 — WCAG pass/fail -->
+  <section class="section">
+    <p class="section-kicker" data-i18n="m4b-kicker">Accessibility · WCAG 2.2 AA</p>
+    <h2 data-i18n="m4b-h2">Pass or fail at AA?</h2>
+    <p class="section-sub" data-i18n="m4b-sub">Normal body text needs a contrast ratio of at least 4.5:1 against its background. This is the exact check that drives real token decisions — including why gold text can't sit on white.</p>
+
+    <div class="card" style="margin-top:26px;">
+      <span class="phase-label teach" data-i18n="ph-learn4">Learn</span>
+      <h3 data-i18n="m4b-rule-h">The AA threshold</h3>
+      <p style="font-size:14px;" data-i18n="m4b-rule-p"><strong>4.5:1</strong> for normal text, <strong>3:1</strong> for large text (≥24px, or ≥19px bold) and for UI component boundaries. Gold <code>#E8A33D</code> on white lands near 1.9:1 — which is why the system uses a darker amber ink (<code>#9A5B00</code>) for gold text on light surfaces.</p>
+    </div>
+
+    <div class="practice" id="p4">
+      <div class="practice-head">
+        <span class="phase-label doit" style="margin-bottom:0" data-i18n="ph-do4">Do it</span>
+        <span class="practice-status" data-i18n="ps-pending4">Not yet cleared</span>
+      </div>
+      <p class="practice-intro" data-i18n="p4-intro">For each colour pair used as normal body text, decide: does it pass AA?</p>
+      <div class="q-host"></div>
+    </div>
+  </section>
+
+  <!-- MASTERY GATE -->
+  <section class="gate">
+    <div class="gate-panel" id="gatePanel">
+      <div class="gate-h" data-i18n="gate-h">Mastery gate</div>
+      <p class="gate-sub" data-i18n="gate-sub">Completing is not passing. This gate opens only when your judgment is right in all four practices. Retry as often as you need — there is no penalty.</p>
+      <div class="gate-checks" id="gateChecks"></div>
+      <button class="gate-btn" id="gateBtn" type="button" aria-disabled="true" disabled>
+        <span data-i18n="gate-btn-wait">Pass the four practices to unlock</span>
+      </button>
+      <p class="gate-attempts" id="gateAttempts" data-i18n="gate-attempts">Attempts are logged but never counted against you.</p>
+
+      <div class="mastery-badge" id="masteryBadge" role="status" aria-live="polite">
+        <div class="mb-h" data-i18n="mb-h">✓ Mastery reached — your UX judgment is verified</div>
+        <p class="mb-p" data-i18n="mb-p">This proves Kirkpatrick Level 2 (learning): you can triage severity, write a real task, map tokens, and judge WCAG. The <em>production</em> work below — drawing wireframes, running a five-user test, documenting a system — is the portfolio extension, and it happens in your own tools.</p>
+        <div class="gate-actions">
+          <button class="ghost-btn" id="exportBtn" type="button" data-i18n="mb-export">⭳ Download my results (JSON)</button>
+          <a class="ghost-btn" href="https://profeanaeslavaedtech.github.io/portofolio/" data-i18n="mb-portfolio">Portfolio →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO EXTENSION (honest, offline) -->
+  <section class="section" style="padding-top:34px;">
+    <p class="section-kicker" data-i18n="ext-kicker">Portfolio extension · off-screen</p>
+    <h2 data-i18n="ext-h2">Turn the judgment into artefacts</h2>
+    <p class="section-sub" data-i18n="ext-sub">A webpage can test your judgment; it can't run a five-user study or draw your wireframes for you. These are the real deliverables — done in your own tools, added to your portfolio.</p>
+    <div class="ext-box">
+      <h4 data-i18n="ext-box-h">Produce, in your own tools:</h4>
+      <ul>
+        <li data-i18n="ext1"><strong>Wireframe artefact</strong> — one eLearning interaction (branching scenario, knowledge check or progress dashboard) as a lo-fi and a hi-fi frame, annotated with the design decisions and WCAG constraints.</li>
+        <li data-i18n="ext2"><strong>Usability revision log</strong> — run a five-user think-aloud on a real screen, record findings, triage them with the rule you just practised, and show each fix before/after.</li>
+        <li data-i18n="ext3"><strong>Design-system one-pager</strong> — the Ocean Ink token table with contrast ratios, the type scale with use cases, and one component shown in light and dark.</li>
       </ul>
     </div>
-
-    <div class="card">
-      <h3 data-i18n="m4-apply-h">Applying Ocean Ink to TK CoachAI for Talketika</h3>
-      <p data-i18n="m4-apply-p">The TK CoachAI learner-experience layer — designed for <strong>Talketika</strong> (app owner; software by <strong>Orkelia</strong>; MLLDE design © Ana Eslava-Graterol. Copyright registration in progress.) — applies Ocean Ink tokens to the AI-tutor interface: learner dashboard, session-end feedback, the zero-error mastery gate display, and the <em>"Measure, Not Decide"</em> principle made visible in the UI.</p>
-      <div class="callout">
-        <strong data-i18n="m4-callout-label">Design system as portfolio argument:</strong> <span data-i18n="m4-callout-text">When a reviewer opens AWJ, the TK CoachAI documentation, and the bootcamp hub, the same type scale, colour logic, and component pattern appear across all three. That consistency is itself a UX competency — it shows systems thinking, not one-off screens.</span>
-      </div>
-      <div class="deliverable-box">
-        <h4 data-i18n="m4-deliverable-h">Module 4 deliverable</h4>
-        <p data-i18n="m4-deliverable-p" style="font-size:14px;">A one-page design system summary (PDF or Figma frame): colour tokens with contrast ratios, type scale with use cases, one component in light + dark modes. This is the artefact that answers "design system experience" on a job application.</p>
-      </div>
+    <div class="callout amber" style="margin-top:18px;">
+      <strong data-i18n="ext-honest-label">Why it's off-screen:</strong> <span data-i18n="ext-honest-text">Claiming a page "runs a usability test" would be a promise it can't keep. The honest design separates what the screen can verify (your judgment) from what only real production can prove (the artefacts).</span>
     </div>
   </section>
 
@@ -640,247 +455,294 @@ p:last-child { margin-bottom: 0; }
 </footer>
 
 <script>
+/* ── static-text i18n (chrome + reading) ── */
 window.PAGE_I18N = {
   en: {
-    'brand-role':  'LXD · LQA · AI Governance',
-    'nav-back':    'Bootcamp',
-    'breadcrumb':  '← Bootcamp Hub',
-    'tag':         'Design evidence',
-    'page-h1':     'UX/UI Design <em>for Learning</em>',
-    'page-sub':    'Evidence-based UX: wireframes, usability testing (AWJ 10/10), the Ocean Ink design system, and the learner-experience layer of TK CoachAI for Talketika.',
-    'meta1':       '4 modules',
-    'meta2':       '~45 min',
-    'meta3':       '3 public evidence pieces',
-    'meta4':       '1 private documented case',
-    'm1-kicker':   'Module 1 · Evidence map',
-    'm1-h2':       'What counts as UX/UI evidence in a learning portfolio',
-    'm1-sub':      'Four existing artefacts — AWJ, TK CoachAI, Ocean Ink, the bootcamp hub — each closes a specific evidence gap.',
-    'ev1-title':   'AWJ — Academic Writing Journey',
-    'ev1-meta':    'UPV Master\'s subject project. Wireframes → HTML/CSS implementation → think-aloud usability test → WCAG 2.1 AA compliant deployed site. Competency: end-to-end UX process.',
-    'ev2-title':   'TK CoachAI — for Talketika',
-    'ev2-meta':    'App owner: Talketika · Software: Orkelia · MLLDE design: Ana Eslava-Graterol. LX layer: learner dashboard, session-end feedback, gamification, zero-error mastery gate display. Competency: AI-tutor UX.',
-    'ev3-title':   'Ocean Ink Design System',
-    'ev3-meta':    'CSS token file, dual theme, WCAG-measured contrast ratios, component library applied across 25+ bootcamp pages. Competency: design system architecture — tokens → components → product cohesion.',
-    'ev4-title':   'Bootcamp Hub — Information Architecture',
-    'ev4-meta':    '6-sector hierarchy, 24 skill pages, bilingual toggle, tabbed navigation, WCAG 2.2 AA. Competency: information architecture for large-scale eLearning hubs.',
-    'ev-callout-label': 'Key principle:',
-    'ev-callout-text': 'Many L&D UX gaps are <em>evidence labelling gaps</em>, not skill gaps. AWJ is a live, WCAG-compliant, usability-tested product — it needs to be named as a UX artefact, not only an instructional design project.',
-    'pill1':       'AWJ wireframes → deployed site ✓',
-    'pill2':       'Usability testing protocol ✓',
-    'pill3':       'Ocean Ink documented ✓',
-    'pill4':       'TK CoachAI LX layer documented ✓',
-    'mod1':        'Module 1 · Evidence map',
-    'mod2':        'Module 2 · Wireframing',
-    'mod3':        'Module 3 · Usability testing',
-    'mod4':        'Module 4 · Design systems',
-    'm2-kicker':   'Module 2 · Wireframing for L&D',
-    'm2-h2':       'Lo-fi to hi-fi — wireframing eLearning interactions',
-    'm2-sub':      'Three canonical eLearning wireframe types cover 80% of what appears in job postings.',
-    'm2-tlo':      'By the end of this module you can produce an annotated wireframe for each of the three canonical eLearning interaction types, applying WCAG constraints from the lo-fi stage and generating a handoff-ready specification document.',
-    'tbl-h1':      'Interaction',
-    'tbl-h2':      'What to wireframe',
-    'tbl-h3':      'AWJ worked example',
-    't1-type':     'Branching scenario',
-    't1-what':     'Decision node → 2–3 branches → consequence screen → re-entry point. Label feedback type.',
-    't1-ex':       'Hedging-language choice → over-hedged / under-hedged / correct → model answer screen.',
-    't2-type':     'Knowledge check',
-    't2-what':     'Question stem → response options → answer feedback layer → progress indicator. WCAG: keyboard navigable, error state, focus ring.',
-    't2-ex':       'Single-best-answer on metadiscourse markers → highlight correct + explain distractor.',
-    't3-type':     'Dashboard / progress',
-    't3-what':     'Learner state at a glance: modules completed, score, next step, mastery gate. Data density first.',
-    't3-ex':       'TK CoachAI for Talketika: session score, MLLDE gate status (<em>"Measure, Not Decide"</em>), next recommended session.',
-    'm2-process-h':'Lo-fi → hi-fi process (AWJ as the worked example)',
-    'm2-s1':       '<strong>Sketch (lo-fi):</strong> boxes for content zones, arrows for navigation flow, labels only — no colour, no fonts. Validate the logic, not the look.',
-    'm2-s2':       '<strong>Annotate interactions:</strong> every element that does something — click target, hover state, keyboard trigger. Label feedback type.',
-    'm2-s3':       '<strong>Apply WCAG constraints early:</strong> minimum tap target 44×44px, focus order marked, error states labelled, contrast ratio noted. Fixing WCAG at wireframe stage costs zero rework.',
-    'm2-s4':       '<strong>Hi-fi pass:</strong> apply Ocean Ink tokens (<code>--primary</code>, <code>--accent</code>, <code>--canvas</code>). Fraunces headings, Inter body. The wireframe becomes a spec sheet.',
-    'm2-s5':       '<strong>Handoff document:</strong> colour tokens (hex + purpose), font sizes, spacing grid, interaction states, WCAG notes. This is the portfolio artefact.',
-    'm2-callout-label': 'Portfolio move:',
-    'm2-callout-text': 'Export two frames from the AWJ wireframing process — lo-fi and hi-fi — annotated with the design decisions. That two-frame artefact answers "can you wireframe?" in one image.',
-    'm3-kicker':   'Module 3 · Usability testing',
-    'm3-h2':       'The AWJ usability test — method and findings',
-    'm3-sub':      'Think-aloud protocol applied to AWJ before final submission. Graded 10/10 at the UPV Master\'s programme.',
-    'm3-tlo':      'Conduct a five-user think-aloud usability test: recruit participants, write task scenarios, record observations, categorise findings by severity, and produce a before/after revision report.',
-    'm3-protocol-h':'Think-aloud protocol — five steps',
-    'm3-s1':       '<strong>Recruit 5 participants:</strong> 5 is the threshold at which 85% of usability issues surface (Nielsen, 1993). For AWJ: peers from the master\'s programme.',
-    'm3-s2':       '<strong>Give the task, not the instructions:</strong> "Use the site to find the section on hedging language and complete the first exercise." Never say "click on…"',
-    'm3-s3':       '<strong>Record think-aloud observations:</strong> note hesitations, wrong clicks, re-reads, verbal confusion — exact quotes. These become the finding statements.',
-    'm3-s4':       '<strong>Categorise by severity:</strong> Critical (blocks task completion) · Major (significant delay) · Minor (cosmetic). AWJ had 0 critical issues post-revision.',
-    'm3-s5':       '<strong>Report with before/after:</strong> screenshot of the problem → revision applied → rationale. The revision log is the portfolio artefact.',
-    'm3-result-label': 'AWJ result:',
-    'm3-result-text': '10/10 · WCAG 2.1 AA compliant · 0 critical usability issues post-revision.',
-    'm3-wcag-h':   'WCAG as a systematic usability audit method',
-    'm3-wcag-p1':  'Running a WCAG 2.2 AA audit alongside a think-aloud test surfaces issues that typical usability tests miss: keyboard-only navigation, screen-reader label completeness, focus ring visibility, colour contrast under different display conditions.',
-    'm3-wcag-p2':  'For AWJ, every WCAG checkpoint was verified before submission. Documented evidence of accessibility competence as part of the UX process — not as a separate compliance exercise.',
-    'm3-gap-label':'Common gap in portfolios:',
-    'm3-gap-text': 'L&D professionals list "WCAG" as a skill but have no artefact that shows the process — no audit report, no before/after comparison. The AWJ revision log closes that gap with real evidence.',
-    'm4-kicker':   'Module 4 · Design systems for L&D',
-    'm4-h2':       'Ocean Ink — building a design system for a learning portfolio',
-    'm4-sub':      'Make visual decisions once; apply them consistently. Reviewers see a coherent designer, not a collection of disconnected experiments.',
-    'm4-tlo':      'Document Ocean Ink as a shareable design system artefact: token table, type scale with use cases, one component in light + dark mode, and WCAG rationale for each choice.',
-    'm4-tokens-h': 'Token architecture',
-    'm4-tokens-p': 'Every colour is a CSS custom property with a defined purpose, a light value, and a dark value. WCAG contrast ratios are pre-measured:',
-    'm4-type-h':   'Type scale — Fraunces + Inter + IBM Plex Mono',
-    'm4-t1':       '<strong>Fraunces 600–700</strong> — display, H1–H2. Optical-size variable font. Carries the senior, editorial register.',
-    'm4-t2':       '<strong>Inter 400–600</strong> — body, UI, H3, kicker labels. Chosen for readability at small sizes — a deliberate legibility decision, not "generic sans".',
-    'm4-t3':       '<strong>IBM Plex Mono 400–500</strong> — code, timestamps, metadata labels. Signals precision without monospace overuse.',
-    'm4-apply-h':  'Applying Ocean Ink to TK CoachAI for Talketika',
-    'm4-apply-p':  'The TK CoachAI learner-experience layer — designed for <strong>Talketika</strong> (app owner; software by <strong>Orkelia</strong>; MLLDE design © Ana Eslava-Graterol. Copyright registration in progress.) — applies Ocean Ink tokens to the AI-tutor interface: learner dashboard, session-end feedback, the zero-error mastery gate display, and the <em>"Measure, Not Decide"</em> principle made visible in the UI.',
-    'm4-callout-label': 'Design system as portfolio argument:',
-    'm4-callout-text': 'When a reviewer opens AWJ, the TK CoachAI documentation, and the bootcamp hub, the same type scale, colour logic, and component pattern appear across all three. That consistency is itself a UX competency — systems thinking, not one-off screens.',
-    'm4-deliverable-h': 'Module 4 deliverable',
-    'm4-deliverable-p': 'A one-page design system summary (PDF or Figma frame): colour tokens with contrast ratios, type scale with use cases, one component in light + dark modes. This is the artefact that answers "design system experience" on a job application.',
-    'footer-back': '← Bootcamp',
-    'footer-portfolio': 'Portfolio →'
+    'brand-role':'LXD · LQA · AI Governance','nav-back':'Bootcamp','breadcrumb':'← Bootcamp Hub',
+    'tag':'Practise your UX judgment','page-h1':'UX/UI Design <em>for Learning</em>',
+    'page-sub':'Four decisions a UX designer makes every day — triage usability findings by severity, tell a task from an instruction, map design tokens to purpose, and judge WCAG contrast — practised here with feedback, until your judgment is right.',
+    'meta1':'4 practices with feedback','meta2':'~25 min','meta3':'Mastery gate','meta4':'EN / ES',
+    'prog-label':'Mastery',
+    'm1-kicker':'Orientation · Evidence map','m1-h2':'What counts as UX/UI evidence in a learning portfolio',
+    'm1-sub':'Four real artefacts — AWJ, TK CoachAI, Ocean Ink, the bootcamp hub — each closes a specific evidence gap. This is the material your judgment is tested against below.',
+    'ev1-title':'AWJ — Academic Writing Journey','ev1-meta':'UPV Master\'s subject project. Wireframes → HTML/CSS implementation → think-aloud usability test → WCAG 2.1 AA compliant deployed site. Competency: end-to-end UX process.',
+    'ev2-title':'TK CoachAI — for Talketika','ev2-meta':'App owner: Talketika · Software: Orkelia · MLLDE design: Ana Eslava-Graterol. LX layer: learner dashboard, session-end feedback, gamification, zero-error mastery gate display. Competency: AI-tutor UX.',
+    'ev3-title':'Ocean Ink Design System','ev3-meta':'CSS token file, dual theme, WCAG-measured contrast ratios, component library applied across 25+ bootcamp pages. Competency: design system architecture.',
+    'ev4-title':'Bootcamp Hub — Information Architecture','ev4-meta':'6-sector hierarchy, 24 skill pages, bilingual toggle, tabbed navigation, WCAG 2.2 AA. Competency: information architecture for large-scale eLearning hubs.',
+    'ev-callout-label':'Key principle:','ev-callout-text':'Many L&D UX gaps are <em>evidence-labelling gaps</em>, not skill gaps. AWJ is a live, WCAG-compliant, usability-tested product — it needs to be named as a UX artefact, not only an instructional-design project.',
+    'm3-kicker':'Usability testing · the judgment that matters','m3-h2':'Triage findings by severity',
+    'm3-sub':'A think-aloud test produces a pile of findings. The skill reviewers test is whether you can rank them — because you fix Critical before Minor. Learn the rule, then prove it.',
+    'ph-learn':'Learn','m3-rule-h':'The severity rule',
+    'm3-r1':'<strong>Critical</strong> — the issue <em>blocks</em> task completion (a keyboard trap, an unreachable submit, a dead end). Nothing ships until it\'s fixed.',
+    'm3-r2':'<strong>Major</strong> — the task is still possible but costs real time or effort (confusing wayfinding, a missing state a screen reader needs). Significant, not blocking.',
+    'm3-r3':'<strong>Minor</strong> — cosmetic: it doesn\'t affect completion (a 1px label, an off-brand hover). Fix when there\'s time.',
+    'm3-r-src':'Three-tier severity + the five-user think-aloud threshold (Nielsen, 1993) are the method behind the AWJ test graded 10/10 at the UPV Master\'s.',
+    'ph-do':'Do it','ps-pending':'Not yet cleared',
+    'p1-intro':'Five real findings from the AWJ test. Assign each a severity. Wrong picks turn amber — read why, then try again. No penalty.',
+    'm3b-kicker':'Usability testing · writing the test','m3b-h2':'A task, not an instruction',
+    'm3b-sub':'A think-aloud test only works if you give the user a goal and watch them find the path. The moment you say "click here", you\'ve tested nothing. Spot the real task.',
+    'ph-learn2':'Learn','m3b-rule-h':'The difference',
+    'm3b-rule-p':'An <strong>instruction</strong> names the clicks ("open the Modules menu, press Next"). A <strong>task</strong> names the goal and lets the interface reveal whether it\'s findable ("find where the course explains wireframing and open the first activity"). Tasks surface wayfinding problems; instructions hide them.',
+    'ph-do2':'Do it','ps-pending2':'Not yet cleared','p2-intro':'For each pair, pick the one phrased as a usability task.',
+    'm4-kicker':'Design systems · Ocean Ink','m4-h2':'Map each token to its purpose',
+    'm4-sub':'A design system works when every colour has one defined job. Decide once, apply everywhere. Match the Ocean Ink tokens to what they\'re for.',
+    'ph-learn3':'Learn','m4-tokens-h':'Ocean Ink token roles',
+    'm4-tokens-p':'Each colour is a CSS custom property with one purpose, a light value and a dark value, and a pre-measured WCAG contrast ratio.',
+    'ph-do3':'Do it','ps-pending3':'Not yet cleared','p3-intro':'Pick the purpose that belongs to each token.',
+    'm4b-kicker':'Accessibility · WCAG 2.2 AA','m4b-h2':'Pass or fail at AA?',
+    'm4b-sub':'Normal body text needs a contrast ratio of at least 4.5:1 against its background. This is the exact check that drives real token decisions — including why gold text can\'t sit on white.',
+    'ph-learn4':'Learn','m4b-rule-h':'The AA threshold',
+    'm4b-rule-p':'<strong>4.5:1</strong> for normal text, <strong>3:1</strong> for large text (≥24px, or ≥19px bold) and for UI component boundaries. Gold <code>#E8A33D</code> on white lands near 1.9:1 — which is why the system uses a darker amber ink (<code>#9A5B00</code>) for gold text on light surfaces.',
+    'ph-do4':'Do it','ps-pending4':'Not yet cleared','p4-intro':'For each colour pair used as normal body text, decide: does it pass AA?',
+    'gate-h':'Mastery gate','gate-sub':'Completing is not passing. This gate opens only when your judgment is right in all four practices. Retry as often as you need — there is no penalty.',
+    'gate-btn-wait':'Pass the four practices to unlock','gate-attempts':'Attempts are logged but never counted against you.',
+    'mb-h':'✓ Mastery reached — your UX judgment is verified',
+    'mb-p':'This proves Kirkpatrick Level 2 (learning): you can triage severity, write a real task, map tokens, and judge WCAG. The <em>production</em> work below — drawing wireframes, running a five-user test, documenting a system — is the portfolio extension, and it happens in your own tools.',
+    'mb-export':'⭳ Download my results (JSON)','mb-portfolio':'Portfolio →',
+    'ext-kicker':'Portfolio extension · off-screen','ext-h2':'Turn the judgment into artefacts',
+    'ext-sub':'A webpage can test your judgment; it can\'t run a five-user study or draw your wireframes for you. These are the real deliverables — done in your own tools, added to your portfolio.',
+    'ext-box-h':'Produce, in your own tools:',
+    'ext1':'<strong>Wireframe artefact</strong> — one eLearning interaction (branching scenario, knowledge check or progress dashboard) as a lo-fi and a hi-fi frame, annotated with the design decisions and WCAG constraints.',
+    'ext2':'<strong>Usability revision log</strong> — run a five-user think-aloud on a real screen, record findings, triage them with the rule you just practised, and show each fix before/after.',
+    'ext3':'<strong>Design-system one-pager</strong> — the Ocean Ink token table with contrast ratios, the type scale with use cases, and one component shown in light and dark.',
+    'ext-honest-label':'Why it\'s off-screen:','ext-honest-text':'Claiming a page "runs a usability test" would be a promise it can\'t keep. The honest design separates what the screen can verify (your judgment) from what only real production can prove (the artefacts).',
+    'footer-back':'← Bootcamp','footer-portfolio':'Portfolio →'
   },
   es: {
-    'brand-role':  'LXD · LQA · Gobernanza de IA',
-    'nav-back':    'Bootcamp',
-    'breadcrumb':  '← Centro del Bootcamp',
-    'tag':         'Evidencia de diseño',
-    'page-h1':     'Diseño UX/UI <em>para el Aprendizaje</em>',
-    'page-sub':    'UX basado en evidencia: wireframes, pruebas de usabilidad (AWJ 10/10), el sistema de diseño Ocean Ink y la capa de experiencia del aprendiz de TK CoachAI para Talketika.',
-    'meta1':       '4 módulos',
-    'meta2':       '~45 min',
-    'meta3':       '3 piezas de evidencia pública',
-    'meta4':       '1 caso privado documentado',
-    'm1-kicker':   'Módulo 1 · Mapa de evidencia',
-    'm1-h2':       'Qué cuenta como evidencia UX/UI en un portafolio de aprendizaje',
-    'm1-sub':      'Cuatro artefactos existentes — AWJ, TK CoachAI, Ocean Ink, el hub del bootcamp — cada uno cierra una brecha de evidencia específica.',
-    'ev1-title':   'AWJ — Academic Writing Journey',
-    'ev1-meta':    'Proyecto de asignatura del Máster de la UPV. Wireframes → implementación HTML/CSS → prueba de usabilidad en voz alta → sitio desplegado conforme a WCAG 2.1 AA. Competencia: proceso UX completo.',
-    'ev2-title':   'TK CoachAI — para Talketika',
-    'ev2-meta':    'Propietario de la app: Talketika · Software: Orkelia · Diseño MLLDE: Ana Eslava-Graterol. Capa LX: panel del aprendiz, feedback al final de sesión, gamificación, visualización de la puerta de dominio sin errores. Competencia: UX para tutor de IA.',
-    'ev3-title':   'Ocean Ink Design System',
-    'ev3-meta':    'Archivo de tokens CSS, tema dual, ratios de contraste WCAG medidos, biblioteca de componentes aplicada en más de 25 páginas del bootcamp. Competencia: arquitectura de sistema de diseño — tokens → componentes → cohesión de producto.',
-    'ev4-title':   'Hub del Bootcamp — Arquitectura de la Información',
-    'ev4-meta':    'Jerarquía de 6 sectores, 24 páginas de habilidades, alternancia bilingüe, navegación por pestañas, WCAG 2.2 AA. Competencia: arquitectura de información para hubs de eLearning a gran escala.',
-    'ev-callout-label': 'Principio clave:',
-    'ev-callout-text': 'Muchas brechas UX en L&D son <em>brechas de etiquetado de evidencia</em>, no de habilidades. AWJ es un producto desplegado en vivo, conforme a WCAG y probado con usuarios — debe nombrarse como artefacto UX, no solo como proyecto de diseño instruccional.',
-    'pill1':       'AWJ wireframes → sitio desplegado ✓',
-    'pill2':       'Protocolo de prueba de usabilidad ✓',
-    'pill3':       'Ocean Ink documentado ✓',
-    'pill4':       'Capa LX de TK CoachAI documentada ✓',
-    'mod1':        'Módulo 1 · Mapa de evidencia',
-    'mod2':        'Módulo 2 · Wireframing',
-    'mod3':        'Módulo 3 · Pruebas de usabilidad',
-    'mod4':        'Módulo 4 · Sistemas de diseño',
-    'm2-kicker':   'Módulo 2 · Wireframing para L&D',
-    'm2-h2':       'De lo-fi a hi-fi — wireframing de interacciones eLearning',
-    'm2-sub':      'Tres tipos canónicos de wireframe para eLearning cubren el 80% de lo que aparece en las ofertas de empleo.',
-    'm2-tlo':      'Al final de este módulo puedes producir un wireframe anotado para cada uno de los tres tipos canónicos de interacción eLearning, aplicando restricciones WCAG desde la etapa lo-fi y generando un documento de especificaciones listo para handoff.',
-    'tbl-h1':      'Interacción',
-    'tbl-h2':      'Qué wireframear',
-    'tbl-h3':      'Ejemplo trabajado en AWJ',
-    't1-type':     'Escenario de ramificación',
-    't1-what':     'Nodo de decisión → 2–3 ramas → pantalla de consecuencia → punto de reingreso. Etiquetar el tipo de feedback.',
-    't1-ex':       'Elección de lenguaje de mitigación → sobre-mitigado / bajo-mitigado / correcto → pantalla de respuesta modelo.',
-    't2-type':     'Verificación de conocimiento',
-    't2-what':     'Enunciado → opciones de respuesta → capa de feedback → indicador de progreso. WCAG: navegable por teclado, estado de error, anillo de foco.',
-    't2-ex':       'Respuesta única sobre marcadores metadiscursivos → resaltar la correcta + explicar el distractor.',
-    't3-type':     'Panel de control / progreso',
-    't3-what':     'Estado del aprendiz de un vistazo: módulos, puntuación, siguiente paso, puerta de dominio. Densidad de datos primero.',
-    't3-ex':       'TK CoachAI para Talketika: puntuación de sesión, estado de la puerta MLLDE (<em>"Measure, Not Decide"</em>), siguiente sesión recomendada.',
-    'm2-process-h':'Proceso lo-fi → hi-fi (AWJ como ejemplo trabajado)',
-    'm2-s1':       '<strong>Boceto (lo-fi):</strong> cajas para zonas de contenido, flechas para el flujo de navegación, solo etiquetas — sin color ni tipografía. Valida la lógica, no el aspecto.',
-    'm2-s2':       '<strong>Anotar interacciones:</strong> cada elemento que hace algo — target de clic, estado hover, activador de teclado. Etiquetar el tipo de feedback.',
-    'm2-s3':       '<strong>Aplicar restricciones WCAG desde el principio:</strong> target táctil mínimo 44×44px, orden de foco marcado, estados de error etiquetados, ratio de contraste anotado. Corregir WCAG en wireframe no tiene coste de rediseño.',
-    'm2-s4':       '<strong>Pasada hi-fi:</strong> aplicar tokens Ocean Ink (<code>--primary</code>, <code>--accent</code>, <code>--canvas</code>). Fraunces para títulos, Inter para cuerpo. El wireframe se convierte en hoja de especificaciones.',
-    'm2-s5':       '<strong>Documento de handoff:</strong> tokens de color (hex + propósito), tamaños de fuente, cuadrícula de espaciado, estados de interacción, notas WCAG. Este es el artefacto de portafolio.',
-    'm2-callout-label': 'Movimiento de portafolio:',
-    'm2-callout-text': 'Exportar dos frames del proceso de wireframing de AWJ — lo-fi y hi-fi — anotados con las decisiones de diseño. Ese artefacto responde "¿puedes hacer wireframes?" en una sola imagen.',
-    'm3-kicker':   'Módulo 3 · Pruebas de usabilidad',
-    'm3-h2':       'La prueba de usabilidad de AWJ — método y hallazgos',
-    'm3-sub':      'Protocolo de pensamiento en voz alta aplicado a AWJ antes de la entrega final. Calificado con 10/10 en el Máster de la UPV.',
-    'm3-tlo':      'Realizar una prueba de usabilidad de cinco usuarios en pensamiento en voz alta: reclutar participantes, escribir escenarios de tareas, registrar observaciones, categorizar hallazgos por gravedad y producir un informe de revisión antes/después.',
-    'm3-protocol-h':'Protocolo de pensamiento en voz alta — cinco pasos',
-    'm3-s1':       '<strong>Reclutar 5 participantes:</strong> 5 es el umbral en el que emergen el 85% de los problemas de usabilidad (Nielsen, 1993). Para AWJ: compañeros del máster.',
-    'm3-s2':       '<strong>Dar la tarea, no las instrucciones:</strong> "Usa el sitio para encontrar la sección sobre lenguaje de mitigación y completa el primer ejercicio." Nunca decir "haz clic en…"',
-    'm3-s3':       '<strong>Registrar observaciones en voz alta:</strong> vacilaciones, clics incorrectos, relecturas, confusión verbal — citas exactas. Estas se convierten en los enunciados de hallazgos.',
-    'm3-s4':       '<strong>Categorizar por gravedad:</strong> Crítico (bloquea la tarea) · Mayor (retraso significativo) · Menor (cosmético). AWJ tuvo 0 problemas críticos tras la revisión.',
-    'm3-s5':       '<strong>Informe con antes/después:</strong> captura del problema → revisión aplicada → razonamiento. El registro de revisión es el artefacto de portafolio.',
-    'm3-result-label': 'Resultado AWJ:',
-    'm3-result-text': '10/10 · Conforme a WCAG 2.1 AA · 0 problemas críticos de usabilidad tras la revisión.',
-    'm3-wcag-h':   'WCAG como método sistemático de auditoría de usabilidad',
-    'm3-wcag-p1':  'Realizar una auditoría WCAG 2.2 AA junto con una prueba en voz alta revela problemas que las pruebas típicas pasan por alto: navegación solo con teclado, completitud de etiquetas para lectores de pantalla, visibilidad del anillo de foco, contraste bajo diferentes condiciones de visualización.',
-    'm3-wcag-p2':  'Para AWJ, cada punto de control WCAG fue verificado antes de la entrega. Evidencia documentada de competencia en accesibilidad como parte del proceso UX — no como ejercicio de cumplimiento separado.',
-    'm3-gap-label':'Brecha común en portafolios:',
-    'm3-gap-text': 'Los profesionales L&D listan "WCAG" como habilidad pero no tienen ningún artefacto que muestre el proceso — ni informe de auditoría ni comparación antes/después. El registro de revisión de AWJ cierra esa brecha con evidencia real.',
-    'm4-kicker':   'Módulo 4 · Sistemas de diseño para L&D',
-    'm4-h2':       'Ocean Ink — construyendo un sistema de diseño para un portafolio de aprendizaje',
-    'm4-sub':      'Toma las decisiones visuales una vez; aplícalas de forma coherente. Los evaluadores ven a una diseñadora coherente, no una colección de experimentos desconectados.',
-    'm4-tlo':      'Documentar Ocean Ink como artefacto de sistema de diseño compartible: tabla de tokens, escala tipográfica con casos de uso, un componente en modo claro y oscuro, y razón WCAG para cada elección.',
-    'm4-tokens-h': 'Arquitectura de tokens',
-    'm4-tokens-p': 'Cada color es una custom property CSS con un propósito definido, un valor para modo claro y un valor para modo oscuro. Los ratios de contraste WCAG están pre-medidos:',
-    'm4-type-h':   'Escala tipográfica — Fraunces + Inter + IBM Plex Mono',
-    'm4-t1':       '<strong>Fraunces 600–700</strong> — display, H1–H2. Fuente variable óptica. Aporta el registro editorial y sénior.',
-    'm4-t2':       '<strong>Inter 400–600</strong> — cuerpo, UI, H3, etiquetas kicker. Elegida por legibilidad a tamaños pequeños — una decisión deliberada, no "sans genérica".',
-    'm4-t3':       '<strong>IBM Plex Mono 400–500</strong> — código, marcas de tiempo, etiquetas de metadatos. Señala precisión sin usar monoespaciado en exceso.',
-    'm4-apply-h':  'Aplicando Ocean Ink a TK CoachAI para Talketika',
-    'm4-apply-p':  'La capa de experiencia del aprendiz de TK CoachAI — diseñada para <strong>Talketika</strong> (propietario de la app; software de <strong>Orkelia</strong>; diseño MLLDE © Ana Eslava-Graterol. Registro de derechos de autor en trámite.) — aplica tokens de Ocean Ink a la interfaz del tutor de IA: panel del aprendiz, feedback al final de sesión, la visualización de la puerta de dominio sin errores y el principio <em>"Measure, Not Decide"</em> hecho visible en la UI.',
-    'm4-callout-label': 'El sistema de diseño como argumento de portafolio:',
-    'm4-callout-text': 'Cuando un evaluador abre AWJ, la documentación de TK CoachAI y el hub del bootcamp, aparecen la misma escala tipográfica, la misma lógica de color y el mismo patrón de componentes en los tres. Esa coherencia es en sí misma una competencia UX — pensamiento en sistemas, no pantallas individuales.',
-    'm4-deliverable-h': 'Entregable del módulo 4',
-    'm4-deliverable-p': 'Un resumen de sistema de diseño de una página (PDF o frame de Figma): tokens de color con ratios de contraste, escala tipográfica con casos de uso, un componente en modos claro y oscuro. Este es el artefacto que responde "experiencia en sistemas de diseño" en una solicitud de empleo.',
-    'footer-back': '← Bootcamp',
-    'footer-portfolio': 'Portafolio →'
+    'brand-role':'LXD · LQA · Gobernanza de IA','nav-back':'Bootcamp','breadcrumb':'← Centro del Bootcamp',
+    'tag':'Practica tu criterio UX','page-h1':'Diseño UX/UI <em>para el Aprendizaje</em>',
+    'page-sub':'Cuatro decisiones que un diseñador UX toma cada día — clasificar hallazgos de usabilidad por gravedad, distinguir una tarea de una instrucción, asignar cada token de diseño a su propósito y juzgar el contraste WCAG — practicadas aquí con feedback, hasta que tu criterio sea correcto.',
+    'meta1':'4 prácticas con feedback','meta2':'~25 min','meta3':'Candado de dominio','meta4':'EN / ES',
+    'prog-label':'Dominio',
+    'm1-kicker':'Orientación · Mapa de evidencia','m1-h2':'Qué cuenta como evidencia UX/UI en un portafolio de aprendizaje',
+    'm1-sub':'Cuatro artefactos reales — AWJ, TK CoachAI, Ocean Ink, el hub del bootcamp — cada uno cierra una brecha de evidencia. Este es el material contra el que se pone a prueba tu criterio más abajo.',
+    'ev1-title':'AWJ — Academic Writing Journey','ev1-meta':'Proyecto de asignatura del Máster de la UPV. Wireframes → implementación HTML/CSS → prueba de usabilidad en voz alta → sitio desplegado conforme a WCAG 2.1 AA. Competencia: proceso UX completo.',
+    'ev2-title':'TK CoachAI — para Talketika','ev2-meta':'Propietario de la app: Talketika · Software: Orkelia · Diseño MLLDE: Ana Eslava-Graterol. Capa LX: panel del aprendiz, feedback al final de sesión, gamificación, visualización de la puerta de dominio sin errores. Competencia: UX para tutor de IA.',
+    'ev3-title':'Ocean Ink Design System','ev3-meta':'Archivo de tokens CSS, tema dual, ratios de contraste WCAG medidos, biblioteca de componentes aplicada en más de 25 páginas del bootcamp. Competencia: arquitectura de sistema de diseño.',
+    'ev4-title':'Hub del Bootcamp — Arquitectura de la Información','ev4-meta':'Jerarquía de 6 sectores, 24 páginas de habilidades, alternancia bilingüe, navegación por pestañas, WCAG 2.2 AA. Competencia: arquitectura de información para hubs de eLearning a gran escala.',
+    'ev-callout-label':'Principio clave:','ev-callout-text':'Muchas brechas UX en L&D son <em>brechas de etiquetado de evidencia</em>, no de habilidades. AWJ es un producto desplegado en vivo, conforme a WCAG y probado con usuarios — debe nombrarse como artefacto UX, no solo como proyecto de diseño instruccional.',
+    'm3-kicker':'Pruebas de usabilidad · el criterio que importa','m3-h2':'Clasifica los hallazgos por gravedad',
+    'm3-sub':'Una prueba en voz alta produce un montón de hallazgos. Lo que los evaluadores miden es si sabes ordenarlos — porque lo Crítico se arregla antes que lo Menor. Aprende la regla y demuéstrala.',
+    'ph-learn':'Aprende','m3-rule-h':'La regla de gravedad',
+    'm3-r1':'<strong>Crítico</strong> — el problema <em>bloquea</em> completar la tarea (una trampa de teclado, un botón de envío inalcanzable, un callejón sin salida). No se publica nada hasta arreglarlo.',
+    'm3-r2':'<strong>Mayor</strong> — la tarea aún es posible pero cuesta tiempo o esfuerzo real (orientación confusa, un estado que falta para el lector de pantalla). Significativo, no bloqueante.',
+    'm3-r3':'<strong>Menor</strong> — cosmético: no afecta a completar la tarea (una etiqueta 1px, un hover fuera de marca). Se arregla cuando hay tiempo.',
+    'm3-r-src':'La gravedad en tres niveles + el umbral de cinco usuarios en voz alta (Nielsen, 1993) son el método detrás de la prueba de AWJ calificada con 10/10 en el Máster de la UPV.',
+    'ph-do':'Hazlo','ps-pending':'Aún sin superar',
+    'p1-intro':'Cinco hallazgos reales de la prueba de AWJ. Asigna a cada uno su gravedad. Las opciones erróneas se ponen ámbar — lee por qué y reintenta. Sin penalización.',
+    'm3b-kicker':'Pruebas de usabilidad · escribir la prueba','m3b-h2':'Una tarea, no una instrucción',
+    'm3b-sub':'Una prueba en voz alta solo funciona si das un objetivo al usuario y observas cómo encuentra el camino. En cuanto dices "haz clic aquí", no has probado nada. Detecta la tarea real.',
+    'ph-learn2':'Aprende','m3b-rule-h':'La diferencia',
+    'm3b-rule-p':'Una <strong>instrucción</strong> nombra los clics ("abre el menú Módulos, pulsa Siguiente"). Una <strong>tarea</strong> nombra el objetivo y deja que la interfaz revele si se encuentra ("encuentra dónde el curso explica wireframing y abre la primera actividad"). Las tareas revelan problemas de orientación; las instrucciones los ocultan.',
+    'ph-do2':'Hazlo','ps-pending2':'Aún sin superar','p2-intro':'En cada par, elige la que está redactada como tarea de usabilidad.',
+    'm4-kicker':'Sistemas de diseño · Ocean Ink','m4-h2':'Asigna cada token a su propósito',
+    'm4-sub':'Un sistema de diseño funciona cuando cada color tiene un único trabajo definido. Decide una vez, aplica en todo. Empareja los tokens de Ocean Ink con su función.',
+    'ph-learn3':'Aprende','m4-tokens-h':'Roles de los tokens de Ocean Ink',
+    'm4-tokens-p':'Cada color es una custom property CSS con un propósito, un valor claro y un valor oscuro, y un ratio de contraste WCAG premedido.',
+    'ph-do3':'Hazlo','ps-pending3':'Aún sin superar','p3-intro':'Elige el propósito que corresponde a cada token.',
+    'm4b-kicker':'Accesibilidad · WCAG 2.2 AA','m4b-h2':'¿Pasa o falla en AA?',
+    'm4b-sub':'El texto de cuerpo normal necesita un ratio de contraste de al menos 4.5:1 contra su fondo. Esta es la comprobación exacta que decide los tokens reales — incluido por qué el texto dorado no puede ir sobre blanco.',
+    'ph-learn4':'Aprende','m4b-rule-h':'El umbral AA',
+    'm4b-rule-p':'<strong>4.5:1</strong> para texto normal, <strong>3:1</strong> para texto grande (≥24px, o ≥19px en negrita) y para los bordes de componentes de interfaz. El dorado <code>#E8A33D</code> sobre blanco queda cerca de 1.9:1 — por eso el sistema usa un ámbar más oscuro (<code>#9A5B00</code>) para texto dorado sobre superficies claras.',
+    'ph-do4':'Hazlo','ps-pending4':'Aún sin superar','p4-intro':'Para cada par de colores usado como texto de cuerpo normal, decide: ¿pasa AA?',
+    'gate-h':'Candado de dominio','gate-sub':'Completar no es aprobar. Este candado abre solo cuando tu criterio es correcto en las cuatro prácticas. Reintenta tantas veces como necesites — no hay penalización.',
+    'gate-btn-wait':'Supera las cuatro prácticas para desbloquear','gate-attempts':'Los intentos se registran pero nunca cuentan en tu contra.',
+    'mb-h':'✓ Dominio alcanzado — tu criterio UX está verificado',
+    'mb-p':'Esto prueba el nivel 2 de Kirkpatrick (aprendizaje): sabes clasificar gravedad, redactar una tarea real, asignar tokens y juzgar WCAG. El trabajo de <em>producción</em> de abajo — dibujar wireframes, correr una prueba con cinco usuarios, documentar un sistema — es la extensión de portafolio, y ocurre en tus propias herramientas.',
+    'mb-export':'⭳ Descargar mis resultados (JSON)','mb-portfolio':'Portafolio →',
+    'ext-kicker':'Extensión de portafolio · fuera de pantalla','ext-h2':'Convierte el criterio en artefactos',
+    'ext-sub':'Una página web puede probar tu criterio; no puede correr un estudio de cinco usuarios ni dibujar tus wireframes. Estos son los entregables reales — hechos en tus herramientas, sumados a tu portafolio.',
+    'ext-box-h':'Produce, en tus propias herramientas:',
+    'ext1':'<strong>Artefacto de wireframe</strong> — una interacción eLearning (escenario de ramificación, verificación de conocimiento o panel de progreso) como frame lo-fi y hi-fi, anotado con las decisiones de diseño y las restricciones WCAG.',
+    'ext2':'<strong>Registro de revisión de usabilidad</strong> — corre una prueba en voz alta con cinco usuarios sobre una pantalla real, registra hallazgos, clasifícalos con la regla que acabas de practicar y muestra cada arreglo antes/después.',
+    'ext3':'<strong>Resumen de sistema de diseño (una página)</strong> — la tabla de tokens de Ocean Ink con ratios de contraste, la escala tipográfica con casos de uso y un componente en claro y oscuro.',
+    'ext-honest-label':'Por qué va fuera de pantalla:','ext-honest-text':'Afirmar que una página "corre una prueba de usabilidad" sería una promesa que no puede cumplir. El diseño honesto separa lo que la pantalla sí puede verificar (tu criterio) de lo que solo la producción real puede probar (los artefactos).',
+    'footer-back':'← Bootcamp','footer-portfolio':'Portafolio →'
   }
 };
 </script>
+
+<!-- Motivation cover (honest) -->
+<div id="brgCover" class="oip" role="region" aria-label="Why this training matters" data-pkey="ux-ui">
+  <div class="oip-inner">
+    <p class="oip-kicker"><span class="i18n-en">Practice layer · UX/UI for Learning</span><span class="i18n-es">Capa de práctica · UX/UI para el Aprendizaje</span></p>
+    <h1 class="oip-title"><span class="i18n-en">Testing with five users is UX design.</span><span class="i18n-es">Probar con cinco usuarios es diseño UX.</span></h1>
+    <p class="oip-lead"><span class="i18n-en">Here you <strong>practise the four judgments</strong> a UX designer makes — triage findings by severity, tell a task from an instruction, map tokens to purpose, and judge WCAG contrast — with amber feedback and retries, until a <strong>mastery gate</strong> confirms your judgment is right.</span><span class="i18n-es">Aquí <strong>practicas los cuatro criterios</strong> que decide un diseñador UX — clasificar hallazgos por gravedad, distinguir tarea de instrucción, asignar tokens a su propósito y juzgar el contraste WCAG — con feedback ámbar y reintentos, hasta que un <strong>candado de dominio</strong> confirma que tu criterio es correcto.</span></p>
+    <div class="oip-gate">
+      <p class="oip-a"><span class="i18n-en"><strong>This training is for you if</strong> you want to <em>prove</em> UX judgment, not just read about it. The production artefacts — real wireframes, a five-user test, a documented system — come after, in your own tools. If now isn't your moment, that's fine.</span><span class="i18n-es"><strong>Este training es para ti si</strong> quieres <em>demostrar</em> criterio UX, no solo leer sobre él. Los artefactos de producción — wireframes reales, una prueba con cinco usuarios, un sistema documentado — vienen después, en tus herramientas. Si ahora no es tu momento, no pasa nada.</span></p>
+    </div>
+    <p class="oip-meta"><span class="i18n-en">4 practices · ~25 min · EN/ES · mastery gate</span><span class="i18n-es">4 prácticas · ~25 min · EN/ES · candado de dominio</span></p>
+    <div class="oip-actions">
+      <button class="oip-btn oip-btn-primary" type="button" id="brgStart"><span class="i18n-en">Start practising →</span><span class="i18n-es">Empezar a practicar →</span></button>
+      <a class="oip-btn oip-btn-ghost" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">I don't need it</span><span class="i18n-es">No lo necesito</span></a>
+    </div>
+  </div>
+</div>
+
 <script>
+/* ── theme toggle ── */
 (function(){
-  /* theme */
-  var tb=document.getElementById('oi-theme-btn');
-  if(!tb)return;
-  var root=document.documentElement;
-  var cycle=['dark','light','system'];
-  var nextLabel={dark:'Light',light:'Auto',system:'Dark'};
-  var saved;
+  var tb=document.getElementById('oi-theme-btn'); if(!tb)return;
+  var root=document.documentElement, cycle=['dark','light','system'], nextLabel={dark:'Light',light:'Auto',system:'Dark'}, saved;
   try{saved=localStorage.getItem('oi-theme')||'dark';}catch(e){saved='dark';}
-  function applyTheme(t){
-    if(t==='system') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme',t);
-    tb.textContent=nextLabel[cycle[(cycle.indexOf(t)+1)%cycle.length]];
-    try{localStorage.setItem('oi-theme',t);}catch(e){}
-    saved=t;
-  }
+  function applyTheme(t){ if(t==='system')root.removeAttribute('data-theme'); else root.setAttribute('data-theme',t);
+    tb.textContent=nextLabel[cycle[(cycle.indexOf(t)+1)%cycle.length]]; try{localStorage.setItem('oi-theme',t);}catch(e){} saved=t; }
   applyTheme(saved);
   tb.addEventListener('click',function(){applyTheme(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
 })();
 </script>
 
-<div id="brgCover" class="oip" role="region" aria-label="Why this training matters" data-pkey="ux-ui">
-  <div class="oip-inner">
-    <p class="oip-kicker"><span class="i18n-en">Motivation layer · UX/UI for Learning</span><span class="i18n-es">Capa de motivación · UX/UI para el Aprendizaje</span></p>
-    <h1 class="oip-title"><span class="i18n-en">Testing with five users is UX design.</span><span class="i18n-es">Probar con cinco usuarios es diseño UX.</span></h1>
-    <p class="oip-lead"><span class="i18n-en"><strong>From</strong> three eLearning screens, <strong>you’ll learn to draw</strong> lo-fi and hi-fi wireframes, <strong>to test them</strong> with five think-aloud users, and <strong>to document</strong> a design system with its before-and-after revisions.</span><span class="i18n-es"><strong>A partir de</strong> tres pantallas de eLearning, <strong>aprenderás a dibujar</strong> wireframes de baja y alta fidelidad, <strong>a probarlos</strong> con cinco usuarios en voz alta y <strong>a documentar</strong> un sistema de diseño con sus mejoras antes y después.</span></p>
-    <div class="oip-gate">
-      <p class="oip-a"><span class="i18n-en"><strong>This training is for you if</strong> you want UX/UI evidence for learning — tested screens and a documented system, not just pretty mockups. If now isn’t your moment, that’s fine.</span><span class="i18n-es"><strong>Este training es para ti si</strong> quieres evidencia de UX/UI para el aprendizaje — pantallas probadas y un sistema documentado, no solo maquetas bonitas. Si ahora no es tu momento, no pasa nada.</span></p>
-    </div>
-    <p class="oip-meta"><span class="i18n-en">4 modules · ~45 min · EN/ES</span><span class="i18n-es">4 módulos · ~45 min · EN/ES</span></p>
-    <div class="oip-actions">
-      <button class="oip-btn oip-btn-primary" type="button" id="brgStart"><span class="i18n-en">Start the training →</span><span class="i18n-es">Empezar la formación →</span></button>
-      <a class="oip-btn oip-btn-ghost" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">I don’t need it</span><span class="i18n-es">No lo necesito</span></a>
-    </div>
-  </div>
-</div>
 <script>
+/* ── motivation cover ── */
 (function(){
   var c=document.getElementById('brgCover'); if(!c) return;
   var key='portada-seen:'+(c.getAttribute('data-pkey')||location.pathname);
   try{ if(sessionStorage.getItem(key)==='1'){ c.setAttribute('hidden',''); return; } }catch(e){}
-  function go(){
-    c.setAttribute('hidden','');
-    try{ sessionStorage.setItem(key,'1'); }catch(e){}
-    window.scrollTo(0,0);
-    var h=document.querySelector('h1:not(.oip-title)');
-    if(h){ h.setAttribute('tabindex','-1'); h.focus(); }
-    document.removeEventListener('keydown', onKey);
-  }
+  function go(){ c.setAttribute('hidden',''); try{ sessionStorage.setItem(key,'1'); }catch(e){} window.scrollTo(0,0);
+    var h=document.querySelector('h1:not(.oip-title)'); if(h){ h.setAttribute('tabindex','-1'); h.focus(); }
+    document.removeEventListener('keydown', onKey); }
   function onKey(e){ if(e.key==='Escape') go(); }
   var s=document.getElementById('brgStart');
   if(s){ s.addEventListener('click',go); setTimeout(function(){ try{ s.focus(); }catch(e){} },60); }
   document.addEventListener('keydown', onKey);
+})();
+</script>
+
+<script>
+/* ══════ PRACTICE ENGINE ══════ */
+(function(){
+  var T = {
+    crit:{en:'Critical',es:'Crítico'}, major:{en:'Major',es:'Mayor'}, minor:{en:'Minor',es:'Menor'},
+    pass:{en:'Passes AA',es:'Pasa AA'}, fail:{en:'Fails AA',es:'Falla AA'},
+    done:{en:'Cleared ✓',es:'Superada ✓'}, pending:{en:'Not yet cleared',es:'Aún sin superar'},
+    good:{en:'Correct.',es:'Correcto.'}, review:{en:'Needs review.',es:'Revisa.'}
+  };
+  function twin(o){ return '<span class="i18n-en">'+o.en+'</span><span class="i18n-es">'+o.es+'</span>'; }
+
+  var DATA = {
+    p1:{ options:[T.crit,T.major,T.minor],
+      items:[
+        { stem:{en:'A keyboard-only user reaches the quiz but cannot Tab to the Submit button — the task cannot be finished without a mouse.',es:'Un usuario de solo teclado llega al quiz pero no puede llegar con Tab al botón Enviar — la tarea no se puede terminar sin ratón.'}, correct:0, why:{en:'It blocks completion for a whole input method — Critical.',es:'Bloquea completar la tarea para todo un método de entrada — Crítico.'} },
+        { stem:{en:'Three of five users spend ~15s hunting for where to start before they succeed.',es:'Tres de cinco usuarios tardan ~15s buscando por dónde empezar antes de lograrlo.'}, correct:1, why:{en:'They finish, but it costs real time and effort — Major.',es:'Lo logran, pero cuesta tiempo y esfuerzo real — Mayor.'} },
+        { stem:{en:'The "Next" label renders 1px smaller than the rest of the UI text.',es:'La etiqueta "Siguiente" se muestra 1px más pequeña que el resto del texto de la interfaz.'}, correct:2, why:{en:'Cosmetic; nobody is slowed or blocked — Minor.',es:'Cosmético; a nadie lo frena ni lo bloquea — Menor.'} },
+        { stem:{en:'A screen reader announces each answer option but never that one is selected, so a blind user loses track of their choice.',es:'Un lector de pantalla anuncia cada opción pero nunca que una está seleccionada, así que un usuario ciego pierde el hilo de su elección.'}, correct:1, why:{en:'The task is still doable but seriously harder for assistive-tech users — Major.',es:'La tarea aún es posible pero mucho más difícil con tecnología de apoyo — Mayor.'} },
+        { stem:{en:'A decorative divider uses a gold 2% off the brand token.',es:'Un divisor decorativo usa un dorado 2% distinto del token de marca.'}, correct:2, why:{en:'Purely visual, no task impact — Minor.',es:'Puramente visual, sin impacto en la tarea — Menor.'} }
+      ]},
+    p2:{ items:[
+        { stem:{en:'Pick the usability task:',es:'Elige la tarea de usabilidad:'},
+          options:[{en:'"Open the Modules menu, then click Wireframing."',es:'"Abre el menú Módulos y luego haz clic en Wireframing."'},{en:'"Find where the course teaches wireframing and open the first activity."',es:'"Encuentra dónde el curso enseña wireframing y abre la primera actividad."'},{en:'"Go to the top navigation bar."',es:'"Ve a la barra de navegación superior."'}],
+          correct:1, why:{en:'It names a goal, not clicks — the interface has to reveal the path.',es:'Nombra un objetivo, no clics — la interfaz debe revelar el camino.'} },
+        { stem:{en:'Pick the usability task:',es:'Elige la tarea de usabilidad:'},
+          options:[{en:'"Press Start, then press Next twice."',es:'"Pulsa Empezar y luego Siguiente dos veces."'},{en:'"Use the Tab key to move."',es:'"Usa la tecla Tab para moverte."'},{en:'"Complete the first knowledge check and tell me how you knew your answer was right."',es:'"Completa la primera verificación de conocimiento y dime cómo supiste que tu respuesta era correcta."'}],
+          correct:2, why:{en:'A goal plus a think-aloud prompt — no clicks dictated.',es:'Un objetivo más una consigna de pensar en voz alta — sin dictar clics.'} },
+        { stem:{en:'Pick the usability task:',es:'Elige la tarea de usabilidad:'},
+          options:[{en:'"Locate your session score and decide whether you are ready for the next session."',es:'"Localiza tu puntuación de sesión y decide si estás listo para la siguiente sesión."'},{en:'"Click the dashboard tab."',es:'"Haz clic en la pestaña del panel."'},{en:'"Scroll down to the footer."',es:'"Baja hasta el pie de página."'}],
+          correct:0, why:{en:'It asks for a decision from the data — the dashboard must make it findable.',es:'Pide una decisión a partir de los datos — el panel debe hacerla localizable.'} }
+      ]},
+    p3:{ items:[
+        { stem:{en:'<span class="chip"><span style="width:16px;height:16px;border-radius:4px;background:#3B5BD6;display:inline-block"></span>--primary · #3B5BD6</span>',es:'<span class="chip"><span style="width:16px;height:16px;border-radius:4px;background:#3B5BD6;display:inline-block"></span>--primary · #3B5BD6</span>'},
+          options:[{en:'Links, active states and button fills',es:'Enlaces, estados activos y rellenos de botón'},{en:'The page background',es:'El fondo de la página'},{en:'The single gold call-to-action',es:'La única llamada a la acción dorada'}], correct:0, why:{en:'Primary is the main interactive colour — links, actives, filled buttons.',es:'Primary es el color interactivo principal — enlaces, activos, botones rellenos.'} },
+        { stem:{en:'<span class="chip"><span style="width:16px;height:16px;border-radius:4px;background:#E8A33D;display:inline-block"></span>--accent · #E8A33D</span>',es:'<span class="chip"><span style="width:16px;height:16px;border-radius:4px;background:#E8A33D;display:inline-block"></span>--accent · #E8A33D</span>'},
+          options:[{en:'Body text everywhere',es:'Texto de cuerpo en todas partes'},{en:'A single gold accent — one CTA or a label',es:'Un único acento dorado — una CTA o una etiqueta'},{en:'Headings and hero bands',es:'Títulos y bandas de cabecera'}], correct:1, why:{en:'Accent is the one gold highlight, used sparingly — never body text (it fails contrast).',es:'Accent es el único resalte dorado, usado con moderación — nunca texto de cuerpo (falla el contraste).'} },
+        { stem:{en:'<span class="chip"><span style="width:16px;height:16px;border-radius:4px;background:#F7F8FC;border:1px solid #DDE1EE;display:inline-block"></span>--canvas · #F7F8FC</span>',es:'<span class="chip"><span style="width:16px;height:16px;border-radius:4px;background:#F7F8FC;border:1px solid #DDE1EE;display:inline-block"></span>--canvas · #F7F8FC</span>'},
+          options:[{en:'The page background (light)',es:'El fondo de la página (claro)'},{en:'Button fills',es:'Rellenos de botón'},{en:'Heading text',es:'Texto de títulos'}], correct:0, why:{en:'Canvas is the base surface the whole page sits on.',es:'Canvas es la superficie base sobre la que se asienta toda la página.'} },
+        { stem:{en:'<span class="chip"><span style="width:16px;height:16px;border-radius:4px;background:#22307C;display:inline-block"></span>--primary-deep · #22307C</span>',es:'<span class="chip"><span style="width:16px;height:16px;border-radius:4px;background:#22307C;display:inline-block"></span>--primary-deep · #22307C</span>'},
+          options:[{en:'Hover states only',es:'Solo estados hover'},{en:'Headings and the hero band (light theme)',es:'Títulos y la banda de cabecera (tema claro)'},{en:'Error messages',es:'Mensajes de error'}], correct:1, why:{en:'The deep tone carries headings and the hero band where high contrast is needed.',es:'El tono profundo lleva los títulos y la banda de cabecera donde hace falta alto contraste.'} }
+      ]},
+    p4:{ options:[T.pass,T.fail],
+      items:[
+        { stem:{en:'Ink <code>#1C1E2E</code> on canvas <code>#F7F8FC</code>, as body text.',es:'Tinta <code>#1C1E2E</code> sobre lienzo <code>#F7F8FC</code>, como texto de cuerpo.'}, correct:0, why:{en:'~15:1 — far above 4.5:1. Passes.',es:'~15:1 — muy por encima de 4.5:1. Pasa.'} },
+        { stem:{en:'Gold <code>#E8A33D</code> on white <code>#FFFFFF</code>, as body text.',es:'Dorado <code>#E8A33D</code> sobre blanco <code>#FFFFFF</code>, como texto de cuerpo.'}, correct:1, why:{en:'~1.9:1 — well below 4.5:1. Fails. Use amber ink #9A5B00 instead.',es:'~1.9:1 — muy por debajo de 4.5:1. Falla. Usa el ámbar #9A5B00 en su lugar.'} },
+        { stem:{en:'White <code>#FFFFFF</code> on primary-deep <code>#22307C</code>, as body text.',es:'Blanco <code>#FFFFFF</code> sobre primary-deep <code>#22307C</code>, como texto de cuerpo.'}, correct:0, why:{en:'~10:1 — above 4.5:1. Passes (this is the hero band).',es:'~10:1 — por encima de 4.5:1. Pasa (es la banda de cabecera).'} }
+      ]}
+  };
+
+  var state = { p1:[], p2:[], p3:[], p4:[] };
+  var attempts = 0;
+  var PRACTICES = ['p1','p2','p3','p4'];
+
+  function buildItem(pid, idx, item, options){
+    var q=document.createElement('div'); q.className='q';
+    var stem=document.createElement('div'); stem.className='q-stem'; stem.innerHTML=twin(item.stem); q.appendChild(stem);
+    var opts=document.createElement('div'); opts.className='q-opts';
+    var fb=document.createElement('div'); fb.className='q-fb';
+    options.forEach(function(opt,oi){
+      var b=document.createElement('button'); b.type='button'; b.className='q-opt';
+      b.innerHTML='<span class="mk" aria-hidden="true"></span><span>'+twin(opt)+'</span>';
+      b.addEventListener('click',function(){
+        if(b.classList.contains('correct')) return;
+        attempts++;
+        if(oi===item.correct){
+          b.classList.remove('wrong'); b.classList.add('correct'); b.querySelector('.mk').textContent='✓';
+          Array.prototype.forEach.call(opts.children,function(x){ x.disabled=true; });
+          fb.className='q-fb show ok'; fb.innerHTML='<span class="fbk">'+twin(T.good)+'</span> '+twin(item.why);
+          state[pid][idx]=true; refresh();
+        } else {
+          b.classList.add('wrong'); b.disabled=true; b.querySelector('.mk').textContent='–';
+          fb.className='q-fb show review'; fb.innerHTML='<span class="fbk">'+twin(T.review)+'</span> '+twin(item.why);
+        }
+      });
+      opts.appendChild(b);
+    });
+    q.appendChild(opts); q.appendChild(fb);
+    return q;
+  }
+
+  PRACTICES.forEach(function(pid){
+    var d=DATA[pid]; var host=document.querySelector('#'+pid+' .q-host'); if(!host) return;
+    d.items.forEach(function(item,idx){
+      state[pid][idx]=false;
+      var options = d.options ? d.options : item.options;
+      host.appendChild(buildItem(pid, idx, item, options));
+    });
+  });
+
+  var checksHost=document.getElementById('gateChecks');
+  var CHECK_LABELS={ p1:{en:'Severity triage',es:'Clasificación por gravedad'}, p2:{en:'Task vs instruction',es:'Tarea vs instrucción'}, p3:{en:'Token → purpose',es:'Token → propósito'}, p4:{en:'WCAG pass/fail',es:'WCAG pasa/falla'} };
+  PRACTICES.forEach(function(pid){
+    var row=document.createElement('div'); row.className='gate-check'; row.id='gc-'+pid;
+    row.innerHTML='<span class="dot" aria-hidden="true"></span>'+twin(CHECK_LABELS[pid]);
+    checksHost.appendChild(row);
+  });
+
+  var gateBtn=document.getElementById('gateBtn'), gatePanel=document.getElementById('gatePanel'),
+      badge=document.getElementById('masteryBadge'), pfill=document.getElementById('pfill'), pcount=document.getElementById('pcount');
+
+  function practiceCleared(pid){ return state[pid].length>0 && state[pid].every(Boolean); }
+
+  function refresh(){
+    var n=0;
+    PRACTICES.forEach(function(pid){
+      var cleared=practiceCleared(pid);
+      if(cleared) n++;
+      var st=document.querySelector('#'+pid+' .practice-status');
+      if(st){ st.classList.toggle('done',cleared); st.innerHTML = cleared?twin(T.done):twin(T.pending); }
+      var gc=document.getElementById('gc-'+pid); if(gc) gc.classList.toggle('on',cleared);
+    });
+    pcount.textContent=n; pfill.style.width=(n/4*100)+'%';
+    if(n===4){
+      gateBtn.classList.add('ready'); gateBtn.disabled=false; gateBtn.setAttribute('aria-disabled','false');
+      gateBtn.querySelector('span').innerHTML=twin({en:'Mark training complete',es:'Marcar training como completo'});
+    }
+  }
+
+  gateBtn.addEventListener('click',function(){
+    if(gateBtn.disabled) return;
+    gatePanel.classList.add('open'); badge.classList.add('show');
+    gateBtn.querySelector('span').innerHTML=twin({en:'✓ Completed',es:'✓ Completado'});
+    badge.setAttribute('tabindex','-1'); try{ badge.focus(); }catch(e){}
+  });
+
+  var exportBtn=document.getElementById('exportBtn');
+  if(exportBtn) exportBtn.addEventListener('click',function(){
+    var res={ activity:'ux-ui-design-for-learning', generated:new Date().toISOString(), level:'Kirkpatrick L2 (learning)',
+      practices:PRACTICES.map(function(pid){ return { id:pid, items:state[pid].length, cleared:state[pid].filter(Boolean).length }; }),
+      totalAttempts:attempts, mastery: PRACTICES.every(practiceCleared) };
+    var blob=new Blob([JSON.stringify(res,null,2)],{type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ux-ui-results.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+
+  refresh();
 })();
 </script>
 
