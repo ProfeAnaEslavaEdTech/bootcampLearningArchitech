@@ -338,6 +338,43 @@
   --rose-soft:var(--oi-surface2);
 }
 </style>
+
+<style id="portada-css">
+  html[data-lang="en"] .i18n-es{ display:none !important; }
+  html[data-lang="es"] .i18n-en{ display:none !important; }
+  html:not([data-lang="es"]) .i18n-es{ display:none !important; }
+  .oip[hidden]{ display:none !important; }
+  .oip{ position:fixed; inset:0; z-index:1000; overflow:auto;
+    background:var(--canvas, var(--oi-canvas, #F7F8FC));
+    font-family:'Inter', system-ui, -apple-system, sans-serif;
+    display:flex; align-items:flex-start; justify-content:center; padding:56px 24px; }
+  .oip-inner{ max-width:680px; width:100%; }
+  .oip-kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--primary, var(--oi-primary, #3B5BD6)); margin:0 0 18px; line-height:1.4; }
+  .oip-title{ font-family:'Fraunces','Palatino Linotype',Georgia,serif; font-weight:700;
+    color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.15;
+    font-size:clamp(28px, 5vw, 40px); letter-spacing:-.01em; margin:0 0 18px; }
+  .oip-lead{ color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.6; font-size:17px;
+    max-width:65ch; margin:0 0 22px; }
+  /* the single gold accent on the page: the relevance gate */
+  .oip-gate{ border-left:4px solid var(--accent, var(--oi-accent, #E8A33D));
+    background:color-mix(in srgb, var(--accent, #E8A33D) 8%, transparent);
+    padding:16px 18px; border-radius:0 10px 10px 0; }
+  .oip-a{ font-size:16px; line-height:1.55; color:var(--ink, var(--oi-ink, #1C1E2E)); margin:0; max-width:62ch; }
+  .oip-a strong, .oip-lead strong{ font-weight:700; }
+  .oip-meta{ color:var(--muted, var(--oi-muted, #5B5F77)); font-size:13px; line-height:1.6; margin:22px 0; }
+  .oip-actions{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .oip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    min-height:44px; padding:11px 22px; border-radius:10px; font-family:'Inter',sans-serif;
+    font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid transparent; }
+  .oip-btn-primary{ background:var(--oi-primary-btn, #3B5BD6); color:#FFFFFF; border-color:var(--oi-primary-btn, #3B5BD6); }
+  .oip-btn-primary:hover{ filter:brightness(1.07); }
+  .oip-btn-ghost{ background:transparent; color:var(--ink, var(--oi-ink, #1C1E2E));
+    border-color:var(--line, var(--oi-line, #E6E8F2)); }
+  .oip-btn-ghost:hover{ border-color:var(--ink, #1C1E2E); }
+  .oip-btn:focus-visible{ outline:3px solid var(--focus-ring, var(--oi-focus, #3B5BD6)); outline-offset:2px; }
+  @media (max-width:640px){ .oip{ padding:36px 18px; } .oip-lead{ font-size:17px; } }
+</style>
 </head>
 <body>
 <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px">Skip to content</a>
@@ -842,5 +879,41 @@ window.PAGE_I18N = {
   btn.addEventListener('click',function(){apply(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
 })();
 </script>
+
+<div id="brgCover" class="oip" role="region" aria-label="Why this training matters" data-pkey="tooling-sprint">
+  <div class="oip-inner">
+    <p class="oip-kicker"><span class="i18n-en">Motivation layer · Tooling Sprint</span><span class="i18n-es">Capa de motivación · Sprint de Herramientas</span></p>
+    <h1 class="oip-title"><span class="i18n-en">A tool is proven with an artifact.</span><span class="i18n-es">Una herramienta se demuestra con un artefacto.</span></h1>
+    <p class="oip-lead"><span class="i18n-en"><strong>From</strong> the four tools most postings ask for, <strong>you’ll learn to publish</strong> a Rise module, <strong>to create</strong> a branching scenario in Storyline, <strong>to track</strong> data with SCORM and xAPI, and <strong>to record</strong> a micro-video — each one an artifact for your portfolio.</span><span class="i18n-es"><strong>A partir de</strong> las cuatro herramientas que más piden las ofertas, <strong>aprenderás a publicar</strong> un módulo en Rise, <strong>a crear</strong> un escenario con ramificación en Storyline, <strong>a rastrear</strong> datos con SCORM y xAPI y <strong>a grabar</strong> un microvídeo — cada uno, un artefacto para tu portafolio.</span></p>
+    <div class="oip-gate">
+      <p class="oip-a"><span class="i18n-en"><strong>This training is for you if</strong> you want proof you can use the core eLearning tools, not just a list on your CV. If now isn’t your moment, that’s fine.</span><span class="i18n-es"><strong>Este training es para ti si</strong> quieres pruebas de que manejas las herramientas clave de eLearning, no solo una lista en tu CV. Si ahora no es tu momento, no pasa nada.</span></p>
+    </div>
+    <p class="oip-meta"><span class="i18n-en">5 modules · ~2 weeks hands-on · EN/ES</span><span class="i18n-es">5 módulos · ~2 semanas práctica · EN/ES</span></p>
+    <div class="oip-actions">
+      <button class="oip-btn oip-btn-primary" type="button" id="brgStart"><span class="i18n-en">Start the training →</span><span class="i18n-es">Empezar la formación →</span></button>
+      <a class="oip-btn oip-btn-ghost" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">I don’t need it</span><span class="i18n-es">No lo necesito</span></a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var c=document.getElementById('brgCover'); if(!c) return;
+  var key='portada-seen:'+(c.getAttribute('data-pkey')||location.pathname);
+  try{ if(sessionStorage.getItem(key)==='1'){ c.setAttribute('hidden',''); return; } }catch(e){}
+  function go(){
+    c.setAttribute('hidden','');
+    try{ sessionStorage.setItem(key,'1'); }catch(e){}
+    window.scrollTo(0,0);
+    var h=document.querySelector('h1:not(.oip-title)');
+    if(h){ h.setAttribute('tabindex','-1'); h.focus(); }
+    document.removeEventListener('keydown', onKey);
+  }
+  function onKey(e){ if(e.key==='Escape') go(); }
+  var s=document.getElementById('brgStart');
+  if(s){ s.addEventListener('click',go); setTimeout(function(){ try{ s.focus(); }catch(e){} },60); }
+  document.addEventListener('keydown', onKey);
+})();
+</script>
+
 </body>
 </html>

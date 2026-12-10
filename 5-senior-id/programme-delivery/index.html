@@ -277,6 +277,43 @@
 }
 </style>
 <script src="../../shared/i18n.js" defer></script>
+
+<style id="portada-css">
+  html[data-lang="en"] .i18n-es{ display:none !important; }
+  html[data-lang="es"] .i18n-en{ display:none !important; }
+  html:not([data-lang="es"]) .i18n-es{ display:none !important; }
+  .oip[hidden]{ display:none !important; }
+  .oip{ position:fixed; inset:0; z-index:1000; overflow:auto;
+    background:var(--canvas, var(--oi-canvas, #F7F8FC));
+    font-family:'Inter', system-ui, -apple-system, sans-serif;
+    display:flex; align-items:flex-start; justify-content:center; padding:56px 24px; }
+  .oip-inner{ max-width:680px; width:100%; }
+  .oip-kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--primary, var(--oi-primary, #3B5BD6)); margin:0 0 18px; line-height:1.4; }
+  .oip-title{ font-family:'Fraunces','Palatino Linotype',Georgia,serif; font-weight:700;
+    color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.15;
+    font-size:clamp(28px, 5vw, 40px); letter-spacing:-.01em; margin:0 0 18px; }
+  .oip-lead{ color:var(--ink, var(--oi-ink, #1C1E2E)); line-height:1.6; font-size:17px;
+    max-width:65ch; margin:0 0 22px; }
+  /* the single gold accent on the page: the relevance gate */
+  .oip-gate{ border-left:4px solid var(--accent, var(--oi-accent, #E8A33D));
+    background:color-mix(in srgb, var(--accent, #E8A33D) 8%, transparent);
+    padding:16px 18px; border-radius:0 10px 10px 0; }
+  .oip-a{ font-size:16px; line-height:1.55; color:var(--ink, var(--oi-ink, #1C1E2E)); margin:0; max-width:62ch; }
+  .oip-a strong, .oip-lead strong{ font-weight:700; }
+  .oip-meta{ color:var(--muted, var(--oi-muted, #5B5F77)); font-size:13px; line-height:1.6; margin:22px 0; }
+  .oip-actions{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .oip-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    min-height:44px; padding:11px 22px; border-radius:10px; font-family:'Inter',sans-serif;
+    font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid transparent; }
+  .oip-btn-primary{ background:var(--oi-primary-btn, #3B5BD6); color:#FFFFFF; border-color:var(--oi-primary-btn, #3B5BD6); }
+  .oip-btn-primary:hover{ filter:brightness(1.07); }
+  .oip-btn-ghost{ background:transparent; color:var(--ink, var(--oi-ink, #1C1E2E));
+    border-color:var(--line, var(--oi-line, #E6E8F2)); }
+  .oip-btn-ghost:hover{ border-color:var(--ink, #1C1E2E); }
+  .oip-btn:focus-visible{ outline:3px solid var(--focus-ring, var(--oi-focus, #3B5BD6)); outline-offset:2px; }
+  @media (max-width:640px){ .oip{ padding:36px 18px; } .oip-lead{ font-size:17px; } }
+</style>
 </head>
 <body>
 <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px">Skip to content</a>
@@ -916,5 +953,41 @@ window.PAGE_I18N = {
   btn.addEventListener('click',function(){apply(cycle[(cycle.indexOf(saved)+1)%cycle.length]);});
 })();
 </script>
+
+<div id="brgCover" class="oip" role="region" aria-label="Why this training matters" data-pkey="programme-delivery">
+  <div class="oip-inner">
+    <p class="oip-kicker"><span class="i18n-en">Motivation layer · Digital Learning Consultant</span><span class="i18n-es">Capa de motivación · Consultoría de Aprendizaje Digital</span></p>
+    <h1 class="oip-title"><span class="i18n-en">Holding eight deliverables at once is programme management.</span><span class="i18n-es">Sostener ocho entregables a la vez es gestión de programas.</span></h1>
+    <p class="oip-lead"><span class="i18n-en"><strong>From</strong> a real contract (a UNICEF ToR), <strong>you’ll learn to deliver</strong> ten role-mapped duties, <strong>to coordinate</strong> eight deliverables with real deadlines, and <strong>to advise</strong> stakeholders in a UN context.</span><span class="i18n-es"><strong>A partir de</strong> un contrato real (un ToR de UNICEF), <strong>aprenderás a ejecutar</strong> diez responsabilidades mapeadas al puesto, <strong>a coordinar</strong> ocho entregables con plazos reales y <strong>a asesorar</strong> a las partes interesadas en un contexto de la ONU.</span></p>
+    <div class="oip-gate">
+      <p class="oip-a"><span class="i18n-en"><strong>This training is for you if</strong> you’re stepping into a senior consultant role and need to run many deliverables without dropping one. If now isn’t your moment, that’s fine.</span><span class="i18n-es"><strong>Este training es para ti si</strong> asumes un rol de consultoría senior y necesitas llevar muchos entregables sin que se te caiga ninguno. Si ahora no es tu momento, no pasa nada.</span></p>
+    </div>
+    <p class="oip-meta"><span class="i18n-en">10 modules · ToR-mapped · EN/ES</span><span class="i18n-es">10 módulos · mapeados al ToR · EN/ES</span></p>
+    <div class="oip-actions">
+      <button class="oip-btn oip-btn-primary" type="button" id="brgStart"><span class="i18n-en">Start the training →</span><span class="i18n-es">Empezar la formación →</span></button>
+      <a class="oip-btn oip-btn-ghost" href="https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/"><span class="i18n-en">I don’t need it</span><span class="i18n-es">No lo necesito</span></a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var c=document.getElementById('brgCover'); if(!c) return;
+  var key='portada-seen:'+(c.getAttribute('data-pkey')||location.pathname);
+  try{ if(sessionStorage.getItem(key)==='1'){ c.setAttribute('hidden',''); return; } }catch(e){}
+  function go(){
+    c.setAttribute('hidden','');
+    try{ sessionStorage.setItem(key,'1'); }catch(e){}
+    window.scrollTo(0,0);
+    var h=document.querySelector('h1:not(.oip-title)');
+    if(h){ h.setAttribute('tabindex','-1'); h.focus(); }
+    document.removeEventListener('keydown', onKey);
+  }
+  function onKey(e){ if(e.key==='Escape') go(); }
+  var s=document.getElementById('brgStart');
+  if(s){ s.addEventListener('click',go); setTimeout(function(){ try{ s.focus(); }catch(e){} },60); }
+  document.addEventListener('keydown', onKey);
+})();
+</script>
+
 </body>
 </html>
