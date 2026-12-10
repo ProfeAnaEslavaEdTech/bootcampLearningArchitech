@@ -363,8 +363,16 @@ p:last-child { margin-bottom: 0; }
   color: var(--primary);
 }
 .btn-nav.filled { background: var(--primary); border-color: var(--primary); color: #fff; }
-:root[data-theme="dark"] .btn-nav.filled { color: #fff; }
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .btn-nav.filled { color:#fff; } }
+/* Dark theme: these fills (success / primary / primary-deep) render as
+   light pastels, so white text fails. Use dark ink on them. WCAG 2.2 AA. */
+:root[data-theme="dark"] .btn-nav.filled,
+:root[data-theme="dark"] .ev-score.public,
+:root[data-theme="dark"] .ev-score.private,
+:root[data-theme="dark"] .module-btn.active { color: #1C1E2E !important; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .btn-nav.filled,
+  :root:not([data-theme="light"]) .ev-score.public,
+  :root:not([data-theme="light"]) .ev-score.private,
+  :root:not([data-theme="light"]) .module-btn.active { color: #1C1E2E !important; } }
 .btn-nav:hover { opacity: 0.85; }
 
 /* ── RESPONSIVE ── */

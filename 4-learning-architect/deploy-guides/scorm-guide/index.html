@@ -240,6 +240,22 @@
     :root:not([data-theme="light"]) .score-box.passed .score-val { color: #E0A6B8; }
   }
   :root[data-theme="dark"] .score-box.passed .score-val { color: #E0A6B8; }
+  /* Dark theme: --primary / --primary-deep render as light pastels here, so
+     white text on these chips/heads fails. Use dark ink on them. WCAG 2.2 AA. */
+  :root[data-theme="dark"] .step-num,
+  :root[data-theme="dark"] .ref-n,
+  :root[data-theme="dark"] .ref-card-head,
+  :root[data-theme="dark"] [data-i18n="import-label"],
+  :root[data-theme="dark"] [data-i18n="report-label"],
+  :root[data-theme="dark"] [data-i18n="btn-new-dest"] { color: #1C1E2E !important; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .step-num,
+    :root:not([data-theme="light"]) .ref-n,
+    :root:not([data-theme="light"]) .ref-card-head,
+    :root:not([data-theme="light"]) [data-i18n="import-label"],
+    :root:not([data-theme="light"]) [data-i18n="report-label"],
+    :root:not([data-theme="light"]) [data-i18n="btn-new-dest"] { color: #1C1E2E !important; }
+  }
 </style>
 
 <style id="portada-css">
