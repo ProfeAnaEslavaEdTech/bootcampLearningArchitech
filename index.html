@@ -33,6 +33,7 @@
   --tag-text:     #C6CFFA;
   --band: linear-gradient(125deg, #2E42AE 0%, #5A2040 55%, #8A5A1E 100%);
   --m-addie:#A9B8F5;--m-sam:#E0A6B8;--m-twi:#F3B861;--m-dc:#45C8E0;--m-bd:#86CF7A;--m-4c:#C7A6F0;
+  --f-res:#6FC3C0;--f-proc:#9AA6D6;--f-trans:#D6A96E;
   --level-bg:#2A2F4A;--level-fg:#EEF0FC;
   color-scheme: dark;
 }
@@ -40,6 +41,7 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     --m-addie:#3B5BD6;--m-sam:#8F3B59;--m-twi:#7A4A00;--m-dc:#0A6478;--m-bd:#246B34;--m-4c:#593098;
+    --f-res:#0A6478;--f-proc:#3E4A8C;--f-trans:#7A4A00;
     --level-bg:#1C1E2E;--level-fg:#FFFFFF;
     --ink: #1C1E2E; --canvas: #F7F8FC; --surface: #FFFFFF; --surface-2: #EEF2FD;
     --line: #E6E8F2; --muted: #5B5F77;
@@ -54,6 +56,7 @@
 }
 :root[data-theme="light"] {
   --m-addie:#3B5BD6;--m-sam:#8F3B59;--m-twi:#7A4A00;--m-dc:#0A6478;--m-bd:#246B34;--m-4c:#593098;
+    --f-res:#0A6478;--f-proc:#3E4A8C;--f-trans:#7A4A00;
   --level-bg:#1C1E2E;--level-fg:#FFFFFF;
   --ink: #1C1E2E; --canvas: #F7F8FC; --surface: #FFFFFF; --surface-2: #EEF2FD;
   --line: #E6E8F2; --muted: #5B5F77;
@@ -567,6 +570,17 @@ footer a:hover { text-decoration: underline; }
   text-transform: uppercase; letter-spacing: 0.08em; font-family: 'IBM Plex Mono', monospace; }
 .mc-when + .mc-when { margin-top: 10px; border-top: none; padding-top: 0; }
 
+/* ── Design-evaluation model cards (Propuesta C) — grouped by what they measure ── */
+.eval-note{font-size:12.5px;color:var(--muted);line-height:1.55;max-width:720px;margin:0 0 18px}
+.eval-note b{color:var(--ink)}
+.mc-rh{font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.eval-fam{display:flex;align-items:center;gap:9px;margin:26px 0 13px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+.eval-fam-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;background:var(--fdot,var(--muted))}
+.eval-fam-note{font-size:12px;color:var(--muted);line-height:1.5;margin:-4px 0 14px;max-width:720px}
+.eval-fam-note b{color:var(--ink)}
+#panel-tracks .pm-tracks>.eval-note,#panel-tracks .pm-tracks>.eval-fam,#panel-tracks .pm-tracks>.eval-fam-note{max-width:none}
+
+
 /* ── Training cards (model-aware, bilingual) — AE Dec 2026 ── */
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:15px;margin:18px 0 10px}
 .tcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
@@ -875,6 +889,223 @@ footer a:hover { text-decoration: underline; }
     </div>
 
   </div><!-- /model-grid -->
+
+  <!-- ── DESIGN-EVALUATION MODEL CARDS (Propuesta C — grouped by what they measure) ── -->
+  <div class="model-intro" style="margin-top: 20px;">
+    <div class="model-intro-label" data-en="Design Evaluation" data-es="Evaluación del diseño">Design Evaluation</div>
+    <h2 data-en="Choose your design-evaluation model" data-es="Selecciona tu modelo de evaluación del diseño">Choose your design-evaluation model</h2>
+    <p data-en="A design model is not judged inside its own flow alone — ADDIE&#39;s E, SAM&#39;s iterative cycles, or Dick &amp; Carey&#39;s formative and summative steps. To know whether the training was effective and efficient, external evaluation models such as Kirkpatrick and the ones below are applied to it as well. They are not all alike: some measure levels of results, others process and context, and others real transfer to the job. Below, the three families — grouped by what they measure." data-es="Un modelo de diseño no se evalúa solo dentro de su propio flujo — la E de ADDIE, los ciclos iterativos de SAM o los pasos formativo y sumativo de Dick &amp; Carey. Para saber si la formación fue eficaz y eficiente se le aplican, además, modelos de evaluación externos como Kirkpatrick y los que siguen. No todos son iguales: unos miden niveles de resultados, otros el proceso y el contexto, y otros la transferencia real al puesto. Abajo, las tres familias — agrupadas por lo que miden.">A design model is not judged inside its own flow alone — ADDIE&#39;s E, SAM&#39;s iterative cycles, or Dick &amp; Carey&#39;s formative and summative steps. To know whether the training was effective and efficient, external evaluation models such as Kirkpatrick and the ones below are applied to it as well. They are not all alike: some measure levels of results, others process and context, and others real transfer to the job. Below, the three families — grouped by what they measure.</p>
+  </div>
+  <p class="eval-note" data-en="<b>Note:</b> beyond these applied models, every design also evaluates within its own flow (ADDIE&#39;s E, SAM&#39;s iterations, Dick &amp; Carey&#39;s formative and summative steps)." data-es="<b>Nota:</b> además de estos modelos aplicados, cada diseño evalúa dentro de su flujo (la E de ADDIE, las iteraciones de SAM, los pasos formativo y sumativo de Dick &amp; Carey)."><b>Note:</b> beyond these applied models, every design also evaluates within its own flow (ADDIE&#39;s E, SAM&#39;s iterations, Dick &amp; Carey&#39;s formative and summative steps).</p>
+
+  <div class="eval-fam"><span class="eval-fam-dot" style="--fdot:var(--f-res)"></span><span data-en="Results / impact levels" data-es="Niveles de resultados / impacto">Results / impact levels</span></div>
+  <div class="model-grid" style="margin-bottom: 24px;">
+
+    <div class="model-card" style="--mc-accent: var(--f-res);" data-open="false"
+         role="button" tabindex="0" aria-expanded="false"
+         onclick="toggleModel(this)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleModel(this)">
+      <div class="model-card-head">
+        <div class="model-card-icon">KP</div>
+        <div class="model-card-title-block">
+          <div class="model-card-name">Kirkpatrick</div>
+          <div class="model-card-tagline" data-en="4 levels · Kirkpatrick-Katzell model" data-es="4 niveles · modelo Kirkpatrick-Katzell">4 levels · Kirkpatrick-Katzell model</div>
+        </div>
+        <span class="model-card-chevron" aria-hidden="true">▾</span>
+      </div>
+      <div class="model-card-body" id="ev-kp">
+        <div class="mc-rh" data-en="What it measures" data-es="Qué mide">What it measures</div>
+        <ol class="mc-steps">
+          <li class="mc-step"><span class="mc-step-badge">1</span><span class="mc-step-text" data-en="<strong>Reaction</strong> <span class=&quot;g&quot;>— did they find it useful and relevant?</span>" data-es="<strong>Reacción</strong> <span class=&quot;g&quot;>— ¿les resultó útil y relevante?</span>"><strong>Reaction</strong> <span class="g">— did they find it useful and relevant?</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">2</span><span class="mc-step-text" data-en="<strong>Learning</strong> <span class=&quot;g&quot;>— groups all knowledge and skill into one level.</span>" data-es="<strong>Aprendizaje</strong> <span class=&quot;g&quot;>— agrupa en un solo nivel todo el conocimiento y la habilidad.</span>"><strong>Learning</strong> <span class="g">— groups all knowledge and skill into one level.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">3</span><span class="mc-step-text" data-en="<strong>Behaviour</strong> <span class=&quot;g&quot;>— do they apply it on the job?</span>" data-es="<strong>Conducta</strong> <span class=&quot;g&quot;>— ¿lo aplican en el puesto?</span>"><strong>Behaviour</strong> <span class="g">— do they apply it on the job?</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">4</span><span class="mc-step-text" data-en="<strong>Results</strong> <span class=&quot;g&quot;>— did the business metric improve?</span>" data-es="<strong>Resultados</strong> <span class=&quot;g&quot;>— ¿mejoró el indicador del negocio?</span>"><strong>Results</strong> <span class="g">— did the business metric improve?</span></span></li>
+        </ol>
+        <div class="mc-when" data-en="<strong>When it is used</strong>The L&amp;D standard. It underpins the L1–L4 levels of every training&#39;s tracker." data-es="<strong>Cuándo se usa</strong>El estándar de L&amp;D. Sostiene los niveles L1–L4 del tracker de cada formación."><strong>When it is used</strong>The L&amp;D standard. It underpins the L1–L4 levels of every training&#39;s tracker.</div>
+        <div class="mc-when" data-en="<strong>Limit</strong>Many organisations stop at levels 1–2: they confuse passing a test with being able to do the job." data-es="<strong>Límite</strong>Muchas organizaciones se detienen en los niveles 1–2: confunden aprobar un test con saber hacer el trabajo."><strong>Limit</strong>Many organisations stop at levels 1–2: they confuse passing a test with being able to do the job.</div>
+      </div>
+    </div>
+
+    <div class="model-card" style="--mc-accent: var(--f-res);" data-open="false"
+         role="button" tabindex="0" aria-expanded="false"
+         onclick="toggleModel(this)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleModel(this)">
+      <div class="model-card-head">
+        <div class="model-card-icon">ROI</div>
+        <div class="model-card-title-block">
+          <div class="model-card-name">Phillips ROI</div>
+          <div class="model-card-tagline" data-en="Kirkpatrick + level 5 (ROI)" data-es="Kirkpatrick + nivel 5 (ROI)">Kirkpatrick + level 5 (ROI)</div>
+        </div>
+        <span class="model-card-chevron" aria-hidden="true">▾</span>
+      </div>
+      <div class="model-card-body" id="ev-roi">
+        <div class="mc-rh" data-en="What it measures" data-es="Qué mide">What it measures</div>
+        <ol class="mc-steps">
+          <li class="mc-step"><span class="mc-step-badge">1–4</span><span class="mc-step-text" data-en="<strong>Kirkpatrick levels</strong> <span class=&quot;g&quot;>— reaction · learning · behaviour · results.</span>" data-es="<strong>Niveles de Kirkpatrick</strong> <span class=&quot;g&quot;>— reacción · aprendizaje · conducta · resultados.</span>"><strong>Kirkpatrick levels</strong> <span class="g">— reaction · learning · behaviour · results.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">5</span><span class="mc-step-text" data-en="<strong>ROI</strong> <span class=&quot;g&quot;>— return on investment: monetary benefit against cost.</span>" data-es="<strong>ROI</strong> <span class=&quot;g&quot;>— retorno de la inversión: beneficio monetario frente al coste.</span>"><strong>ROI</strong> <span class="g">— return on investment: monetary benefit against cost.</span></span></li>
+        </ol>
+        <div class="mc-when" data-en="<strong>When it is used</strong>When the investment must be justified in financial terms to leadership." data-es="<strong>Cuándo se usa</strong>Cuando hay que justificar la inversión en términos financieros ante dirección."><strong>When it is used</strong>When the investment must be justified in financial terms to leadership.</div>
+        <div class="mc-when" data-en="<strong>Limit</strong>Isolating ROI is hard, and turning learning into money takes debatable assumptions." data-es="<strong>Límite</strong>Aislar el ROI es difícil y convertir el aprendizaje en dinero exige supuestos discutibles."><strong>Limit</strong>Isolating ROI is hard, and turning learning into money takes debatable assumptions.</div>
+      </div>
+    </div>
+
+    <div class="model-card" style="--mc-accent: var(--f-res);" data-open="false"
+         role="button" tabindex="0" aria-expanded="false"
+         onclick="toggleModel(this)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleModel(this)">
+      <div class="model-card-head">
+        <div class="model-card-icon">OEM</div>
+        <div class="model-card-title-block">
+          <div class="model-card-name">Kaufman (OEM)</div>
+          <div class="model-card-tagline" data-en="From input to societal" data-es="Del insumo a lo societal">From input to societal</div>
+        </div>
+        <span class="model-card-chevron" aria-hidden="true">▾</span>
+      </div>
+      <div class="model-card-body" id="ev-oem">
+        <div class="mc-rh" data-en="What it measures" data-es="Qué mide">What it measures</div>
+        <ol class="mc-steps">
+          <li class="mc-step"><span class="mc-step-badge">1</span><span class="mc-step-text" data-en="<strong>Input &amp; process</strong> <span class=&quot;g&quot;>— resources and quality of delivery.</span>" data-es="<strong>Insumo y proceso</strong> <span class=&quot;g&quot;>— recursos y calidad de la ejecución.</span>"><strong>Input &amp; process</strong> <span class="g">— resources and quality of delivery.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">2</span><span class="mc-step-text" data-en="<strong>Acquisition</strong> <span class=&quot;g&quot;>— individual mastery.</span>" data-es="<strong>Adquisición</strong> <span class=&quot;g&quot;>— dominio individual.</span>"><strong>Acquisition</strong> <span class="g">— individual mastery.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">3</span><span class="mc-step-text" data-en="<strong>Application</strong> <span class=&quot;g&quot;>— use on the job.</span>" data-es="<strong>Aplicación</strong> <span class=&quot;g&quot;>— uso en el puesto.</span>"><strong>Application</strong> <span class="g">— use on the job.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">4</span><span class="mc-step-text" data-en="<strong>Organisation</strong> <span class=&quot;g&quot;>— results for the organisation.</span>" data-es="<strong>Organización</strong> <span class=&quot;g&quot;>— resultados para la organización.</span>"><strong>Organisation</strong> <span class="g">— results for the organisation.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">5</span><span class="mc-step-text" data-en="<strong>Mega / societal</strong> <span class=&quot;g&quot;>— impact on client and society.</span>" data-es="<strong>Mega / societal</strong> <span class=&quot;g&quot;>— impacto en cliente y sociedad.</span>"><strong>Mega / societal</strong> <span class="g">— impact on client and society.</span></span></li>
+        </ol>
+        <div class="mc-when" data-en="<strong>When it is used</strong>When impact reaches beyond the organisation (client, community, society)." data-es="<strong>Cuándo se usa</strong>Cuando el impacto trasciende la organización (cliente, comunidad, sociedad)."><strong>When it is used</strong>When impact reaches beyond the organisation (client, community, society).</div>
+        <div class="mc-when" data-en="<strong>Limit</strong>The societal (Mega) level is rarely measured: it needs data few organisations have." data-es="<strong>Límite</strong>El nivel societal (Mega) rara vez se mide: exige datos que pocas organizaciones tienen."><strong>Limit</strong>The societal (Mega) level is rarely measured: it needs data few organisations have.</div>
+      </div>
+    </div>
+
+    <div class="model-card" style="--mc-accent: var(--f-res);" data-open="false"
+         role="button" tabindex="0" aria-expanded="false"
+         onclick="toggleModel(this)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleModel(this)">
+      <div class="model-card-head">
+        <div class="model-card-icon">AVL</div>
+        <div class="model-card-title-block">
+          <div class="model-card-name">Anderson — Value of Learning</div>
+          <div class="model-card-tagline" data-en="Strategic alignment" data-es="Alineación estratégica">Strategic alignment</div>
+        </div>
+        <span class="model-card-chevron" aria-hidden="true">▾</span>
+      </div>
+      <div class="model-card-body" id="ev-avl">
+        <div class="mc-rh" data-en="What it measures" data-es="Qué mide">What it measures</div>
+        <ol class="mc-steps">
+          <li class="mc-step"><span class="mc-step-badge">1</span><span class="mc-step-text" data-en="<strong>Align</strong> <span class=&quot;g&quot;>— connect learning to strategic priorities.</span>" data-es="<strong>Alinear</strong> <span class=&quot;g&quot;>— conectar el aprendizaje con las prioridades estratégicas.</span>"><strong>Align</strong> <span class="g">— connect learning to strategic priorities.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">2</span><span class="mc-step-text" data-en="<strong>Assess</strong> <span class=&quot;g&quot;>— measure the contribution of learning.</span>" data-es="<strong>Evaluar</strong> <span class=&quot;g&quot;>— medir la contribución del aprendizaje.</span>"><strong>Assess</strong> <span class="g">— measure the contribution of learning.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">3</span><span class="mc-step-text" data-en="<strong>Value</strong> <span class=&quot;g&quot;>— establish it in the most relevant way (ROI, ROE, benchmarking).</span>" data-es="<strong>Valor</strong> <span class=&quot;g&quot;>— establecerlo del modo más relevante (ROI, ROE, benchmarking).</span>"><strong>Value</strong> <span class="g">— establish it in the most relevant way (ROI, ROE, benchmarking).</span></span></li>
+        </ol>
+        <div class="mc-when" data-en="<strong>When it is used</strong>A boardroom lens: it ties training to the business strategy." data-es="<strong>Cuándo se usa</strong>Enfoque directivo: une la formación con la estrategia del negocio."><strong>When it is used</strong>A boardroom lens: it ties training to the business strategy.</div>
+        <div class="mc-when" data-en="<strong>Limit</strong>It is an alignment framework, not a detailed measurement method; it needs other models for the data." data-es="<strong>Límite</strong>Es un marco de alineación, no un método de medición detallado; necesita otros modelos para los datos."><strong>Limit</strong>It is an alignment framework, not a detailed measurement method; it needs other models for the data.</div>
+      </div>
+    </div>
+
+  </div><!-- /res -->
+
+  <div class="eval-fam"><span class="eval-fam-dot" style="--fdot:var(--f-proc)"></span><span data-en="Process and context" data-es="Proceso y contexto">Process and context</span></div>
+  <div class="model-grid" style="margin-bottom: 24px;">
+
+    <div class="model-card" style="--mc-accent: var(--f-proc);" data-open="false"
+         role="button" tabindex="0" aria-expanded="false"
+         onclick="toggleModel(this)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleModel(this)">
+      <div class="model-card-head">
+        <div class="model-card-icon">CIPP</div>
+        <div class="model-card-title-block">
+          <div class="model-card-name">CIPP — Stufflebeam</div>
+          <div class="model-card-tagline" data-en="Context · Input · Process · Product" data-es="Contexto · Insumo · Proceso · Producto">Context · Input · Process · Product</div>
+        </div>
+        <span class="model-card-chevron" aria-hidden="true">▾</span>
+      </div>
+      <div class="model-card-body" id="ev-cipp">
+        <div class="mc-rh" data-en="What it measures" data-es="Qué mide">What it measures</div>
+        <ol class="mc-steps">
+          <li class="mc-step"><span class="mc-step-badge">C</span><span class="mc-step-text" data-en="<strong>Context</strong> <span class=&quot;g&quot;>— needs, goals and environment.</span>" data-es="<strong>Contexto</strong> <span class=&quot;g&quot;>— necesidades, metas y entorno.</span>"><strong>Context</strong> <span class="g">— needs, goals and environment.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">I</span><span class="mc-step-text" data-en="<strong>Input</strong> <span class=&quot;g&quot;>— resources and chosen strategy.</span>" data-es="<strong>Insumo</strong> <span class=&quot;g&quot;>— recursos y estrategia elegida.</span>"><strong>Input</strong> <span class="g">— resources and chosen strategy.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">P</span><span class="mc-step-text" data-en="<strong>Process</strong> <span class=&quot;g&quot;>— how it is implemented.</span>" data-es="<strong>Proceso</strong> <span class=&quot;g&quot;>— cómo se implementa.</span>"><strong>Process</strong> <span class="g">— how it is implemented.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">P</span><span class="mc-step-text" data-en="<strong>Product</strong> <span class=&quot;g&quot;>— results and effects.</span>" data-es="<strong>Producto</strong> <span class=&quot;g&quot;>— resultados y efectos.</span>"><strong>Product</strong> <span class="g">— results and effects.</span></span></li>
+        </ol>
+        <div class="mc-when" data-en="<strong>When it is used</strong>Evaluating whole programmes; improvement and accountability decisions." data-es="<strong>Cuándo se usa</strong>Evaluación de programas completos; decisiones de mejora y rendición de cuentas."><strong>When it is used</strong>Evaluating whole programmes; improvement and accountability decisions.</div>
+        <div class="mc-when" data-en="<strong>Limit</strong>Broad and resource-heavy; built for programmes and policy, not a single course." data-es="<strong>Límite</strong>Amplio y exigente en recursos; pensado para programas y políticas, no para un curso suelto."><strong>Limit</strong>Broad and resource-heavy; built for programmes and policy, not a single course.</div>
+      </div>
+    </div>
+
+    <div class="model-card" style="--mc-accent: var(--f-proc);" data-open="false"
+         role="button" tabindex="0" aria-expanded="false"
+         onclick="toggleModel(this)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleModel(this)">
+      <div class="model-card-head">
+        <div class="model-card-icon">CIRO</div>
+        <div class="model-card-title-block">
+          <div class="model-card-name">CIRO</div>
+          <div class="model-card-tagline" data-en="Context · Input · Reaction · Outcome" data-es="Contexto · Insumo · Reacción · Resultado">Context · Input · Reaction · Outcome</div>
+        </div>
+        <span class="model-card-chevron" aria-hidden="true">▾</span>
+      </div>
+      <div class="model-card-body" id="ev-ciro">
+        <div class="mc-rh" data-en="What it measures" data-es="Qué mide">What it measures</div>
+        <ol class="mc-steps">
+          <li class="mc-step"><span class="mc-step-badge">C</span><span class="mc-step-text" data-en="<strong>Context</strong> <span class=&quot;g&quot;>— needs analysis and objectives.</span>" data-es="<strong>Contexto</strong> <span class=&quot;g&quot;>— análisis de necesidades y objetivos.</span>"><strong>Context</strong> <span class="g">— needs analysis and objectives.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">I</span><span class="mc-step-text" data-en="<strong>Input</strong> <span class=&quot;g&quot;>— available resources and design.</span>" data-es="<strong>Insumo</strong> <span class=&quot;g&quot;>— recursos y diseño disponibles.</span>"><strong>Input</strong> <span class="g">— available resources and design.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">R</span><span class="mc-step-text" data-en="<strong>Reaction</strong> <span class=&quot;g&quot;>— participants&#39; response.</span>" data-es="<strong>Reacción</strong> <span class=&quot;g&quot;>— respuesta de los participantes.</span>"><strong>Reaction</strong> <span class="g">— participants&#39; response.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">O</span><span class="mc-step-text" data-en="<strong>Outcome</strong> <span class=&quot;g&quot;>— at individual and organisational level.</span>" data-es="<strong>Resultado</strong> <span class=&quot;g&quot;>— a nivel individual y de organización.</span>"><strong>Outcome</strong> <span class="g">— at individual and organisational level.</span></span></li>
+        </ol>
+        <div class="mc-when" data-en="<strong>When it is used</strong>Evaluating management training; looks at context and inputs before outcomes." data-es="<strong>Cuándo se usa</strong>Evaluación de formación directiva; mira contexto e insumos antes de los resultados."><strong>When it is used</strong>Evaluating management training; looks at context and inputs before outcomes.</div>
+        <div class="mc-when" data-en="<strong>Limit</strong>Its people data stops at reaction; it does not reach behaviour or transfer." data-es="<strong>Límite</strong>Su dato de personas se queda en la reacción; no llega a la conducta ni a la transferencia."><strong>Limit</strong>Its people data stops at reaction; it does not reach behaviour or transfer.</div>
+      </div>
+    </div>
+
+  </div><!-- /proc -->
+
+  <div class="eval-fam"><span class="eval-fam-dot" style="--fdot:var(--f-trans)"></span><span data-en="Transfer" data-es="Transferencia">Transfer</span></div>
+  <p class="eval-fam-note" data-en="LTEM (Thalheimer, 2018) was created to replace the Kirkpatrick-Katzell model: it splits into three tiers (4 · 5 · 6) what Kirkpatrick bundles into its Level 2." data-es="LTEM (Thalheimer, 2018) nació para sustituir el modelo Kirkpatrick-Katzell: separa en tres niveles (4 · 5 · 6) lo que Kirkpatrick agrupa en su Nivel 2.">LTEM (Thalheimer, 2018) was created to replace the Kirkpatrick-Katzell model: it splits into three tiers (4 · 5 · 6) what Kirkpatrick bundles into its Level 2.</p>
+  <div class="model-grid" style="margin-bottom: 48px;">
+
+    <div class="model-card" style="--mc-accent: var(--f-trans);" data-open="false"
+         role="button" tabindex="0" aria-expanded="false"
+         onclick="toggleModel(this)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleModel(this)">
+      <div class="model-card-head">
+        <div class="model-card-icon">SCM</div>
+        <div class="model-card-title-block">
+          <div class="model-card-name">Brinkerhoff — Success Case Method</div>
+          <div class="model-card-tagline" data-en="Extreme cases of success and failure" data-es="Casos extremos de éxito y fracaso">Extreme cases of success and failure</div>
+        </div>
+        <span class="model-card-chevron" aria-hidden="true">▾</span>
+      </div>
+      <div class="model-card-body" id="ev-scm">
+        <div class="mc-rh" data-en="What it measures" data-es="Qué mide">What it measures</div>
+        <ol class="mc-steps">
+          <li class="mc-step"><span class="mc-step-badge">1</span><span class="mc-step-text" data-en="<strong>Identify</strong> <span class=&quot;g&quot;>— the most and least successful cases.</span>" data-es="<strong>Identificar</strong> <span class=&quot;g&quot;>— los casos de mayor y menor éxito.</span>"><strong>Identify</strong> <span class="g">— the most and least successful cases.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">2</span><span class="mc-step-text" data-en="<strong>Inquire</strong> <span class=&quot;g&quot;>— interview to document what really happened.</span>" data-es="<strong>Indagar</strong> <span class=&quot;g&quot;>— entrevistar para documentar qué pasó realmente.</span>"><strong>Inquire</strong> <span class="g">— interview to document what really happened.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">3</span><span class="mc-step-text" data-en="<strong>Explain</strong> <span class=&quot;g&quot;>— what enabled — or blocked — transfer.</span>" data-es="<strong>Explicar</strong> <span class=&quot;g&quot;>— qué permitió —o impidió— la transferencia.</span>"><strong>Explain</strong> <span class="g">— what enabled — or blocked — transfer.</span></span></li>
+        </ol>
+        <div class="mc-when" data-en="<strong>When it is used</strong>When you care WHY it works or not, with qualitative evidence of transfer." data-es="<strong>Cuándo se usa</strong>Cuando interesa POR QUÉ funciona o no, con evidencia cualitativa de transferencia."><strong>When it is used</strong>When you care WHY it works or not, with qualitative evidence of transfer.</div>
+        <div class="mc-when" data-en="<strong>Limit</strong>Qualitative and based on extreme cases: powerful for the why, but it gives no metric for the whole." data-es="<strong>Límite</strong>Cualitativo y por casos extremos: potente para el porqué, pero no da una métrica del conjunto."><strong>Limit</strong>Qualitative and based on extreme cases: powerful for the why, but it gives no metric for the whole.</div>
+      </div>
+    </div>
+
+    <div class="model-card" style="--mc-accent: var(--f-trans);" data-open="false"
+         role="button" tabindex="0" aria-expanded="false"
+         onclick="toggleModel(this)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleModel(this)">
+      <div class="model-card-head">
+        <div class="model-card-icon">LTEM</div>
+        <div class="model-card-title-block">
+          <div class="model-card-name">LTEM — Thalheimer</div>
+          <div class="model-card-tagline" data-en="8 tiers focused on transfer" data-es="8 niveles centrados en la transferencia">8 tiers focused on transfer</div>
+        </div>
+        <span class="model-card-chevron" aria-hidden="true">▾</span>
+      </div>
+      <div class="model-card-body" id="ev-ltem">
+        <div class="mc-rh" data-en="What it measures" data-es="Qué mide">What it measures</div>
+        <ol class="mc-steps">
+          <li class="mc-step"><span class="mc-step-badge">1</span><span class="mc-step-text" data-en="<strong>Attendance</strong> <span class=&quot;g&quot;>— attended or accessed.</span>" data-es="<strong>Asistencia</strong> <span class=&quot;g&quot;>— asistió o accedió.</span>"><strong>Attendance</strong> <span class="g">— attended or accessed.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">2</span><span class="mc-step-text" data-en="<strong>Activity</strong> <span class=&quot;g&quot;>— took part in the activity.</span>" data-es="<strong>Actividad</strong> <span class=&quot;g&quot;>— participó en la actividad.</span>"><strong>Activity</strong> <span class="g">— took part in the activity.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">3</span><span class="mc-step-text" data-en="<strong>Perceptions</strong> <span class=&quot;g&quot;>— what the learner thinks.</span>" data-es="<strong>Percepciones</strong> <span class=&quot;g&quot;>— qué opina el aprendiz.</span>"><strong>Perceptions</strong> <span class="g">— what the learner thinks.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">4</span><span class="mc-step-text" data-en="<strong>Knowledge</strong> <span class=&quot;g&quot;>— recalls the information.</span>" data-es="<strong>Conocimiento</strong> <span class=&quot;g&quot;>— recuerda la información.</span>"><strong>Knowledge</strong> <span class="g">— recalls the information.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">5</span><span class="mc-step-text" data-en="<strong>Decision-making competence</strong> <span class=&quot;g&quot;>— decides well in a scenario.</span>" data-es="<strong>Competencia de decisión</strong> <span class=&quot;g&quot;>— decide bien ante un escenario.</span>"><strong>Decision-making competence</strong> <span class="g">— decides well in a scenario.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">6</span><span class="mc-step-text" data-en="<strong>Task competence</strong> <span class=&quot;g&quot;>— performs the full task.</span>" data-es="<strong>Competencia de tarea</strong> <span class=&quot;g&quot;>— ejecuta la tarea completa.</span>"><strong>Task competence</strong> <span class="g">— performs the full task.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">7</span><span class="mc-step-text" data-en="<strong>Transfer</strong> <span class=&quot;g&quot;>— applies it in real work.</span>" data-es="<strong>Transferencia</strong> <span class=&quot;g&quot;>— lo aplica en el trabajo real.</span>"><strong>Transfer</strong> <span class="g">— applies it in real work.</span></span></li>
+          <li class="mc-step"><span class="mc-step-badge">8</span><span class="mc-step-text" data-en="<strong>Effects of transfer</strong> <span class=&quot;g&quot;>— impact on people, business and society.</span>" data-es="<strong>Efectos de la transferencia</strong> <span class=&quot;g&quot;>— impacto en personas, negocio y sociedad.</span>"><strong>Effects of transfer</strong> <span class="g">— impact on people, business and society.</span></span></li>
+        </ol>
+        <div class="mc-when" data-en="<strong>When it is used</strong>A modern, more demanding alternative: it separates recall (4) from deciding (5) and performing the task (6)." data-es="<strong>Cuándo se usa</strong>Alternativa moderna y más exigente: separa recordar (4) de decidir (5) y ejecutar la tarea (6)."><strong>When it is used</strong>A modern, more demanding alternative: it separates recall (4) from deciding (5) and performing the task (6).</div>
+        <div class="mc-when" data-en="<strong>Limit</strong>Less known and more demanding; it flags tiers 1–4 as insufficient, which unsettles anyone who only reports attendance and tests." data-es="<strong>Límite</strong>Menos conocido y más exigente; marca como insuficientes los niveles 1–4, lo que incomoda a quien solo reporta asistencia y tests."><strong>Limit</strong>Less known and more demanding; it flags tiers 1–4 as insufficient, which unsettles anyone who only reports attendance and tests.</div>
+      </div>
+    </div>
+
+  </div><!-- /trans -->
 
 <section class="lvl" aria-labelledby="lh-L0">
 <div class="lvl-head"><span class="lvl-badge">L0</span>
