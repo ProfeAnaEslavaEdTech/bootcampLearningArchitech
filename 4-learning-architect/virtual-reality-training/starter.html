@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locking pin practice</title>
+<style>
+:root{--ink:#1C1E2E;--canvas:#F7F8FC;--surface:#fff;--line:#C9CDE0;--primary:#3B5BD6;--ring:#3B5BD6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#EEF0F8;--canvas:#0F1120;--surface:#171A2B;--line:#4A4E6B;--primary:#9DB2FF;--ring:#9DB2FF}}
+:root[data-theme=dark]{--ink:#EEF0F8;--canvas:#0F1120;--surface:#171A2B;--line:#4A4E6B;--primary:#9DB2FF;--ring:#9DB2FF}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--canvas);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+#stage{flex:1;min-height:200px;position:relative;overflow:hidden}
+canvas{display:block;touch-action:none}
+#VRButton{position:absolute!important;top:12px!important;right:12px!important;bottom:auto!important;left:auto!important;width:auto!important;padding:0 16px!important;background:#22307C!important;color:#fff!important;opacity:1!important;border-color:#fff!important}
+#bar{padding:10px 14px;background:var(--surface);border-top:1px solid var(--line)}
+#msg{margin:0 0 8px;min-height:1.45em;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:44px;padding:0 14px;font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--primary)}
+button:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+</style>
+<!-- This map tells the browser where to find Three.js -->
+<script type="importmap">
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="bar">
+  <p id="msg" role="status"></p>
+  <!-- These buttons do the whole task without a mouse or a headset -->
+  <div class="row" id="keys"></div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { VRButton } from 'three/addons/webxr/VRButton.js';
+
+/* ---------- 1. Words, in both languages ---------- */
+const WORDS = {
+  en: { start:'Put pin B in the slot. Then pull the lever.', wrong:'That pin does not fit. Look for the six-sided pin, B.',
+        placed:'Pin B is in place. Now pull the lever.', early:'The slot is empty. Place pin B before you pull the lever.',
+        locked:n=>`Locked. Errors: ${n}.`, back:'The pin is back on the bench. Drop it over the slot.',
+        place:'Place pin', lever:'Pull lever', reset:'Start again', other:'Español' },
+  es: { start:'Coloca el pasador B en la ranura. Después, acciona la palanca.', wrong:'Ese pasador no encaja. Busca el de seis lados, el B.',
+        placed:'El pasador B está colocado. Ahora acciona la palanca.', early:'La ranura está vacía. Coloca el pasador B antes de accionar la palanca.',
+        locked:n=>`Bloqueado. Errores: ${n}.`, back:'El pasador ha vuelto al banco. Suéltalo sobre la ranura.',
+        place:'Colocar pasador', lever:'Accionar palanca', reset:'Empezar de nuevo', other:'English' }
+};
+let lang = location.hash.includes('es') ? 'es' : 'en';
+if (location.hash.includes('dark')) document.documentElement.dataset.theme = 'dark';
+if (location.hash.includes('light')) document.documentElement.dataset.theme = 'light';
+const embedded = window.parent !== window;
+
+/* ---------- 2. Scene. One unit is one metre ---------- */
+const BENCH = 0.95;                      // bench height in metres
+const SLOT = new THREE.Vector3(0.0, BENCH + 0.03, -0.62);
+const stage = document.getElementById('stage');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#DCE4FB');
+const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 20);
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+stage.appendChild(renderer.domElement);
+renderer.domElement.setAttribute('aria-hidden', 'true');
+
+/* ---------- 3. The three changes that open it in a headset ---------- */
+renderer.xr.enabled = true;
+if (!embedded) stage.appendChild(VRButton.createButton(renderer));
+// The third change is setAnimationLoop, at the end of this file.
+
+scene.add(new THREE.HemisphereLight('#ffffff', '#8b93b8', 2.4));
+const sun = new THREE.DirectionalLight('#ffffff', 1.6);
+sun.position.set(1.5, 3, 1.5);
+scene.add(sun);
+
+const mat = c => new THREE.MeshStandardMaterial({ color:c, roughness:0.6 });
+function box(w, h, d, c, x, y, z) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c));
+  m.position.set(x, y, z); scene.add(m); return m;
+}
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), mat('#B9C8F6'));
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+box(1.2, 0.04, 0.55, '#F7F8FC', 0, BENCH - 0.02, -0.62);
+for (const x of [-0.55, 0.55]) for (const z of [-0.85, -0.4]) box(0.05, BENCH - 0.04, 0.05, '#5B5F77', x, (BENCH - 0.04) / 2, z);
+box(0.24, 0.03, 0.2, '#22307C', 0, BENCH + 0.015, -0.62);
+const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.004, 6), mat('#0F1120'));
+hole.position.set(SLOT.x, BENCH + 0.031, SLOT.z); scene.add(hole);
+
+/* Letters are drawn on small signs, so colour is never the only clue */
+function sign(text, w, h, px, bg, fg) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = Math.round(1024 * h / w);
+  const g = c.getContext('2d'), tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map:tex }));
+  m.write = t => {
+    g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = fg; g.font = `600 ${px}px Inter, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const lines = []; let line = '';
+    for (const word of t.split(' ')) {
+      if (g.measureText(line + word).width > c.width - 90 && line) { lines.push(line); line = ''; }
+      line += word + ' ';
+    }
+    lines.push(line);
+    lines.forEach((l, i) => g.fillText(l.trim(), c.width / 2, c.height / 2 + (i - (lines.length - 1) / 2) * px * 1.25));
+    tex.needsUpdate = true;
+  };
+  m.write(text); return m;
+}
+const board = sign('', 1.1, 0.34, 78, '#22307C', '#FFFFFF');
+board.position.set(0, 1.47, -1.1); scene.add(board);
+
+/* ---------- 4. Three pins. Only B fits ---------- */
+const pins = [['A', 32, '#6480E3', -0.42], ['B', 6, '#E8A33D', -0.26], ['C', 4, '#8B3A52', 0.42]].map(([name, sides, colour, x]) => {
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.13, sides), mat(colour));
+  pin.name = name; pin.userData.home = new THREE.Vector3(x, BENCH + 0.065, -0.52);
+  pin.position.copy(pin.userData.home); scene.add(pin);
+  const tag = sign(name, 0.09, 0.07, 620, '#FFFFFF', '#1C1E2E');
+  tag.rotation.x = -0.9; tag.position.set(x, BENCH + 0.03, -0.41); scene.add(tag);
+  return pin;
+});
+
+const lever = new THREE.Group();
+const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.16, 16), mat('#5B5F77')); rod.position.y = 0.08;
+const knob = new THREE.Mesh(new THREE.SphereGeometry(0.03, 24, 16), mat('#22307C')); knob.position.y = 0.17;
+lever.add(rod, knob); lever.position.set(0.2, BENCH, -0.62); lever.rotation.z = -0.5; scene.add(lever);
+box(0.07, 0.03, 0.07, '#5B5F77', 0.2, BENCH + 0.015, -0.62);
+
+/* ---------- 5. The training rules ---------- */
+let state = 'start', errors = 0, note = 'start';
+const statements = [];
+/* Each action becomes one record in the shape xAPI (Experience API) uses.
+   Here they only go to the browser console. To keep them, send them to your
+   LRS (Learning Record Store) from this function. Never put its password in this file. */
+function record(verb, object, success) {
+  const s = { verb, object, result:{ success, errors }, timestamp:new Date().toISOString() };
+  statements.push(s); console.log('statement', s);
+}
+function say(key) {
+  note = key;
+  const w = WORDS[lang][key], text = typeof w === 'function' ? w(errors) : w;
+  document.getElementById('msg').textContent = text; board.write(text);
+}
+function goHome(pin) { scene.attach(pin); pin.position.copy(pin.userData.home); pin.rotation.set(0, 0, 0); }
+function tryPin(pin) {
+  if (state !== 'start') return goHome(pin);
+  if (pin.name === 'B') {
+    scene.attach(pin); pin.position.set(SLOT.x, BENCH + 0.075, SLOT.z); pin.rotation.set(0, 0, 0);
+    state = 'placed'; record('placed', 'pin-B', true); say('placed');
+  } else { goHome(pin); errors++; record('placed', 'pin-' + pin.name, false); say('wrong'); }
+}
+function pull() {
+  if (state === 'locked') return;
+  if (state === 'start') { errors++; record('pulled', 'lever', false); return say('early'); }
+  state = 'locked'; lever.rotation.z = 0.7; record('completed', 'locking-task', true); say('locked');
+  if (embedded) parent.postMessage({ type:'locking-task', errors }, '*');
+}
+function reset() { pins.forEach(goHome); state = 'start'; errors = 0; lever.rotation.z = -0.5; say('start'); }
+function drop(pin) {
+  const p = new THREE.Vector3(); pin.getWorldPosition(p);
+  if (Math.hypot(p.x - SLOT.x, p.z - SLOT.z) < 0.11 && Math.abs(p.y - SLOT.y) < 0.25) tryPin(pin);
+  else { goHome(pin); if (state === 'start') say('back'); }
+}
+const movable = pin => state === 'start';
+
+/* ---------- 6. Mouse and touch ---------- */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(BENCH + 0.12));
+let held = null;
+function aim(e) {
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+}
+renderer.domElement.addEventListener('pointerdown', e => {
+  aim(e);
+  if (ray.intersectObject(lever, true).length) return pull();
+  const hit = ray.intersectObjects(pins)[0];
+  if (hit && movable(hit.object)) { held = hit.object; renderer.domElement.setPointerCapture(e.pointerId); }
+});
+renderer.domElement.addEventListener('pointermove', e => {
+  if (!held) return; aim(e);
+  const p = new THREE.Vector3();
+  if (ray.ray.intersectPlane(plane, p)) held.position.set(THREE.MathUtils.clamp(p.x, -0.55, 0.55), BENCH + 0.12, THREE.MathUtils.clamp(p.z, -0.85, -0.38));
+});
+for (const ev of ['pointerup', 'pointercancel']) renderer.domElement.addEventListener(ev, () => { if (held) { const p = held; held = null; drop(p); } });
+
+/* ---------- 7. Controllers in the headset ---------- */
+for (const i of [0, 1]) {
+  const hand = renderer.xr.getController(i);
+  hand.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1.2)]), new THREE.LineBasicMaterial({ color:'#22307C' })));
+  hand.addEventListener('selectstart', () => {          // trigger pressed
+    ray.setFromXRController(hand);
+    if (ray.intersectObject(lever, true).length) return pull();
+    const hit = ray.intersectObjects(pins)[0];
+    if (hit && movable(hit.object)) { hand.attach(hit.object); hand.userData.held = hit.object; }
+  });
+  hand.addEventListener('selectend', () => {            // trigger released
+    const pin = hand.userData.held; hand.userData.held = null;
+    if (pin) drop(pin);
+  });
+  scene.add(hand);
+}
+
+/* ---------- 8. Buttons, size and drawing ---------- */
+function buttons() {
+  const w = WORDS[lang], row = document.getElementById('keys'); row.replaceChildren();
+  document.documentElement.lang = lang;
+  const add = (text, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = fn; row.appendChild(b); };
+  pins.forEach(p => add(`${w.place} ${p.name}`, () => tryPin(p)));
+  add(w.lever, pull); add(w.reset, reset);
+  if (!embedded) add(w.other, () => { lang = lang === 'en' ? 'es' : 'en'; buttons(); say(note); });
+}
+function view() { camera.position.set(0, 1.62, 0.42); camera.lookAt(0, 1.13, -0.7); }
+function size() {
+  if (renderer.xr.isPresenting) return;
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+  camera.aspect = w / h; camera.fov = w / h < 1.25 ? 2 * Math.atan(Math.tan(25 * Math.PI / 180) * 1.25 / (w / h)) * 180 / Math.PI : 50;
+  camera.updateProjectionMatrix(); renderer.setSize(w, h);
+}
+renderer.xr.addEventListener('sessionend', () => { view(); size(); });
+new ResizeObserver(size).observe(stage);
+addEventListener('message', e => { if (e.source === parent && e.data && WORDS[e.data.lang]) { lang = e.data.lang; if (e.data.theme) document.documentElement.dataset.theme = e.data.theme; buttons(); say(note); } });
+view(); size(); buttons(); say('start');
+
+renderer.setAnimationLoop(() => renderer.render(scene, camera));   // the third change
+window.practice = { tryPin:n => tryPin(pins.find(p => p.name === n)), pull, reset, get state(){return state}, get errors(){return errors}, statements, pins, camera, renderer };
+</script>
+</body>
+</html>

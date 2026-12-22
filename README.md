@@ -14,7 +14,7 @@ The repo is organised as a career ladder. Each level is a role; each role gather
 - **1 · Instructional Designer** — `1-instructional-designer/` · handson, articulate360, tooling-sprint, ai-literacy, ai-skills-architect
 - **2 · Learning Designer** — `2-learning-designer/` · learning-designer-duties, design-document, language-learning-designer, requirements-to-evidence
 - **3 · Learning Experience Designer** — `3-learning-experience-designer/` · learner-experience, ux-ui, facilitation, language-lxd
-- **4 · Learning Architect** — `4-learning-architect/` · learning-data, competency-frameworks, technical-training-twi, suturing-simulators, cefr-metrics, deploy-guides
+- **4 · Learning Architect** — `4-learning-architect/` · learning-data, competency-frameworks, technical-training-twi, suturing-simulators, virtual-reality-training, cefr-metrics, deploy-guides
 - **5 · Senior Instructional Designer** — `5-senior-id/` · programme-delivery, model-selection, measurement, change-management
 - **6 · Project Manager** — `6-project-manager/` · pm-capstone
 - **Toolkit** — `toolkit/` · interview-rehearsal
@@ -31,7 +31,7 @@ The rule: every time I see a genuine target posting, I build a lesson unit speci
 
 ---
 
-## The fourteen tracks
+## The fifteen tracks
 
 ### 🧭 SaaS Training Bootcamp
 **Knowledge & rehearsal**
@@ -131,13 +131,20 @@ Reading postings like a recruiter — the three-gate triage rule, honest gap arc
 
 ---
 
+### 🥽 Virtual reality for training
+**Skill build**
+Nine self-paced lessons in English and Spanish that take the SOP-100-AX step 5 simulator into virtual reality (WebXR and Three.js). The learner decides if it is worth it, builds it, tests it with people and writes a case study. Answers are saved only in the learner's browser.
+`9 lessons · self-paced · simulator → headset` → [`/virtual-reality-training`](https://profeanaeslavaedtech.github.io/bootcampLearningArchitech/4-learning-architect/virtual-reality-training/)
+
+---
+
 ## Design principles behind every track
 
 - **Real artifacts over multiple choice.** Most modules produce something you could screen-share in an interview — a storyboard frame, a built Rise lesson, a drafted HDD section — not just a quiz score.
 - **Honesty about gaps, built into the content.** Where a real qualification gap exists (years of experience, a specific tool, a specific sector), the practice includes a rehearsed, honest answer for it — not a script to paper over it.
 - **Built from the actual posting.** Every module traces back to a specific line in a real job description. Nothing here is generic instructional-design trivia.
-- **Same visual language, deliberately varied tone.** Each track has its own color palette matched to its subject (terminal/blueprint/clinical/amber/emerald/navy/sky/rose/cobalt/orange/indigo), but the underlying interaction patterns — checklists, scenario quizzes, storyboard builders, boss-level reveals — are consistent across all fourteen.
-- **In-memory state.** All progress tracking is session-only by design; no personal data persists between visits.
+- **Same visual language, deliberately varied tone.** Each track has its own color palette matched to its subject (terminal/blueprint/clinical/amber/emerald/navy/sky/rose/cobalt/orange/indigo), but the underlying interaction patterns — checklists, scenario quizzes, storyboard builders, boss-level reveals — are consistent across all fifteen.
+- **In-memory state.** All progress tracking is session-only by design; no personal data persists between visits. Exception: *Virtual reality for training* keeps answers in the learner's own browser.
 
 ---
 
@@ -192,7 +199,7 @@ Brand-neutral (generic "Class III transcatheter valve"); regulated steps, tolera
 
 ```
 /
-├── index.html                  ← Landing page (fourteen tracks)
+├── index.html                  ← Landing page (fifteen tracks)
 ├── bootcamp/index.html         ← SaaS Training Bootcamp
 ├── handson/index.html          ← SaaS Hands-On Track
 ├── articulate360/index.html    ← Articulate 360
